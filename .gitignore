@@ -23,3 +23,7 @@ datasets/ollb/v1_roster.csv
 private/
 paper/submission_package/
 paper/submission_package.zip
+*.zip
+*.fls
+*.docx
+master/tmp.txt
