@@ -1,3 +1,5 @@
+> **Addendum, 16 Oct 2026.** A second, broader audit (`audit/master_audit/MASTER_AUDIT_REPORT.md`) supersedes parts of this one: Fig. 11 has layout defects, the MMLU-Redux sensitivity check is mis-mapped (conclusion unchanged), the classic references are now verified online, and the AI-use disclosure names fewer models than the logs show. Verdict there: GO AFTER P0+P1 FIXES (no P0).
+
 # Executive research audit
 
 **Project:** *Lineage and Release Timing in Correlated Errors of Open-Weight Language Models: A Pair-Level Study*

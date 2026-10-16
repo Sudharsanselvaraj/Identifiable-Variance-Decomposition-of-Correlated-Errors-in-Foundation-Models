@@ -1,4 +1,4 @@
-"""Exp04 primary analysis (pre-registered in docs/05_Experiments/Exp04_*.md).
+"""Exp04 primary analysis (pre-specified in the dated plan docs/05_Experiments/Exp04_*.md; not externally registered).
 
 For one frozen population sample:
     agree_ij = P(same wrong option | both wrong) over the 14,042 MMLU items

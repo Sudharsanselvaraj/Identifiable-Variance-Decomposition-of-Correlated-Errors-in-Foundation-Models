@@ -8,7 +8,7 @@ outputs in results/exp04_analysis/ (commit 679c5b7).
 Sections
   A  integrity: frozen-sample hashes; answer files re-validated
   B  model flow: 6,896 leaderboard models -> rosters -> samples -> analysed
-  C  the 12 pre-registered analyses, reproduced and diffed
+  C  the 12 pre-specified analyses, reproduced and diffed
   D  inference audit: model-dyadic (pre-registered), root-dyadic and
      delete-one-root jackknife SEs, 95% CIs and p-values
   E  outcome audit: jointly-wrong denominators; WLS by denominator; pairs with

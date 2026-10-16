@@ -1,0 +1,106 @@
+{
+ "obs16": {
+  "n": 16,
+  "families": 5,
+  "eras": 11,
+  "fe_rank": 14,
+  "fe_p": 15,
+  "kappa_range": null,
+  "cov_basis_rank": 3,
+  "committed": {
+   "fe_rank": 14,
+   "fe_p": 15,
+   "kappa_min": Infinity,
+   "kappa_max": Infinity,
+   "basis_rank": 3,
+   "n": 16,
+   "families": 5,
+   "eras": 11
+  }
+ },
+ "obs16_noLlama1": {
+  "n": 15,
+  "families": 4,
+  "eras": 10,
+  "fe_rank": 13,
+  "fe_p": 13,
+  "kappa_range": [
+   115.20660374551932,
+   585.1293259491858
+  ],
+  "cov_basis_rank": 3,
+  "committed": {
+   "fe_rank": 13,
+   "fe_p": 13,
+   "kappa_min": 115.20660374551932,
+   "kappa_max": 585.1293259491858,
+   "basis_rank": 3,
+   "n": 15,
+   "families": 4,
+   "eras": 10
+  }
+ },
+ "sel22": {
+  "n": 22,
+  "families": 6,
+  "eras": 14,
+  "fe_rank": 19,
+  "fe_p": 19,
+  "kappa_range": [
+   285.2807137554135,
+   1525.8383165401071
+  ],
+  "cov_basis_rank": 3,
+  "committed": {
+   "fe_rank": 19,
+   "fe_p": 19,
+   "kappa_min": 285.2807137554135,
+   "kappa_max": 1525.8383165401071,
+   "basis_rank": 3,
+   "n": 22,
+   "families": 6,
+   "eras": 14
+  }
+ },
+ "cand47": {
+  "n": 47,
+  "families": 6,
+  "eras": 14,
+  "fe_rank": 19,
+  "fe_p": 19,
+  "kappa_range": [
+   165.87083703907936,
+   1116.1452384427917
+  ],
+  "cov_basis_rank": 3,
+  "committed": {
+   "fe_rank": 19,
+   "fe_p": 19,
+   "kappa_min": 165.87083703907936,
+   "kappa_max": 1116.1452384427917,
+   "basis_rank": 3,
+   "n": 47,
+   "families": 6,
+   "eras": 14
+  }
+ },
+ "nested72": {
+  "n": 72,
+  "families": 6,
+  "eras": 6,
+  "fe_rank": 6,
+  "fe_p": 11,
+  "kappa_range": null,
+  "cov_basis_rank": 2,
+  "committed": {
+   "fe_rank": 6,
+   "fe_p": 11,
+   "kappa_min": Infinity,
+   "kappa_max": Infinity,
+   "basis_rank": 2,
+   "n": 72,
+   "families": 6,
+   "eras": 6
+  }
+ }
+}

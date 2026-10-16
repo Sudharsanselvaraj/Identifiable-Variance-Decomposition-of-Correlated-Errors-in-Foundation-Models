@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exp04, second external review: post-hoc analyses (none pre-registered).
+"""Exp04, second external review: post-hoc analyses (none pre-specified).
 
   R1  release timing measured by the ROOT's Hub release month (proxy for the
       pretraining era of the base), in place of / alongside the fine-tune's

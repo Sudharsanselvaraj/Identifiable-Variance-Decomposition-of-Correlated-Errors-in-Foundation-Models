@@ -44,14 +44,24 @@ REFERENCE = OUT / "meta-llama__Llama-2-7b-hf.npz"
 _ref_cache: dict = {}
 
 
+_ref_lock = threading.Lock()
+
+
 def reference() -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """subject -> (gold, hash) arrays in row order, from the reference model."""
-    if not _ref_cache:
-        z = np.load(REFERENCE)
-        subj = np.array([i.split(":")[0] for i in z["item"]])
-        for s_ in np.unique(subj):
-            m = subj == s_
-            _ref_cache[s_] = (z["gold"][m], z["hash"][m])
+    """subject -> (gold, hash) arrays in row order, from the reference model.
+
+    Called by all download threads. The cache is built under a lock and published only when complete: before
+    16 Oct 2026 a second thread could see a half-built cache and wrongly report 'row_count_mismatch' for a
+    model that is fine (audit MA-02)."""
+    with _ref_lock:
+        if not _ref_cache:
+            z = np.load(REFERENCE)
+            subj = np.array([i.split(":")[0] for i in z["item"]])
+            built = {}
+            for s_ in np.unique(subj):
+                m = subj == s_
+                built[s_] = (z["gold"][m], z["hash"][m])
+            _ref_cache.update(built)
     return _ref_cache
 
 

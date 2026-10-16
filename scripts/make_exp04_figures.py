@@ -1237,8 +1237,9 @@ def fig_heterogeneity():
     base = base[(base.population == "primary") & (base.term == "same_root")
                 & (base.inference == "delete-one-root jackknife")].iloc[0]
     fig = plt.figure(figsize=(FULL, 2.75))
-    gs = fig.add_gridspec(1, 5, width_ratios=[1.1, 0.36, 0.2, 0.8, 1.45], wspace=0.06,
-                          left=0.135, right=0.995, top=0.88, bottom=0.2)
+    # a spacer column after panel (b) keeps panel (c)'s y tick labels off panel (b) (audit MA-07)
+    gs = fig.add_gridspec(1, 6, width_ratios=[1.1, 0.36, 0.2, 0.95, 0.24, 1.35], wspace=0.06,
+                          left=0.135, right=0.995, top=0.88, bottom=0.27)
     ax, axb = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
     # (a) per root, with same-root pairs as bars
     r = h[h.analysis == "per root"].reset_index(drop=True)
@@ -1277,14 +1278,14 @@ def fig_heterogeneity():
     ax.scatter(x, c.estimate, s=6 + 60 * np.sqrt(c.pairs / c.pairs.max()), marker="s",
                color=BLUE, ec="white", lw=0.5, zorder=4)
     ax.set_xticks(x, [f"{b_}\n({int(n):,})" for b_, n in
-                      zip(["<.30", ".30–.50", ".50–.60", "≥.60"], c.pairs)], fontsize=7.6)
+                      zip(["<0.30", "0.30–\n0.50", "0.50–\n0.60", "≥0.60"], c.pairs)], fontsize=7.6)
     ax.set_xlim(-0.5, len(c) - 0.5)
     ax.set_xlabel("Lower accuracy (pairs)")
     ax.set_title("(b) By capability", fontsize=9)
     ax.set_ylim(0, 0.32)
     ax.yaxis.set_label_position("left")
     # (c) per subject, category by marker shape and colour
-    ax = fig.add_subplot(gs[4])
+    ax = fig.add_subplot(gs[5])
     ax.axhspan(base.ci_low, base.ci_high, color=LBLUE, alpha=0.35, lw=0)
     ax.axhline(base.estimate, color=BLUE, lw=0.6, ls=(0, (3, 2)))
     x = np.arange(len(sub))
@@ -1301,11 +1302,11 @@ def fig_heterogeneity():
                     arrowprops=dict(arrowstyle="-", color=GREY, lw=0.4, shrinkA=0, shrinkB=1))
     ax.legend(handles=[Line2D([], [], marker=mk, ls="", color=col, mfc="white" if mk != "o" else col,
                               ms=4, label=n) for n, (col, mk) in CAT_STYLE.items()],
-              frameon=False, loc="upper left", fontsize=7.8, ncol=2, handletextpad=0.2,
-              columnspacing=0.6, borderaxespad=0.2)
+              frameon=False, loc="upper left", fontsize=7.8, ncol=1, handletextpad=0.2,
+              labelspacing=0.25, borderaxespad=0.2)
     ax.set_xticks([])
     ax.set_xlabel(f"{len(sub)} MMLU subjects, sorted")
-    ax.set_title("(c) By subject (exploratory, unadjusted)", fontsize=9)
+    ax.set_title("(c) By subject (exploratory)", fontsize=9)
     ax.set_ylim(0, 0.25)
     return save(fig, "fig_heterogeneity")
 

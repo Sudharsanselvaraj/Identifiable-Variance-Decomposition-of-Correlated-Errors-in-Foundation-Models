@@ -1,3 +1,5 @@
+> **Terminology note:** "pre-registered" in this document means a dated, version-controlled plan in this repository, **not** external registration. The manuscript says "pre-specified". See [`docs/TERMINOLOGY_NOTE.md`](../TERMINOLOGY_NOTE.md).
+
 # RunPod Phase 2 evaluation: evidence audit (2026-10-10, revised)
 
 Sections 1-9 record the audit before the authors' answers; Section 10 records

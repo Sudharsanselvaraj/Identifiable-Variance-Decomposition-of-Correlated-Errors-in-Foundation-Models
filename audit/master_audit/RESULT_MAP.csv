@@ -1,0 +1,43 @@
+claim_or_number,locations,reported_value,source_artifact,independent_verification,status
+"Shared-root coefficient, primary (jackknife)","Abstract; Sec. I; V-B; VI; VIII; Tables IV, V; Figs 7-8","13.3 pts, CI 10.8-15.8",results/exp04_final/prereg_12.csv,"independent_verify.py: 13.293, [10.78, 15.80]",VERIFIED
+Model-level CI of the same,V-B,11.8-14.8,prereg_12.csv,"se 0.007870 -> [11.75, 14.84]",VERIFIED
+Expanded sample coefficient,Abstract; V-B; Table IV,12.7 (11.0-14.5),prereg_12.csv,"0.12745; jackknife [10.98, 14.51] (repo follow-up script and audit)",VERIFIED
+Without accuracy terms,Abstract; V-C; Fig 7,28.3,revision/final outputs,0.28306,VERIFIED
+Range of the twelve analyses,V-B,11.7-13.4,prereg_12.csv,all 12 rows reproduced to 1.2e-9,VERIFIED
+Same-month coefficient,V-B,+0.4 (-0.5 to +1.3),prereg_12.csv,"0.00386, jackknife [-0.48, +1.25]",VERIFIED
+Mean agreement overall / same-root / different-root,V-A; Table II,42.3 / 73.1 / 42.0 %,exp04_heterogeneity/descriptives,0.4233 / 0.7313 / 0.4197,VERIFIED
+Raw seven-root agreement,Sec. I; Fig 1,73.4 vs 56.4 %,fig_agreement,0.7345 / 0.5644 (first audit),VERIFIED
+"Pairs, same-root pairs, models, roots",Table II; Fig 2,"173,755; 2,020; 590; 351 (63)","manifest, frozen sample",identical,VERIFIED
+Entries vs repositories vs prediction vectors,III-C; Abstract,590 entries = 563 repositories = 552 vectors,hub_meta; answer files,563 / 552 recomputed (this audit),VERIFIED
+One-letter models; near-duplicate pairs; duplicated repositories,III-D,21 (<0.30); 193 pairs >=99.9%; 50 -> 23,answer files,21 (max acc 0.231); 193; 50 -> 23 (this audit),VERIFIED
+Validation outcome,III-C; Fig 2,"977 of 1,018; 41 excluded",results/exp04_validation/per_model.csv,977/977 accuracies equal; pred_sha256 recorded; 3-model re-extraction 0 mismatches,VERIFIED
+Spot check accuracy,III-A,43.80 (57-subject mean); 42.76 item-level,Llama-2-7b-hf npz,recomputed (first audit),VERIFIED
+Freeze before bulk download; reference model earlier,III-C; IV-F,freeze 13:15; bulk from 13:46; reference 11:39,git log; fetch log,commit times; file mtime,VERIFIED (commit-time evidence only)
+Influence of largest roots,V-E; VII,69% / 86% of jackknife variance; 16.0 (12.8-19.1) without two largest roots,results/exp04_audit_followup,"68.6% / 86.4%; 15.95 [12.79, 19.11] (independent and repo script)",VERIFIED
+Same-uploader control,V-E; VI,6.7 (4.0-9.5); 12.9 (10.8-15.1); 12.3 (10.5-14.1),results/exp04_audit_followup,6.75; 12.93; 12.30 (independent),VERIFIED
+Root bootstrap interval,IV-E; V-E; S6,"11.4-19.6 (999 draws); 11.4-18.8 (20,000 draws)",results/exp04_revision3/R10.csv,"both now reported in IV-E, V-E and S6","VERIFIED (both reported, MA-15)"
+Permutation test,V-E; S6,max 1.2 pts; p = 0.001,R10.csv,not re-run,UNVERIFIED (independent)
+Accuracy-specification rows,V-E; Table V; SXI,12.3; 12.7; 11.9; 14.8; matched same-month +3.3,R7.csv,reproduced to 3 decimals (this audit),VERIFIED
+Tree distance and relation,V-F; Table V; Fig 10,18.5 / 13.6 / 11.5; 17.3 / 13.5 / 11.5,revision2.csv,reproduced to 3 decimals (this audit),VERIFIED
+Within-root dose-response,V-F; Fig 10c; SXIII,+5.5 / +2.3 / +4.7 / +2.2,R8.csv,reproduced to 2 decimals (this audit),VERIFIED
+Per-subject coefficients,V-G; Fig 11c,57/57 positive; median 12.2; 7.0 (management) to 18.0 (moral scenarios); same-month median +0.6; 13 intervals exclude zero (12 positive),per_subject.csv,reproduced to 1e-9 once the committed specification is used (overall accuracy control; >=10 jointly wrong items) - not stated in text,VERIFIED (specification undocumented)
+Per-root coefficients,V-G; Fig 11a,10.3 (Gemma-7B) to 14.8 (Gemma-2B); 56 smaller roots 22.0,heterogeneity.csv,"unweighted mean 25.3, DL 16.6 reproduced (first audit); individual root rows not re-run",PARTLY VERIFIED
+N1a / N1b nulls,V-E; Table V; SVIII,mean 0.002 / 0.019; shared-root 13.3,item_null.csv,N1a exact; N1b 0.0194 and 13.317 vs 0.0187 and 13.322,VERIFIED (N1b within 0.001)
+N2 Rasch null,V-E; Table V,+0.040; same-month +0.0036,item_null.csv,not re-run,UNVERIFIED (independent)
+Phi / CAPA / WLS / option-chance,V-E; Table V,0.170 / 0.194 / 14.2 / 12.5,"exp04_final, revision2",reproduced (first audit),VERIFIED
+Root-release-month model,V-D; Table V,"12,271 pairs; -0.1 same-month; 13.1 shared",revision2.csv,reproduced after canonical-id mapping (first audit),VERIFIED
+MMLU-Redux: counts,V-E; S6,"5,698 matched; 369 erroneous; 5,329 ok","R12.csv, info_R12.json",counts reproduced exactly from the parquet and cais/mmlu text,VERIFIED
+MMLU-Redux: sensitivity estimates,V-E; Table V; SXI,"13.5 (flagged removed); 13.4 (ok only); Redux-only 12.9 [after fix, 16 Oct]",R12.csv,"item order mapped by question text (0 unmatched, 0 gold mismatches); independent code reproduces all 12 rows of R12 (4 samples x 3 subsets) to two decimals: primary 13.50 / 13.38 / 12.87","VERIFIED (fixed, MA-01)"
+Simulation check (500 reps),IV-G; S3; Tables SIII-SIV,leakage 10.8% (8.4-13.8) primary; 12.6% expanded; others 3.6-7.8%; null 5.8-7.8%; power 100%,results/pair_gate_audit/*.csv,all rates and Wilson intervals recomputed from raw rejections,VERIFIED
+Model-level SEs 3-5% too small in simulation,IV-G; VII,3-5%,pair_gate_audit mean_se vs sd_estimate,ratios 0.946 and 0.969 (primary cap 40),VERIFIED
+Table SI identifiability columns,S1; IV-A,"FE rank, kappa range, covariance-basis rank for 6 designs",precision_gate/summary.csv,5 designs rebuilt from the paper's own tables: exact,VERIFIED (5/6)
+Table SI worst-case RMSE,S1; IV-A,0.302 / 0.256 / 0.189 / 0.194 / 0.182,precision_gate.csv,independent Monte Carlo: 0.296 / 0.255 / 0.197 (cand47 worst) within 0.02,VERIFIED (3 of 5)
+Bringing both shares within 0.10 needs ~60 families and 14 quarters,IV-A; S1; Fig S1,60 families,family_scaling.csv,not re-run,UNVERIFIED (independent)
+Lineage detection,S5; Fig S7,AUC 0.95 / 0.88; 68% vs 2.1% above 0.7; 85:1,fig_detection,0.952 / 0.884; 67.8% vs 2.12%; 85:1,VERIFIED
+Equivalence bound (primary),V-D,excludes > 1.1 pts,revision2.csv,"90% jackknife interval [-0.34, +1.11]",VERIFIED (primary); UNVERIFIED (others)
+Config-file check,V-E,191 name another repo; 142 / 48 / 1,datasets/ollb/config_check_primary.jsonl; info.json,count in committed info matches text; classification not rebuilt,UNVERIFIED (independent)
+Estimand and equations (Eq. 1-3),IV,as stated,code,implemented from the equations with no shared code; dyadic variance equals brute force to 1e-16,VERIFIED
+Abstract length,Abstract,243 words,tex,IEEE Access limit 250,VERIFIED
+AI disclosure content,Acknowledgment; ref [38],"Claude Opus 5 (Aug), Opus 5.5 and Sonnet 5.5 (Oct); sections and level of use; citation in each AI-drafted section",session logs (3 files),matches session logs (Opus 5: 6 Aug; Opus 5.5: 9-16 Oct; Sonnet 5.5: 10-16 Oct); no logs exist for 2-5 Aug and 16 Aug-16 Sep: authors to confirm,VERIFIED against logs; earlier periods UNVERIFIED (author input)
+Reproducibility: regenerates from public source,Data Availability; README,"every table and, after re-download, every analysis and figure",scripts,"clean-room run 16 Oct on a fresh clone of GitHub main: metadata, roster, frozen lists and seed-0 sampling exit 0; full 977-file download; after the MA-24 fix the manifest (incl. pred_sha256 of all 977 vectors) is byte-identical to the committed one, validation_report exit 0, run_exp04_final max |diff| 9.9e-17, exploratory outputs all match",VERIFIED (after MA-24 fix)
+Tests,README; checklist,82 passed,src/lineage_era/test_*.py,"pytest, 16 Oct, after all edits (79 + 3 new item-map tests)",VERIFIED

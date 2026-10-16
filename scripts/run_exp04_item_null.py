@@ -17,7 +17,7 @@ N2  co-failure (both wrong) relative to a Rasch model with item difficulty
     and model ability: logit P(wrong_ik) = d_k - theta_i, fitted by joint
     maximum likelihood; outcome = (observed - expected co-failures) / K.
 
-Each outcome is regressed on the pre-registered design (Eq. 3) with dyadic
+Each outcome is regressed on the pre-specified design (Eq. 3) with dyadic
 cluster-robust SEs, plus the delete-one-root jackknife for the lineage term.
 
 Usage (repo root): python3 scripts/run_exp04_item_null.py

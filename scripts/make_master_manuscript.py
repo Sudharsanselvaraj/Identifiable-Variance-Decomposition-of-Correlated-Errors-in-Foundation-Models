@@ -56,6 +56,15 @@ PREAMBLE = r"""% ===============================================================
 
 \renewcommand{\thetable}{\Roman{table}}
 \setlength{\emergencystretch}{3em}
+% Relaxed float parameters (audit MA-13): the defaults left single figures alone on mostly
+% empty float pages; these let figures and text share pages.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
 \graphicspath{{../../paper/figures/}}
 \makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
 
