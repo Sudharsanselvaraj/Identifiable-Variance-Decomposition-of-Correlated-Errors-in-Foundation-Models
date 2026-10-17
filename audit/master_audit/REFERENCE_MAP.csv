@@ -1,0 +1,39 @@
+no,key,citation_as_given,bibliographic_check,source_of_check,claim_support_check,status
+1,kim2025,"Kim, Garg, Peng, Garg - Correlated errors in LLMs - ICML vol 267 pp 30038-30066, 2025","authors, venue, pages match",PMLR v267 + arXiv 2506.07962,"full text checked: 349 HF + 71 HELM models, mean 0.423, no dependence correction (first audit)",VERIFIED
+2,dietterich2000,"Dietterich - Ensemble methods in ML - LNCS 1857, pp 1-15, 2000",match,Crossref 10.1007/3-540-45014-9_1,n/a (background),VERIFIED
+3,kuncheva2003,"Kuncheva, Whitaker - Mach. Learn. 51(2):181-207, 2003",match,Crossref,n/a,VERIFIED
+4,chen2026,Chen - When does combining LMs help? - arXiv 2606.27288,"match (title, author, 25 Jun 2026)",arXiv API,abstract checked (first audit),VERIFIED
+5,kuai2026,Kuai et al. - Statistical framework ... LLM judges - arXiv 2604.07650v2,match to v2 title (v1 title differed),arXiv API,abstract/full text (first audit),VERIFIED
+6,goel2025,Goel et al. - Great models think alike - ICML 267:19621-19678,match,PMLR,checked (first audit),VERIFIED
+7,kimd2026,D. Kim - Are diversity metrics measuring diversity? - arXiv 2607.20768,match,arXiv API,checked (first audit),VERIFIED
+8,bugaud2026,Bugaud - Hidden clones - arXiv 2603.17111,match,arXiv API,checked (first audit),VERIFIED
+9,lihai2026,"Li, Hai - State-dependent error correlations - arXiv 2607.23931",match,arXiv API,"full text: 20 models / 10 families; coefficient -0.06 [-0.20, 0.06] (first audit)",VERIFIED
+10,hossain2026,"Hossain et al. - Right knowledge, wrong answer - arXiv 2606.20959",match (v3),arXiv API,"full text: four base models, 'suggestive' (first audit)",VERIFIED
+11,tieman2026,"Tieman, Markou - Inferred generative-process diversity - arXiv 2609.03422",match,arXiv API,checked (first audit),VERIFIED
+12,jo2026,"Jo, Garg, Raghavan - The subjectivity of monoculture - arXiv 2602.24086",match,arXiv API,checked (first audit),VERIFIED
+13,paquin2026,"Paquin, Jain - What does MMLU actually measure? - arXiv 2609.09372",match,arXiv API,checked (first audit),VERIFIED
+14,laufer2025,"Laufer, Oderinwale, Kleinberg - Anatomy of an ML ecosystem - arXiv 2508.06811",match; abstract says 1.86 million models (text says about 1.86 million),arXiv abstract,yes,VERIFIED
+15,horwitz2025,"Horwitz, Shul, Hoshen - Unsupervised model tree heritage recovery - ICLR 2025",match,ICLR 2025 poster page / arXiv 2405.18432,yes,VERIFIED
+16,wu2026dna,Wu et al. - LLM DNA - ICLR 2026,match (ICLR 2026 oral; arXiv 2509.24496),ICLR page,yes,VERIFIED
+17,tamura2025,Tamura et al. - Can a crow hatch a falcon? - arXiv 2504.19811,match,arXiv API,yes,VERIFIED
+18,choi2026,Choi et al. - The truth stays in the family - ICML 306:20021-20044,match,PMLR (first audit),yes,VERIFIED
+19,nikolic2025,"Nikolic, Baluta, Saxena - Model provenance testing - NeurIPS 2025",match (arXiv 2502.00706),NeurIPS proceedings page,yes,VERIFIED
+20,phylolm2024,"Yax, Oudeyer, Palminteri - PhyloLM - ICLR 2025",match (arXiv 2404.04671),ICLR proceedings page,yes,VERIFIED
+21,li2026roots,Li et al. - Tracing the roots - ACL 2026 pp 9606-9625,match,ACL Anthology (first audit),yes,VERIFIED
+22,patterson1971,"Patterson, Thompson - Biometrika 58(3):545-554, 1971",match,Crossref,n/a,VERIFIED
+23,harville1977,"Harville - JASA 72(358):320-338, 1977",match,Crossref (publisher DOI 10.1080/01621459.1977.10480998),n/a,VERIFIED
+24,searle1992,"Searle, Casella, McCulloch - Variance Components, Wiley, 1992",book; Crossref returns only a 1993 review record,not confirmed online,n/a,UNVERIFIED online (standard book)
+25,brennan2001,"Brennan - Generalizability Theory, Springer, 2001",match (Springer 2001),Crossref,n/a,VERIFIED
+26,messing2026,Messing - Hidden measurement error in LLM pipelines - arXiv 2604.11581,match to v6 title (earlier drafts cited an older title),arXiv API,yes (first audit),VERIFIED
+27,fafchamps2007,"Fafchamps, Gubert - J. Dev. Econ. 83(2):326-350, 2007",match,Crossref,n/a,VERIFIED
+28,cameron2011,"Cameron, Gelbach, Miller - JBES 29(2):238-249, 2011",match,Crossref,n/a,VERIFIED
+29,aronow2015,"Aronow, Samii, Assenova - Political Analysis 23(4):564-577, 2015",match,Crossref,dyadic variance formula brute-force verified,VERIFIED
+30,efron1982,"Efron - The Jackknife, the Bootstrap and Other Resampling Plans, SIAM, 1982",match,Crossref,n/a,VERIFIED
+31,breiman2001,"Breiman - Random forests - Mach. Learn. 45(1):5-32, 2001",match,Crossref (DOI 10.1023/A:1010933404324),n/a,VERIFIED
+32,kleinberg2021,"Kleinberg, Raghavan - PNAS 118(22), 2021",match (article e2018340118),Crossref,n/a,VERIFIED
+33,bommasani2022,"Bommasani et al. - Picking on the same person - NeurIPS vol 35, 2022",match,NeurIPS proceedings / arXiv 2211.13972,n/a,VERIFIED
+34,beeching2023,Beeching et al. - Open LLM Leaderboard (2023-2024) - HF space URL,URL returns HTTP 200; leaderboard retired March 2025 (archived space),HTTP request,n/a,VERIFIED (live)
+35,hendrycks2021,Hendrycks et al. - MMLU - ICLR 2021,match,ICLR page / arXiv 2009.03300,n/a,VERIFIED
+36,gao2021,Gao et al. - lm-evaluation-harness - Zenodo 10.5281/zenodo.5371628,"concept DOI: resolves to the latest release (v0.4.13, 2026), not the 2021 version; the leaderboard used an earlier fork/commit",DataCite API,n/a,PARTLY (cite the version used)
+37,gema2025,Gema et al. - Are we done with MMLU? - NAACL 2025 pp 5069-5096,match,ACL Anthology listing,"MMLU-Redux 5,700 items confirmed",VERIFIED
+38,claude2026,Anthropic - Claude (Claude Opus 5.5) - Oct 2026,vendor page,n/a,model list incomplete (MA-05),CONFLICT

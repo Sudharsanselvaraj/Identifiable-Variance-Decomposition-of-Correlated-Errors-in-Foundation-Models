@@ -1,0 +1,22 @@
+figure,panel,quantity,file,column
+fig_v2_spec_curve,a,shared_root_estimates,results/exp04_final/prereg_12.csv,estimate
+fig_v2_spec_curve,a,shared_root_r7,results/exp04_revision3/R7.csv,estimate
+fig_v2_spec_curve,b,gap0_estimates,results/exp04_final/prereg_12.csv,estimate
+fig_v2_spec_curve,b,gap0_r7,results/exp04_revision3/R7.csv,estimate
+fig_v2_clustered_agreement,a,pairwise_agreement,scripts/run_exp04_final.py,prepared('primary')['y']
+fig_v2_clustered_agreement,b,within_between_means,scripts/run_exp04_final.py,prepared('primary')
+fig_v2_ridgeline_gap,a,agreement_by_gap_same,scripts/run_exp04_final.py,prepared('primary')['y']
+fig_v2_ridgeline_gap,a,agreement_by_gap_diff,scripts/run_exp04_final.py,prepared('primary')['y']
+fig_v2_ridgeline_gap,b,delta_by_gap,results/exp04_final/prereg_12.csv,estimate
+fig_v2_agreement_surface,a,acc_sum_vs_agreement,scripts/run_exp04_final.py,"prepared('primary')['X'][:, 6]"
+fig_v2_agreement_surface,b,acc_diff_vs_agreement,scripts/run_exp04_final.py,"prepared('primary')['X'][:, 7]"
+fig_v2_subject_root_heatmap,a,per_subject_lineage_contrast,results/exp04_heterogeneity/per_subject.csv,same_root
+fig_v2_influence_inference,a,delete_one_root_estimates,results/exp04_heterogeneity/delete_one_root.csv,same_root
+fig_v2_influence_inference,b,inference_intervals,results/exp04_final/inference_audit.csv,"ci_low, ci_high"
+fig_v2_influence_inference,c,pareto_variance_share,results/exp04_final/inference_audit.csv,jackknife_variance
+fig_v2_sample_flow,a,model_counts_by_stage,results/exp04_final/model_flow.csv,"primary, expanded"
+fig_v2_sample_flow,a,exclusion_breakdown,results/exp04_final/sample_exclusions.csv,"primary, expanded"
+fig_v2_lineage_time_tree,a,model_upload_timeline,scripts/run_exp04_final.py,prepared('primary')['pop']
+fig_v2_lineage_time_tree,a,pairwise_agreement_arcs,scripts/run_exp04_final.py,prepared('primary')['y']
+fig_v2_item_null,a,shared_root_null_comparison,results/exp04_item_null/item_null.csv,estimate
+fig_v2_item_null,b,gap0_null_comparison,results/exp04_item_null/item_null.csv,estimate

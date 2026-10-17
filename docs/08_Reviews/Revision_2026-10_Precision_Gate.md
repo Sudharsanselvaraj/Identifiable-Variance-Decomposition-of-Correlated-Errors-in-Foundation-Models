@@ -1,3 +1,5 @@
+> **Terminology note:** "pre-registered" in this document means a dated, version-controlled plan in this repository, **not** external registration. The manuscript says "pre-specified". See [`docs/TERMINOLOGY_NOTE.md`](../TERMINOLOGY_NOTE.md).
+
 # Revision 2026-10: precision gate, reproduction, eval fix, selection reconciliation
 
 Branch: `revision/precision-gate`. Status: steps 1–4 done; step 5 (manuscript

@@ -437,8 +437,22 @@ def r11(reps=200, K=1500, seed=11):
 
 # ------------------------------------------------------------------ R12
 def redux_flags(items):
+    """MMLU-Redux error_type per leaderboard item.
+
+    The leaderboard's within-subject item order is NOT the cais/mmlu row order, so a Redux row (matched to a
+    cais/mmlu row by question text) must be translated to its leaderboard item through
+    datasets/ollb/item_cais_row.csv (scripts/build_item_map.py). Until 16 Oct 2026 this function used the cais
+    row as the leaderboard position, which flagged the wrong items (audit MA-01).
+    """
     os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
     from datasets import load_dataset
+    item_map = ROOT / "datasets" / "ollb" / "item_cais_row.csv"
+    if not item_map.exists():
+        raise FileNotFoundError(f"{item_map} missing: run scripts/build_item_map.py")
+    imap = pd.read_csv(item_map)
+    item_of = {(s, int(r)): it for it, s, r in zip(imap.item, imap.subject, imap.cais_row)}
+    if len(item_of) != len(imap) or set(imap.item) != set(items):
+        raise ValueError("item_cais_row.csv does not cover exactly the analysed items")
     red = pd.read_parquet(ROOT / "datasets/mmlu_redux/mmlu_redux_2.parquet")
     norm_q = lambda s: " ".join(str(s).split())  # noqa: E731
     flag = pd.Series("not in Redux", index=items)
@@ -452,7 +466,7 @@ def redux_flags(items):
             ks = pos.get((norm_q(q), tuple(map(norm_q, ch))))
             if ks:
                 for k in ks:
-                    key = f"{subj}:{k}"
+                    key = item_of.get((subj, k))
                     if key in flag.index:
                         flag[key] = et
                         matched += 1

@@ -1,3 +1,5 @@
+> **Addendum, 16 Oct 2026 (master audit).** Two statements below are superseded. (1) Fig. 11 is **not** "sound": panel (b)'s x tick labels collide and panel (c)'s y tick labels overlap panel (b) (see `audit/master_audit/MASTER_ISSUE_REGISTER.csv`, MA-07). (2) Table V / S-XI "MMLU-Redux flagged items removed" was listed as committed-only; checked independently it is **mis-mapped** (MA-01). Per-figure scores: `audit/master_audit/FIGURE_MAP.csv`.
+
 # Figure and table audit
 
 Candidate: `origin/main` 3a6d1dc. Numbers follow the built PDFs (`paper/build/*.aux`). Each figure was inspected as a rendered image during this audit session, its generating function in `scripts/make_exp04_figures.py` was read, and (where possible) numbers printed inside the PDF were extracted with PyMuPDF and compared with the independent results. Text sizes are the smallest span measured in the figure PDF **at its placed size** (`audit/outputs/figure_sizes.csv`). IEEE guidance is about 8 pt or larger.

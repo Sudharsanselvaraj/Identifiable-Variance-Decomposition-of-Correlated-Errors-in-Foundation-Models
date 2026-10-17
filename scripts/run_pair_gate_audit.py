@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """High-replication audit of the pair-level simulation gate (post hoc).
 
-The pre-registered gate (scripts/run_pair_gate.py, Amendment 2) used 20
+The pre-specified gate (scripts/run_pair_gate.py, Amendment 2) used 20
 replicates per truth, so its rejection rates move in 5-point steps. This audit
 re-runs the same simulation with many more replicates and reports Wilson 95%
 intervals for null rejection, cross-leakage and power. It is a robustness check

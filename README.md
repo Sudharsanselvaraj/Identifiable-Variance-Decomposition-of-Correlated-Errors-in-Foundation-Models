@@ -1,3 +1,5 @@
+> **Current paper:** *Lineage and Release Timing in Correlated Errors of Open-Weight Language Models: A Pair-Level Study* (IEEE Access submission; the exact version is the git tag `submission-candidate`). **The repository name refers to an earlier, withdrawn per-model variance-decomposition study**, not to this paper (see [RESEARCH_STATUS.md](RESEARCH_STATUS.md)). The analysis plan was pre-specified in a dated plan in this repository, **not externally registered** ([terminology note](docs/TERMINOLOGY_NOTE.md)).
+
 <div align="center">
 
 # Lineage or Era?
@@ -6,11 +8,11 @@
 
 **A pair-level study of Open LLM Leaderboard models: 977 validated models in two overlapping samples (primary: 590 models, 173,755 pairs)**
 
-[![Paper](https://img.shields.io/badge/paper-16_pages-1f4e79)](paper/build/ieee_access_manuscript.pdf)
-[![Supplement](https://img.shields.io/badge/supplement-15_pages-5b7a99)](paper/build/supplement.pdf)
+[![Paper](https://img.shields.io/badge/paper-17_pages-1f4e79)](paper/build/ieee_access_manuscript.pdf)
+[![Supplement](https://img.shields.io/badge/supplement-16_pages-5b7a99)](paper/build/supplement.pdf)
 [![Venue](https://img.shields.io/badge/target-IEEE_Access-00629B)](paper/build/ieee_access_manuscript.pdf)
 [![Python](https://img.shields.io/badge/python-3.11-3776AB)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-73_passing-2ea44f)](src/lineage_era)
+[![Tests](https://img.shields.io/badge/tests-83_passing-2ea44f)](src/lineage_era)
 [![Status](https://img.shields.io/badge/status-in_preparation-orange)]()
 [![License](https://img.shields.io/badge/license-not_yet_specified-lightgrey)](docs/release/LICENSING_NOTES.md)
 
@@ -165,7 +167,8 @@ python scripts/run_exp04_item_null.py         # item-difficulty-aware nulls
 python scripts/run_pair_gate_audit.py --population primary --cap 40 --reps 500
 python scripts/run_exp04_revision2.py         # timing, dose-response, CAPA and data-quality checks
 python scripts/run_exp04_heterogeneity.py     # heterogeneity, lineage detection, descriptives
-python scripts/run_exp04_revision3.py         # flexible accuracy, item fixed effects, bootstrap, MMLU-Redux (needs datasets/mmlu_redux/, fetched separately)
+python scripts/build_item_map.py              # leaderboard item -> cais/mmlu row map (tracked; rebuild needs network)
+python scripts/run_exp04_revision3.py         # flexible accuracy, item fixed effects, bootstrap, MMLU-Redux (uses the tracked, CC BY 4.0 datasets/mmlu_redux/)
 python scripts/run_exp04_matched_followup.py  # accuracy-matched pairs: composition and S1 (post hoc)
 python scripts/run_exp04_audit_followup.py    # largest-root influence, same-uploader control (post hoc)
 make -C paper tables figures && make -C paper

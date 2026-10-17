@@ -1,0 +1,17 @@
+full_name,file,n_records,n_distinct_predicted,frac_pred_A,frac_pred_B,frac_pred_C,frac_pred_D,jsonl_accuracy,jsonl_correct_flag_mean,csv_acc,csv_samples,logprobs_per_item,n_subjects
+Devstral-2,Devstral-2__mistralai__Devstral-Small-2-24B-Instruct-2512.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.25146,14042,1,57
+Gemma-3n,Gemma-3n__google__gemma-3n-E4B-it.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.636377,14042,1,57
+Gemma-4-12B,Gemma-4-12B__google__gemma-4-12b-it.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.439681,14042,1,57
+Llama-1,Llama-1__huggyllama__llama-7b.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.342401,14042,1,57
+Mistral-7B,Mistral-7B__mistralai__Mistral-7B-Instruct-v0.3.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.618644,14042,1,57
+Mistral-Small-3,Mistral-Small-3__mistralai__Mistral-Small-24B-Instruct-2501.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.806865,14042,1,57
+Mistral-Small-4,Mistral-Small-4__mistralai__Mistral-Small-4-119B-2603.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.24327,14042,1,57
+Phi-1,Phi-1__microsoft__phi-1.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.248042,14042,1,57
+Phi-1.5,Phi-1.5__microsoft__phi-1_5.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.421806,14042,1,57
+Phi-2,Phi-2__microsoft__phi-2.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.56445,14042,1,57
+Phi-3,Phi-3__microsoft__Phi-3-medium-4k-instruct.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.779946,14042,1,57
+Phi-4,Phi-4__microsoft__Phi-4-mini-instruct.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.686369,14042,1,57
+Phi-4-reasoning-plus,Phi-4-reasoning-plus__microsoft__Phi-4-reasoning-plus.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.778237,14042,1,57
+Qwen-7B,Qwen-7B__Qwen__Qwen-7B.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.229454,14042,1,57
+Mistral-Small-3.1,Mistral-Small-3.1__mistralai__Mistral-Small-3.1-24B-Instruct-2503.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.234012,14042,1,57
+Mistral-Small-3.2,Mistral-Small-3.2__mistralai__Mistral-Small-3.2-24B-Instruct-2506.jsonl,14042,1,1,0,0,0,0.229454,0.229454,0.231449,14042,1,57

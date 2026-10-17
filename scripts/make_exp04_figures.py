@@ -502,7 +502,10 @@ def fig_dataflow():
         _stack(ax, x + 0.04, 0.17, 0.52, 0.46, count, size=8, ls="--" if later else "-")
         ax.text(x + 0.66, 0.42, note, ha="left", va="center", fontsize=8, color=GREY,
                 linespacing=1.1)
-    return save(fig, "fig_dataflow")
+    fig.savefig(FIG / "fig_dataflow.pdf", metadata={"CreationDate": None})
+    fig.savefig(FIG / "fig_pipeline.pdf", metadata={"CreationDate": None})
+    plt.close(fig)
+    return "fig_dataflow"
 
 
 # ------------------------------------------------------------------ 1 agreement matrix
@@ -1237,8 +1240,9 @@ def fig_heterogeneity():
     base = base[(base.population == "primary") & (base.term == "same_root")
                 & (base.inference == "delete-one-root jackknife")].iloc[0]
     fig = plt.figure(figsize=(FULL, 2.75))
-    gs = fig.add_gridspec(1, 5, width_ratios=[1.1, 0.36, 0.2, 0.8, 1.45], wspace=0.06,
-                          left=0.135, right=0.995, top=0.88, bottom=0.2)
+    # a spacer column after panel (b) keeps panel (c)'s y tick labels off panel (b) (audit MA-07)
+    gs = fig.add_gridspec(1, 6, width_ratios=[1.1, 0.36, 0.2, 0.95, 0.24, 1.35], wspace=0.06,
+                          left=0.135, right=0.995, top=0.88, bottom=0.27)
     ax, axb = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
     # (a) per root, with same-root pairs as bars
     r = h[h.analysis == "per root"].reset_index(drop=True)
@@ -1277,14 +1281,14 @@ def fig_heterogeneity():
     ax.scatter(x, c.estimate, s=6 + 60 * np.sqrt(c.pairs / c.pairs.max()), marker="s",
                color=BLUE, ec="white", lw=0.5, zorder=4)
     ax.set_xticks(x, [f"{b_}\n({int(n):,})" for b_, n in
-                      zip(["<.30", ".30–.50", ".50–.60", "≥.60"], c.pairs)], fontsize=7.6)
+                      zip(["<0.30", "0.30–\n0.50", "0.50–\n0.60", "≥0.60"], c.pairs)], fontsize=7.6)
     ax.set_xlim(-0.5, len(c) - 0.5)
     ax.set_xlabel("Lower accuracy (pairs)")
     ax.set_title("(b) By capability", fontsize=9)
     ax.set_ylim(0, 0.32)
     ax.yaxis.set_label_position("left")
     # (c) per subject, category by marker shape and colour
-    ax = fig.add_subplot(gs[4])
+    ax = fig.add_subplot(gs[5])
     ax.axhspan(base.ci_low, base.ci_high, color=LBLUE, alpha=0.35, lw=0)
     ax.axhline(base.estimate, color=BLUE, lw=0.6, ls=(0, (3, 2)))
     x = np.arange(len(sub))
@@ -1301,11 +1305,11 @@ def fig_heterogeneity():
                     arrowprops=dict(arrowstyle="-", color=GREY, lw=0.4, shrinkA=0, shrinkB=1))
     ax.legend(handles=[Line2D([], [], marker=mk, ls="", color=col, mfc="white" if mk != "o" else col,
                               ms=4, label=n) for n, (col, mk) in CAT_STYLE.items()],
-              frameon=False, loc="upper left", fontsize=7.8, ncol=2, handletextpad=0.2,
-              columnspacing=0.6, borderaxespad=0.2)
+              frameon=False, loc="upper left", fontsize=7.8, ncol=1, handletextpad=0.2,
+              labelspacing=0.25, borderaxespad=0.2)
     ax.set_xticks([])
     ax.set_xlabel(f"{len(sub)} MMLU subjects, sorted")
-    ax.set_title("(c) By subject (exploratory, unadjusted)", fontsize=9)
+    ax.set_title("(c) By subject (exploratory)", fontsize=9)
     ax.set_ylim(0, 0.25)
     return save(fig, "fig_heterogeneity")
 
@@ -1445,13 +1449,38 @@ def fig_accuracy():
     return save(fig, "fig_accuracy")
 
 
-ALL = {"precision": fig_precision, "workflow": fig_workflow, "schematic": fig_schematic,
-       "dataflow": fig_dataflow, "agreement": fig_agreement, "gate": fig_gate,
-       "forest": fig_forest, "rawadj": fig_rawadj, "inference": fig_inference,
-       "outcomes": fig_outcomes, "itemnull": fig_itemnull, "controls": fig_controls,
-       "heatmap": fig_heatmap, "gap": fig_gap, "dose": fig_dose, "timing": fig_timing,
-       "itemnull_main": fig_itemnull_main, "heterogeneity": fig_heterogeneity,
-       "detection": fig_detection, "accuracy": fig_accuracy}
+try:
+    import advanced_figure_redesign as AFR
+    _AFR_LOADED = True
+except ImportError:
+    _AFR_LOADED = False
+
+ALL = {
+    "precision": fig_precision,
+    "workflow": fig_workflow,
+    "schematic": AFR.fig_schematic if _AFR_LOADED else fig_schematic,
+    "dataflow": fig_dataflow,
+    "pipeline": fig_dataflow,
+    "dataset_composition": AFR.fig_dataset_composition if _AFR_LOADED else fig_accuracy,
+    "agreement": AFR.fig_agreement if _AFR_LOADED else fig_agreement,
+    "gate": fig_gate,
+    "forest_flagship": AFR.fig_forest_flagship if _AFR_LOADED else fig_forest,
+    "forest": fig_forest,
+    "rawadj": fig_rawadj,
+    "inference": AFR.fig_inference if _AFR_LOADED else fig_inference,
+    "outcomes": fig_outcomes,
+    "itemnull": fig_itemnull,
+    "controls": fig_controls,
+    "heatmap": fig_heatmap,
+    "gap": AFR.fig_gap if _AFR_LOADED else fig_gap,
+    "dose": AFR.fig_dose if _AFR_LOADED else fig_dose,
+    "timing": AFR.fig_timing if _AFR_LOADED else fig_timing,
+    "itemnull_main": fig_itemnull_main,
+    "robustness_influence": AFR.fig_robustness_influence if _AFR_LOADED else fig_rawadj,
+    "heterogeneity": AFR.fig_heterogeneity if _AFR_LOADED else fig_heterogeneity,
+    "detection": fig_detection,
+    "accuracy": fig_accuracy,
+}
 
 
 README_FIGS = ["gap", "dose", "timing", "heterogeneity", "detection", "dataflow", "forest"]

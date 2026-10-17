@@ -1,0 +1,18 @@
+page,text_density,figures,tables,whitespace,crowding,balance,rating,action
+1,"high (title, abstract, 2-col start)",0,0,none,none,good,GREEN,"Template placeholders (date, DOI, volume) are expected at submission"
+2,high,0,0,none,none,good,GREEN,-
+3,medium,1,0,none,Fig. 1 full width,good,GREEN,-
+4,high,0,1,none,Table I full width,good,GREEN,-
+5,medium,1,1,none,Fig. 2 and Table II both full width,acceptable,GREEN,Two full-width floats on one page; acceptable
+6,medium,1,0,small gap under Fig. 3,none,good,GREEN,-
+7,medium,2,0,column ends,Figs. 4 (wide) and 5 (column),good,GREEN,-
+8,high,0,1,none,Table III column,good,GREEN,-
+9,medium,1,0,none,none,good,GREEN,-
+10,medium,1,1,none,"Table IV and Fig. 7, both full width, stacked",top-heavy,YELLOW,Optional: let Fig. 7 float to the next page (text only below 40%)
+11,high,1,0,none,none,good,GREEN,-
+12,medium,2,0,none,Figs. 9 and 10 side by side at column width,good,GREEN,-
+13,high,0,1,none,Table V full width,good,GREEN,-
+14,medium,1,0,none,"Fig. 11 full width, tick-label collisions",good,YELLOW,Fix Fig. 11 panel (b) ticks and panel (c) axis overlap (MA-07)
+15,high,0,0,none,none,good,GREEN,-
+16,high (references),0,0,none,none,good,GREEN,-
+17,very low (five biographies in one column),0,0,about 85% of the page,none,poor,RED,"Dead page: complete biographies (MA-06) and shorten so that they fit on page 16, or accept as IEEE convention"

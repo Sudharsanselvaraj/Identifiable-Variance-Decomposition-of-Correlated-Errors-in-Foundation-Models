@@ -1,0 +1,105 @@
+{
+ "obs16": {
+  "n": 16,
+  "objective_offset_spread_over_300_thetas": 1.0693668173189508e-12,
+  "repo_converged": true,
+  "dense_objective_at_repo_optimum": -11.892363650688736,
+  "dense_objective_at_dense_optimum": -12.12108911553242,
+  "repo_minus_dense_objective": 0.22872546484368428,
+  "repo_variances": [
+   0.03357,
+   0.0,
+   0.04826
+  ],
+  "dense_variances": [
+   0.02416,
+   0.02489,
+   0.02913
+  ]
+ },
+ "sel22": {
+  "n": 22,
+  "objective_offset_spread_over_300_thetas": 2.120970066243899e-12,
+  "repo_converged": true,
+  "dense_objective_at_repo_optimum": -23.00689690612214,
+  "dense_objective_at_dense_optimum": -23.006547344412443,
+  "repo_minus_dense_objective": -0.00034956170969735467,
+  "repo_variances": [
+   0.06475,
+   0.0,
+   0.02005
+  ],
+  "dense_variances": [
+   0.06475,
+   1e-05,
+   0.02004
+  ]
+ },
+ "cand47": {
+  "n": 47,
+  "objective_offset_spread_over_300_thetas": 1.0032863428932615e-11,
+  "repo_converged": true,
+  "dense_objective_at_repo_optimum": -42.274216692380236,
+  "dense_objective_at_dense_optimum": -42.27421669240613,
+  "repo_minus_dense_objective": 2.589217729109805e-11,
+  "repo_variances": [
+   0.05275,
+   0.03201,
+   0.02659
+  ],
+  "dense_variances": [
+   0.05275,
+   0.03201,
+   0.02659
+  ]
+ },
+ "nested72": {
+  "n": 72,
+  "objective_offset_spread_over_300_thetas": 4.880007509200368e-11,
+  "repo_converged": true,
+  "dense_objective_at_repo_optimum": -83.54577314767755,
+  "dense_objective_at_dense_optimum": -83.54577314767745,
+  "repo_minus_dense_objective": -9.947598300641403e-14,
+  "repo_variances": [
+   0.02135,
+   0.0,
+   0.02796
+  ],
+  "dense_variances": [
+   0.01191,
+   0.00944,
+   0.02796
+  ]
+ },
+ "balanced6x6x2": {
+  "n": 72,
+  "objective_offset_spread_over_300_thetas": 1.3299938927957555e-10,
+  "repo_converged": true,
+  "dense_objective_at_repo_optimum": -78.69643196154601,
+  "dense_objective_at_dense_optimum": -78.69643196167071,
+  "repo_minus_dense_objective": 1.2470025012589758e-10,
+  "repo_variances": [
+   0.01719,
+   0.0401,
+   0.02628
+  ],
+  "dense_variances": [
+   0.01719,
+   0.0401,
+   0.02628
+  ]
+ },
+ "anova_balanced": {
+  "anova": [
+   0.1398510493944767,
+   0.1311633866812772,
+   0.09010375271820255
+  ],
+  "repo_reml": [
+   0.13985156164006252,
+   0.13116323910099717,
+   0.09010366025636607
+  ],
+  "converged": true
+ }
+}

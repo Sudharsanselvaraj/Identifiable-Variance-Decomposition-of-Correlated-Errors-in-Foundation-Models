@@ -1,0 +1,860 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs,float,caption,rotating}
+\usepackage{url,array}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\thetable}{S\Roman{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\graphicspath{{./}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\newcommand{\rpCand}{47}
+\newcommand{\rpRoster}{22}
+\newcommand{\rpManifest}{20}
+\newcommand{\rpImpute}{2}
+\newcommand{\rpRows}{16}
+\newcommand{\rpBf}{15}
+\newcommand{\rpFour}{1}
+\newcommand{\rpFailed}{16}
+\newcommand{\rpMissing}{4}
+\newcommand{\rpMin}{605.0}
+\newcommand{\rpUnrunMin}{322.3}
+\newcommand{\rpUnrunPct}{53}
+\newcommand{\rpItems}{14,042}
+\newcommand{\rpGoldA}{0.2295}
+\newcommand{\rpGoldAPct}{22.9}
+\newcommand{\rpGoldBPct}{24.7}
+\newcommand{\rpGoldCPct}{25.5}
+\newcommand{\rpGoldDPct}{26.9}
+\newcommand{\rpErrors}{34}
+\newcommand{\rpTests}{22}
+\newcommand{\rpRank}{14}
+\newcommand{\rpRankNeeded}{15}
+\newcommand{\rpEraVar}{$2.1\times 10^{-9}$}
+\newcommand{\rpFamVar}{0.0027}
+\newcommand{\rpUniqVar}{0.0478}
+\newcommand{\rpFamLo}{$1.4\times 10^{-5}$}
+\newcommand{\rpFamHi}{0.996}
+\newcommand{\rpBootLo}{$3.4\times 10^{-8}$}
+\newcommand{\rpBootHi}{0.776}
+\newcommand{\rpRmseObs}{0.302}
+\newcommand{\rpRmseSel}{0.256}
+\newcommand{\rpRmseCand}{0.189}
+\newcommand{\rpSpanH}{39}
+\newcommand{\rpFirst}{16 Aug 2026 18:08}
+\newcommand{\rpLast}{18 Aug 2026 09:12}
+\newcommand{\rpChanceN}{6}
+\newcommand{\rpChanceLo}{0.229}
+\newcommand{\rpChanceHi}{0.251}
+\newcommand{\rpQwenAcc}{0.229}
+\newcommand{\rpQwenLb}{0.584}
+\newcommand{\rpRepoDiff}{6}
+\newcommand{\rpAccMin}{0.229}
+\newcommand{\rpAccMax}{0.807}
+\newcommand{\rpProfFam}{0.10}
+\newcommand{\rpProfEra}{0.04}
+\newcommand{\rpRemlGap}{0.23}
+\newcommand{\rpPods}{5}
+\newcommand{\rpHosts}{4}
+\newcommand{\rpEvalPods}{3}
+\newcommand{\rpEvalPodH}{22.3}
+\newcommand{\rpAllPodH}{23.7}
+\newcommand{\rpVolOne}{300}
+\newcommand{\rpVolTwo}{321}
+\newcommand{\rpVolDeleted}{01 Sep 2026}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+\newcounter{algstep}
+\newenvironment{algsteps}{\footnotesize\setcounter{algstep}{0}\begin{list}{\textbf{\thealgstep:}}{\usecounter{algstep}\setlength{\labelwidth}{14pt}\setlength{\labelsep}{4pt}\setlength{\leftmargin}{20pt}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}}}{\end{list}}
+\newcommand{\algind}[1]{\hspace*{#1.1em}}
+\newcommand{\algkw}[1]{\textbf{#1}}
+\title{Supplementary Material\\[4pt]\large Lineage and Release Timing in Correlated Errors of Open-Weight Language Models: A Pair-Level Study}
+\author{Sudharsan S, S. Kanaga Suba Raja, Shree Harish V,\\ Chin-Shiuh Shieh, Mong-Fong Horng, Lavanya R}
+\date{}
+\begin{document}
+\sloppy
+\maketitle
+\noindent This supplement holds material moved from the main paper: the per-model precision analysis that motivates the pair-level design (S1), the record of findings withdrawn from the earlier version of this work (S2), the simulation check and its post-hoc audit (S3), detailed robustness results for every sample (S4), the exploratory analysis of agreement as a signal of shared lineage (S5), the post-hoc analyses added after the third review (S6), and the execution record and data-integrity audit of the earlier per-model evaluation, which is not used for inference (S7); and the lineage-resolution algorithm (S8). Every table and figure is generated from the committed outputs by the repository's table and figure scripts. The text of this supplement was drafted with AI assistance~\cite{claude2026}, as disclosed in the Acknowledgment of the main paper.
+
+\section*{S1. Why per-model variance decomposition is not enough}\label{sec:precision}
+
+\subsection*{Model and identification}
+Let $Y_i$ be a per-model trait (e.g., accuracy), with family $f(i)$ and release quarter $e(i)$:
+\begin{equation}
+\begin{aligned}
+Y_i &= \mu + \alpha_{f(i)} + \beta_{e(i)} + u_i,\\
+\alpha &\sim \mathcal{N}(0,\sigma^2_L),\quad \beta \sim \mathcal{N}(0,\sigma^2_E),\quad u \sim \mathcal{N}(0,\sigma^2_U),
+\end{aligned}
+\label{eq:vc}
+\end{equation}
+so that $\operatorname{Var}(\mathbf{y}) = \sigma^2_L Z_F Z_F^\top + \sigma^2_E Z_E Z_E^\top + \sigma^2_U I$, with only the intercept as a fixed effect. The variance components are identified when the covariance basis $\{Z_F Z_F^\top, Z_E Z_E^\top, I\}$ is linearly independent. The rank of the fixed-effects dummy design $[\mathbf{1} \mid Z_F \mid Z_E]$, used as the gate in the earlier version of this work, is not the relevant condition for this model: for the sixteen models evaluated there, that design is rank-deficient (rank 14 of 15) while the covariance basis has full rank (3 of 3). Its condition number also depends on the arbitrary choice of reference level (TABLE~\ref{tab:precision}).
+
+\subsection*{Precision}
+Identification does not imply precision. For each design we compute the expected restricted-likelihood information $I_{jk} = \tfrac12\operatorname{tr}(P V_j P V_k)$ at four share scenarios (lineage-dominant 0.5/0.2/0.3, era-dominant 0.2/0.5/0.3, balanced, and low-signal 0.1/0.1/0.8), the delta-method standard error of each share, and, as the verdict, the Monte Carlo root-mean-square error (RMSE) of the share estimates under the same REML estimator (500 replicates per scenario). The analytic standard error approximates the Monte Carlo RMSE (e.g., 0.289 versus 0.285 for the family share of the sixteen-model design in the lineage-dominant scenario) but overstates it in the low-signal scenario (era share: 0.411 versus 0.275), so it is a conservative screen before any measurement and the Monte Carlo RMSE is the verdict. The optimiser (a single Nelder--Mead start) stops short of the global maximum of the restricted likelihood in 0--15\% of the Monte Carlo replicates, most often in the low-signal scenario; recomputing the RMSEs with a global optimiser changes none of them by more than 0.02 (\texttt{audit/tools/independent\_reml\_rmse.py}), so the verdicts are unchanged.
+
+\begin{table}[H]
+\caption{\textbf{Precision of family and era variance shares for per-model traits.} FE: fixed-effects dummy design used as a gate in the earlier version; $\kappa$ range is over every choice of reference levels. Covariance-basis rank 3/3 means the variance components are identified. The last column is the worst-case Monte Carlo RMSE of either share across four scenarios (500 replicates each).}
+\label{tab:precision}
+\centering
+\footnotesize
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lcccccc}
+\toprule
+Design & Families & Quarters & FE full rank & $\kappa(X^\top X)$ range & Cov.\ basis & Worst RMSE \\
+\midrule
+16 evaluated models & 5 & 11 & no & singular & 3/3 & 0.302 \\
+22-model selection & 6 & 14 & yes & 285--1526 & 3/3 & 0.256 \\
+47-model candidate frame & 6 & 14 & yes & 166--1116 & 3/3 & 0.189 \\
+30-model ``sufficient'' design & 6 & 8 & yes & 91--144 & 3/3 & 0.194 \\
+42-model sweep design & 7 & 8 & yes & 83--113 & 3/3 & 0.182 \\
+nested reference (72) & 6 & 6 & no & singular & 2/3 & not identified \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+No design reaches an RMSE of 0.10 for both shares (TABLE~\ref{tab:precision}): not the sixteen evaluated models (0.30), not the 47-model candidate frame (0.19), and not the 30-model configuration the earlier version described as sufficient (0.19). Removing the single model responsible for the fixed-effects rank deficiency leaves the RMSE unchanged (0.302). The binding constraint is the number of \emph{levels} of each factor: more models per level help only up to a point (with six families and fourteen quarters, 22 models give 0.256 and 47 give 0.189). In staggered designs (Fig.~\ref{fig:scaling}), bringing both shares within $\pm 0.10$ requires on the order of sixty families and fourteen quarters; with eight quarters the era share never falls below about 0.14. Because release quarters are few by construction, a per-model decomposition is a poor instrument for the paper's research questions in populations like those examined here. Within the designs and scenarios examined, this motivates the pair-level design; it does not show that the shares are inestimable under every design, only that the required numbers of families and quarters exceed those available.
+
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{precision_scaling.pdf}
+\caption{\textbf{Why per-model variance decomposition is too imprecise.} Worst-case Monte Carlo RMSE of the family or era variance share across four scenarios, for staggered designs with 8 or 14 release quarters and for five candidate designs from real populations (crosses, labelled by number of models). The dashed line marks 0.10. RMSE is the error of the estimated share, not a confidence-interval half-width. Traits are simulated on each design's family and quarter structure; the design labelled 16 takes only the family and quarter labels of the 16 models run in the earlier per-model evaluation (Section~S7), not their measured accuracies, and the figure does not validate those measurements.}
+\label{fig:scaling}
+\end{figure}
+
+\section*{S2. Changes from the earlier version}\label{app:v1}
+The earlier version of this manuscript (archived in the repository as \texttt{paper/src/archive/}) reported a sixteen-model evaluation and an identifiability gate. TABLE~\ref{tab:v1} lists each finding of that version that is withdrawn or corrected, why, and how it is treated here.
+
+\begin{table}[H]
+\caption{\textbf{Findings of the earlier version and their treatment.}}
+\label{tab:v1}
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{p{0.31\textwidth}p{0.36\textwidth}p{0.27\textwidth}}
+\toprule
+Earlier claim & Reason & Current treatment \\
+\midrule
+Variance components ``not identifiable'' (fixed-effects dummy-design gate) & Random-effects model identified (basis rank 3/3); condition number depends on reference level (115--585) & Withdrawn; imprecision quantified (Section~S1) \\
+Item-level predictions; Qwen-7B accuracy 0.2294 & Code read only option~A's log-likelihood; 0.2294 is the all-A rate & Withdrawn; code fixed; validation against stored correctness (main paper, Section~III) \\
+30-model design ``passes'' at $\kappa \leq 50$ & Its $\kappa$ is 93 & Corrected \\
+Sweep enforced crossing and connectedness & 100 of 105 crossed, 60 connected & Corrected \\
+LPM and GLMM both hit the era boundary in 20--60\% of replicates & Only the GLMM; LPM 0--6.7\% & Corrected \\
+Nested-design detector: ``zero silent coverage'' & Undefined: no replicate went undetected & Corrected \\
+Sixteen-model population as pre-specified & Four planned models not run (GPU budget); the DeepSeek imputation was specified but not executed; per-question outputs invalid & Arm not used for inference (Section~S7) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{S3. Simulation check of separability}
+The main paper (Section~IV-G) describes the simulated data and criteria. Table~\ref{tab:pairgate} gives the pre-specified check (20 replicates per scenario) for three caps on the number of models per root; Table~\ref{tab:gateaudit} gives the post-hoc audit with 500 replicates, shown in Fig.~\ref{fig:gateaudit}. With 20 replicates the rates move in steps of five points, which explains why the audit ranks the caps differently. Cap 40 remains the primary design because it was the dated choice made before any pair outcome was computed.
+
+\begin{table}[H]
+\caption{\textbf{Pre-specified simulation check} (primary roster, 14{,}042 simulated items, 20 replicates per scenario). Null: largest false-rejection rate. Leakage: largest rejection of the wrong coefficient. Power: rejection of the lineage / same-month coefficient at the stated effect weight.}
+\label{tab:pairgate}
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{rrcccc}
+\toprule
+Cap & $N$ & Null & Leakage & Power $\lambda{=}0.05$ & Power $\lambda{=}0.03$ \\
+\midrule
+15 & 561 & 15\% & 20\% & 100\% / 100\% & 50\% / 75\% \\
+40 & 613 & 5\% & 10\% & 100\% / 100\% & 40\% / 95\% \\
+none & 721 & 10\% & 15\% & 100\% / 100\% & 95\% / 95\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\caption{\textbf{Post-hoc gate audit} (500 replicates per truth; Wilson 95\% intervals, in percent). Null: largest rejection rate of any term under no effect. Leakage: largest cross-term rejection across $\lambda \in \{0.03, 0.05, 0.10\}$. Power: rejection of the lineage (L) or release-month (E) term. Post hoc.}
+\label{tab:gateaudit}
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrcccccc}
+\toprule
+Sample & Cap & $N$ & Null & Leakage & L, $\lambda{=}0.05$ & E, $\lambda{=}0.05$ & L, $\lambda{=}0.03$ & E, $\lambda{=}0.03$ \\
+\midrule
+Primary & 15 & 561 & 6.0 [4.2, 8.4] & 7.2 [5.2, 9.8] & 99.6 [98.6, 99.9] & 100.0 [99.2, 100.0] & 40.2 [36.0, 44.6] & 83.8 [80.3, 86.8] \\
+Primary & 40 & 613 & 7.8 [5.8, 10.5] & 10.8 [8.4, 13.8] & 100.0 [99.2, 100.0] & 100.0 [99.2, 100.0] & 63.2 [58.9, 67.3] & 87.8 [84.6, 90.4] \\
+Primary & none & 721 & 6.6 [4.7, 9.1] & 7.2 [5.2, 9.8] & 100.0 [99.2, 100.0] & 100.0 [99.2, 100.0] & 90.4 [87.5, 92.7] & 90.2 [87.3, 92.5] \\
+Expanded & 40 & 967 & 5.6 [3.9, 8.0] & 12.6 [10.0, 15.8] & 100.0 [99.2, 100.0] & 100.0 [99.2, 100.0] & 93.6 [91.1, 95.4] & 97.8 [96.1, 98.8] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_gate_audit.pdf}
+\caption{\textbf{Post-hoc audit of the simulation check} (500 replicates per scenario; Wilson 95\% intervals). (a) False rejection of each coefficient under no effect. (b) Leakage: rejection of the lineage coefficient under release-time-only effects ($\lambda_E$), and the larger rejection rate of the 0- and 1--2-month coefficients under lineage-only effects ($\lambda_L$). (c) Power. Upper tick labels give the strength of the simulated effect; lower labels give the coefficient tested and the effect simulated. $\lambda_L$: lineage effect (probability of a root-specific wrong option); $\lambda_E$: release-time effect (probability of a month-specific wrong option); root: shared-root coefficient; month: the 0- or 1--2-month coefficient, whichever is rejected more often; 0 mo: same-month coefficient. Dashed lines: the pre-specified criteria. The chosen design (primary, cap 40) exceeds the 10\% leakage criterion at $\lambda_E = 0.10$ (10.8\%).}
+\label{fig:gateaudit}
+\end{figure}
+
+\section*{S4. Detailed robustness results}
+The main paper's robustness table reports the primary sample. The tables below give every sample; figures show the same estimates. ``Same month'' is the 0-month gap bin relative to 12 or more months. S2: models with accuracy $\geq 0.30$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{exp04_forest.pdf}
+\caption{\textbf{Shared-root and same-month coefficients in the twelve analyses fixed before any pair outcome} (main paper, TABLE~IV; model-level dyadic 95\% CIs, narrower than the headline jackknife interval, 10.8--15.8). (a) and (b) share one scale; (c) magnifies the dotted region of (b), so that the sign changes of the same-month coefficient are visible. Diamonds: primary specifications.}
+\label{fig:forest}
+\end{figure}
+
+\begin{table}[H]
+\caption{\textbf{Coefficients with and without the accuracy terms} (95\% CIs from the delete-one-root jackknife).}
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Primary} & \multicolumn{2}{c}{Expanded} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Term & Without & With & Without & With \\
+\midrule
+Shared root & $+0.283$ [$+0.251$, $+0.315$] & $+0.133$ [$+0.108$, $+0.158$] & $+0.240$ [$+0.205$, $+0.275$] & $+0.127$ [$+0.110$, $+0.145$] \\
+Same month & $+0.087$ [$+0.051$, $+0.122$] & $+0.004$ [$-0.005$, $+0.013$] & $+0.092$ [$+0.065$, $+0.119$] & $+0.006$ [$-0.002$, $+0.014$] \\
+1--2 months & $+0.085$ [$+0.048$, $+0.123$] & $0.000$ [$-0.007$, $+0.007$] & $+0.087$ [$+0.060$, $+0.114$] & $+0.002$ [$-0.005$, $+0.010$] \\
+3--5 months & $+0.065$ [$+0.031$, $+0.099$] & $-0.001$ [$-0.009$, $+0.007$] & $+0.078$ [$+0.050$, $+0.107$] & $+0.001$ [$-0.007$, $+0.008$] \\
+6--11 months & $+0.029$ [$+0.012$, $+0.046$] & $-0.001$ [$-0.008$, $+0.006$] & $+0.055$ [$+0.031$, $+0.079$] & $+0.002$ [$-0.006$, $+0.009$] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\caption{\textbf{Inference procedures.} $^\dagger$Pre-specified. Root-level procedures treat lineage roots as the unit of dependence.}
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lllcc}
+\toprule
+Sample & Term & Standard error & Estimate [95\% CI] & $p$ \\
+\midrule
+Primary & same root & model-dyadic$^\dagger$ & $+0.133$ [$+0.118$, $+0.148$] & $<$0.001 \\
+Primary & same root & root-dyadic & $+0.133$ [$+0.114$, $+0.152$] & $<$0.001 \\
+Primary & same root & delete-one-root jackknife & $+0.133$ [$+0.108$, $+0.158$] & $<$0.001 \\
+\hline
+Primary & same month & model-dyadic$^\dagger$ & $+0.0039$ [$-0.0029$, $+0.0106$] & 0.263 \\
+Primary & same month & root-dyadic & $+0.0039$ [$-0.0041$, $+0.0118$] & 0.343 \\
+Primary & same month & delete-one-root jackknife & $+0.0039$ [$-0.0048$, $+0.0125$] & 0.383 \\
+\hline
+Primary, S2 & same root & model-dyadic$^\dagger$ & $+0.120$ [$+0.105$, $+0.135$] & $<$0.001 \\
+Primary, S2 & same root & root-dyadic & $+0.120$ [$+0.103$, $+0.136$] & $<$0.001 \\
+Primary, S2 & same root & delete-one-root jackknife & $+0.120$ [$+0.098$, $+0.142$] & $<$0.001 \\
+\hline
+Primary, S2 & same month & model-dyadic$^\dagger$ & $-0.0145$ [$-0.0268$, $-0.0022$] & 0.021 \\
+Primary, S2 & same month & root-dyadic & $-0.0145$ [$-0.0269$, $-0.0021$] & 0.022 \\
+Primary, S2 & same month & delete-one-root jackknife & $-0.0145$ [$-0.0303$, $+0.0013$] & 0.072 \\
+\hline
+Expanded & same root & model-dyadic$^\dagger$ & $+0.127$ [$+0.115$, $+0.140$] & $<$0.001 \\
+Expanded & same root & root-dyadic & $+0.127$ [$+0.112$, $+0.143$] & $<$0.001 \\
+Expanded & same root & delete-one-root jackknife & $+0.127$ [$+0.110$, $+0.145$] & $<$0.001 \\
+\hline
+Expanded & same month & model-dyadic$^\dagger$ & $+0.0059$ [$-0.0003$, $+0.0121$] & 0.061 \\
+Expanded & same month & root-dyadic & $+0.0059$ [$-0.0017$, $+0.0135$] & 0.128 \\
+Expanded & same month & delete-one-root jackknife & $+0.0059$ [$-0.0023$, $+0.0142$] & 0.160 \\
+\hline
+Expanded, S2 & same root & model-dyadic$^\dagger$ & $+0.122$ [$+0.111$, $+0.133$] & $<$0.001 \\
+Expanded, S2 & same root & root-dyadic & $+0.122$ [$+0.108$, $+0.136$] & $<$0.001 \\
+Expanded, S2 & same root & delete-one-root jackknife & $+0.122$ [$+0.105$, $+0.139$] & $<$0.001 \\
+\hline
+Expanded, S2 & same month & model-dyadic$^\dagger$ & $-0.0089$ [$-0.0185$, $+0.0008$] & 0.071 \\
+Expanded, S2 & same month & root-dyadic & $-0.0089$ [$-0.0191$, $+0.0013$] & 0.088 \\
+Expanded, S2 & same month & delete-one-root jackknife & $-0.0089$ [$-0.0218$, $+0.0040$] & 0.178 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+
+\begin{table}[H]
+\caption{\textbf{Outcome and weighting variants} (95\% CIs, model-level dyadic SEs). Every pair has at least 1{,}166 jointly wrong items, so the variant restricted to pairs with at least 1{,}000 is identical to the pre-specified fit.}
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llccc}
+\toprule
+Sample & Variant & Shared root & Same month & $p$ (same month) \\
+\midrule
+Primary & primary outcome, OLS (pre-specified) & $+0.133$ [$+0.118$, $+0.148$] & $+0.0039$ [$-0.0029$, $+0.0106$] & 0.263 \\
+Primary & WLS, weight = jointly-wrong items & $+0.142$ [$+0.125$, $+0.159$] & $+0.0117$ [$+0.0016$, $+0.0217$] & 0.023 \\
+Primary & pairs with $\geq$ 1000 jointly-wrong items & $+0.133$ [$+0.118$, $+0.148$] & $+0.0039$ [$-0.0029$, $+0.0106$] & 0.263 \\
+Primary & phi of error indicators (secondary) & $+0.170$ [$+0.149$, $+0.191$] & $+0.0184$ [$+0.0097$, $+0.0272$] & $<$0.001 \\
+Primary & agreement minus option-distribution chance (exploratory) & $+0.125$ [$+0.111$, $+0.140$] & $-0.0018$ [$-0.0046$, $+0.0011$] & 0.227 \\
+\hline
+Expanded & primary outcome, OLS (pre-specified) & $+0.127$ [$+0.115$, $+0.140$] & $+0.0059$ [$-0.0003$, $+0.0121$] & 0.061 \\
+Expanded & WLS, weight = jointly-wrong items & $+0.136$ [$+0.122$, $+0.151$] & $+0.0114$ [$+0.0033$, $+0.0195$] & 0.006 \\
+Expanded & pairs with $\geq$ 1000 jointly-wrong items & $+0.127$ [$+0.115$, $+0.140$] & $+0.0059$ [$-0.0003$, $+0.0121$] & 0.061 \\
+Expanded & phi of error indicators (secondary) & $+0.163$ [$+0.146$, $+0.180$] & $+0.0194$ [$+0.0118$, $+0.0270$] & $<$0.001 \\
+Expanded & agreement minus option-distribution chance (exploratory) & $+0.116$ [$+0.105$, $+0.127$] & $+0.0007$ [$-0.0019$, $+0.0033$] & 0.604 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{fig_outcomes.pdf}
+\caption{\textbf{Outcome and weighting variants} (95\% CIs). Phi is a correlation, on a different scale.}
+\end{figure}
+
+\begin{table}[H]
+\caption{\textbf{Item-difficulty-aware nulls} (post hoc). Mean: average outcome across pairs. 95\% CIs and $p$-values from the delete-one-root jackknife. N1a: observed agreement minus the item-level distractor null computed from all models; N1b: the same with roots weighted equally; N2: co-failure beyond a Rasch model, per item.}
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llcccccc}
+\toprule
+Sample & Outcome & Mean & Shared root & $p$ & Same month & $p$ \\
+\midrule
+Primary & Same-wrong agreement (primary outcome) & $0.423$ & $+0.133$ [$+0.108$, $+0.158$] & $<$0.001 & $+0.0039$ [$-0.0048$, $+0.0125$] & 0.383 \\
+Primary & N1a: minus item distractor null & $0.002$ & $+0.133$ [$+0.107$, $+0.159$] & $<$0.001 & $+0.0040$ [$-0.0047$, $+0.0127$] & 0.367 \\
+Primary & N1b: as N1a, roots weighted equally & $0.019$ & $+0.133$ [$+0.108$, $+0.159$] & $<$0.001 & $+0.0038$ [$-0.0049$, $+0.0124$] & 0.393 \\
+Primary & N2: co-failure over Rasch null (per item) & $0.000$ & $+0.040$ [$+0.032$, $+0.048$] & $<$0.001 & $+0.0036$ [$+0.0012$, $+0.0060$] & 0.003 \\
+\hline
+Primary, S2 & Same-wrong agreement (primary outcome) & $0.551$ & $+0.120$ [$+0.098$, $+0.142$] & $<$0.001 & $-0.0145$ [$-0.0303$, $+0.0013$] & 0.072 \\
+Primary, S2 & N1a: minus item distractor null & $0.000$ & $+0.119$ [$+0.096$, $+0.142$] & $<$0.001 & $-0.0138$ [$-0.0310$, $+0.0034$] & 0.116 \\
+Primary, S2 & N1b: as N1a, roots weighted equally & $0.023$ & $+0.120$ [$+0.097$, $+0.143$] & $<$0.001 & $-0.0143$ [$-0.0315$, $+0.0030$] & 0.104 \\
+Primary, S2 & N2: co-failure over Rasch null (per item) & $0.000$ & $+0.035$ [$+0.028$, $+0.042$] & $<$0.001 & $+0.0008$ [$-0.0019$, $+0.0036$] & 0.561 \\
+\hline
+Expanded & Same-wrong agreement (primary outcome) & $0.434$ & $+0.127$ [$+0.110$, $+0.145$] & $<$0.001 & $+0.0059$ [$-0.0023$, $+0.0142$] & 0.160 \\
+Expanded & N1a: minus item distractor null & $0.004$ & $+0.128$ [$+0.110$, $+0.146$] & $<$0.001 & $+0.0061$ [$-0.0024$, $+0.0146$] & 0.160 \\
+Expanded & N1b: as N1a, roots weighted equally & $0.024$ & $+0.128$ [$+0.110$, $+0.146$] & $<$0.001 & $+0.0062$ [$-0.0023$, $+0.0146$] & 0.154 \\
+Expanded & N2: co-failure over Rasch null (per item) & $0.000$ & $+0.038$ [$+0.032$, $+0.045$] & $<$0.001 & $+0.0036$ [$+0.0012$, $+0.0060$] & 0.003 \\
+\hline
+Expanded, S2 & Same-wrong agreement (primary outcome) & $0.547$ & $+0.122$ [$+0.105$, $+0.139$] & $<$0.001 & $-0.0089$ [$-0.0218$, $+0.0040$] & 0.178 \\
+Expanded, S2 & N1a: minus item distractor null & $0.000$ & $+0.122$ [$+0.105$, $+0.140$] & $<$0.001 & $-0.0088$ [$-0.0226$, $+0.0051$] & 0.214 \\
+Expanded, S2 & N1b: as N1a, roots weighted equally & $0.019$ & $+0.123$ [$+0.106$, $+0.141$] & $<$0.001 & $-0.0088$ [$-0.0229$, $+0.0052$] & 0.216 \\
+Expanded, S2 & N2: co-failure over Rasch null (per item) & $0.000$ & $+0.037$ [$+0.031$, $+0.043$] & $<$0.001 & $+0.0016$ [$-0.0028$, $+0.0060$] & 0.480 \\
+\bottomrule
+\end{tabular}}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_v2_item_null.pdf}
+\caption{\textbf{Item-level distractor null and Rasch co-failure comparison across model cohorts.} (a) Shared-root coefficient $b_L$ across four outcome specifications: standard pairwise agreement (pre-registered Eq. 1), item distractor null subtracted (N1a), root-weighted distractor null (N1b), and Rasch item difficulty null (N2). Point estimates and 95\% confidence intervals across Primary (590 models), Strict S2 (accuracy $\geq 0.30$, 343 models), and Expanded (928 models) cohorts. (b) Corresponding same-month release proximity coefficient $b_{\text{gap0}}$. Distractor-frequency subtraction leaves the lineage effect unchanged ($+13.3$~pp), and Rasch item co-failure leaves $+4.0$~pp ($p < 10^{-20}$); timing effects remain centered near zero. Conditional associations, not causal effects.}
+\label{fig:v2_item_null}
+\end{figure}
+
+\begin{table}[H]
+\caption{\textbf{Size and architecture controls} (exploratory; all include the S1 covariate). Entries: estimate (SE).}
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrcccc}
+\toprule
+Sample & Models & Shared root (root-clustered SE) & Shared root (+ size, architecture) & Same month (+ size, architecture) & Same architecture \\
+\midrule
+Primary & 590 & $+0.1328$ (0.0096) & $+0.1256$ (0.0082) & $+0.0071$ (0.0050) & $+0.0027$ (0.0026) \\
+Primary, S2 & 343 & $+0.1166$ (0.0086) & $+0.1018$ (0.0087) & $-0.0205$ (0.0110) & $+0.0182$ (0.0042) \\
+Expanded & 928 & $+0.1263$ (0.0072) & $+0.1201$ (0.0062) & $+0.0115$ (0.0045) & $+0.0050$ (0.0022) \\
+Expanded, S2 & 589 & $+0.1200$ (0.0069) & $+0.1085$ (0.0057) & $-0.0088$ (0.0081) & $+0.0181$ (0.0024) \\
+\bottomrule
+\end{tabular}}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{fig_controls.pdf}
+\caption{\textbf{Size and architecture controls} (95\% CIs, model-level dyadic SEs).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_v2_agreement_surface.pdf}
+\caption{\textbf{Pairwise agreement surface and decay against model capability controls} (primary sample, 173{,}755 pairs). (a) 2-D hexbin density (log scale) of conditional wrong-answer agreement $a_{ij}$ against capability sum ($\mathrm{acc}_i + \mathrm{acc}_j$). Orange circles denote same-root pairs ($n=2{,}020$). (b) Hexbin density of agreement $a_{ij}$ against capability gap ($|\mathrm{acc}_i - \mathrm{acc}_j|$). Red dashed line denotes uniform distractor choice ($a_{ij}=1/3$). Demonstrates strong non-linear dependence of agreement on capability sum and decay with capability divergence. Conditional associations, not causal effects.}
+\label{fig:v2_surface}
+\end{figure}
+
+\begin{table}[H]
+\caption{\textbf{Further post-hoc analyses} (delete-one-root jackknife 95\% CIs). Equivalence bound: largest absolute same-month coefficient not excluded by the 90\% interval. Root release month: gap bins from the roots' release months. CAPA: chance-adjusted agreement from chosen options. Clean sample: degenerate models removed and identical-prediction clusters collapsed. Config-consistent: models whose configuration file points to another root removed. Tree distance: primary sample only.}
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lcccc}
+\toprule
+ & Primary & Primary, S2 & Expanded & Expanded, S2 \\
+\midrule
+Same month: 90\% equivalence bound & $\pm$0.011 & $\pm$0.028 & $\pm$0.013 & $\pm$0.020 \\
+Root release month: shared root & $+0.131$ [$+0.108$, $+0.154$] & $+0.122$ [$+0.103$, $+0.140$] & $+0.119$ [$+0.101$, $+0.136$] & $+0.112$ [$+0.096$, $+0.127$] \\
+Root release month: same month & $-0.001$ [$-0.011$, $+0.010$] & $-0.022$ [$-0.040$, $-0.004$] & $+0.009$ [$-0.004$, $+0.022$] & $+0.001$ [$-0.017$, $+0.019$] \\
+CAPA outcome: shared root & $+0.194$ [$+0.153$, $+0.234$] & $+0.166$ [$+0.131$, $+0.201$] & $+0.183$ [$+0.156$, $+0.210$] & $+0.169$ [$+0.144$, $+0.195$] \\
+CAPA outcome: same month & $+0.013$ [$+0.002$, $+0.023$] & $-0.002$ [$-0.013$, $+0.010$] & $+0.014$ [$+0.004$, $+0.023$] & $+0.002$ [$-0.010$, $+0.014$] \\
+Clean sample: shared root & $+0.128$ [$+0.106$, $+0.150$] & $+0.117$ [$+0.096$, $+0.137$] & $+0.125$ [$+0.107$, $+0.142$] & $+0.120$ [$+0.104$, $+0.135$] \\
+Clean sample: same month & $-0.002$ [$-0.008$, $+0.003$] & $-0.015$ [$-0.031$, $+0.001$] & $+0.002$ [$-0.005$, $+0.009$] & $-0.009$ [$-0.022$, $+0.004$] \\
+Config-consistent lineage: shared root & $+0.135$ [$+0.108$, $+0.161$] & -- & -- & -- \\
+Tree distance 1 & $+0.185$ [$+0.157$, $+0.213$] & -- & -- & -- \\
+Tree distance 2 & $+0.136$ [$+0.117$, $+0.155$] & -- & -- & -- \\
+Tree distance 3+ & $+0.115$ [$+0.103$, $+0.128$] & -- & -- & -- \\
+Upload and root month together: same upload month & $+0.018$ [$+0.003$, $+0.033$] & $+0.013$ [$-0.007$, $+0.033$] & $+0.007$ [$-0.005$, $+0.019$] & $-0.007$ [$-0.021$, $+0.007$] \\
+Upload and root month together: same root month & $-0.015$ [$-0.030$, $-0.001$] & $-0.033$ [$-0.058$, $-0.007$] & $+0.005$ [$-0.012$, $+0.021$] & $+0.005$ [$-0.018$, $+0.027$] \\
+\bottomrule
+\end{tabular}}}
+\end{table}
+
+\section*{S5. Agreement as a signal of shared lineage}
+This analysis is post hoc and descriptive. If related models share wrong answers, a pair's agreement should carry information about whether the two share a root. In the primary sample, agreement alone separates same-root from different-root pairs with an area under the receiver operating characteristic curve (AUC) of 0.95, and agreement net of the accuracy and release-gap terms of the pre-specified model with 0.88 (Fig.~\ref{fig:detection}). Above an agreement of 0.7 lie 68\% of same-root pairs but only 2.1\% of different-root pairs. Because different-root pairs outnumber same-root pairs by 85 to 1, however, most pairs above that threshold are still unrelated (about 3{,}600 against 1{,}400), so agreement on one benchmark flags candidate relatives rather than establishing them. AUC here is a descriptive summary, not the accuracy of a validated lineage detector.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_detection.pdf}
+\caption{\textbf{Agreement as a signal of shared lineage} (primary sample; 2{,}020 same-root and 171{,}735 different-root pairs; densities). (a) Observed agreement on wrong answers. (b) Agreement after removing the accuracy and release-gap terms of the pre-specified model. (c) ROC curves for separating same-root from different-root pairs by each score; AUC: probability that a random same-root pair scores higher than a random different-root pair.}
+\label{fig:detection}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_v2_clustered_agreement.pdf}
+\caption{\textbf{Hierarchically clustered pairwise agreement matrix and within- vs. between-root contrast} (140 models from the 7 largest roots). (a) Ward hierarchical clustering on error distance ($1 - a_{ij}$) with top dendrogram. Left attribute bars denote root assignment, upload quarter, and MMLU accuracy. (b) Marginal bar chart of mean within-root agreement (navy) versus between-root agreement (grey) per lineage root with percentage-point excess contrast. Red dashed line: 1/3 uniform chance. Conditional associations, not causal effects.}
+\label{fig:v2_clustered}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_v2_lineage_time_tree.pdf}
+\caption{\textbf{Longitudinal lineage genealogy tree with pairwise agreement arcs} (top 7 roots, August 2023 to June 2024). Horizontal lanes represent major roots, circles denote fine-tuned models (size proportional to MMLU accuracy), red open diamonds mark base checkpoints, and curved arcs link same-root pairs colored by conditional agreement $a_{ij}$. Conditional associations, not causal effects.}
+\label{fig:v2_tree}
+\end{figure}
+
+\section*{S6. Post-hoc analyses from the third review}
+All analyses in this section were run after the main results were known and were not specified in advance. Code: \texttt{scripts/run\_exp04\_revision3.py}; outputs: \texttt{results/exp04\_revision3/}.
+
+\subsection*{Flexible accuracy control and answer-key errors}
+The pre-specified model controls accuracy through the linear sum and absolute difference of the two models' accuracies. TABLE~\ref{tab:r3} replaces them with a full quadratic surface, with fixed effects for every unordered pair of accuracy bins (deciles: 55 cells; 20 bins: 210 cells), and with the subset of pairs whose accuracies differ by at most 0.02 (plus decile cells). The answer-key check matches 5{,}698 of the 14{,}042 items to MMLU-Redux 2.0, which re-annotates 100 items per subject. The leaderboard lists the items of each subject in a different order from the public \texttt{cais/mmlu} files, so items are matched by question text (\texttt{scripts/build\_item\_map.py}; every item matches and every correct option agrees); 369 of the matched items are annotated as erroneous (wrong ground truth 106, no correct answer 36, several correct answers 39, unclear question or options 156, expert knowledge needed 32) and 5{,}329 as correct. Accuracy is recomputed on each item subset.
+
+\textbf{Accuracy-matched pairs (fourth review).} The matched analysis gives a positive same-month coefficient ($+3.3$ points, primary). Of its 28{,}170 primary pairs, 74\% join two models below 0.30 accuracy and the median pair accuracy is 0.26; above 0.30 accuracy 7{,}404 pairs remain (median pair accuracy 0.63, 96\% with at least one 2024 upload). The coefficient is $+3.4$ points among them (jackknife CI $-0.6$ to $+7.4$), $+3.1$ ($+1.6$ to $+4.7$) in the primary sample with the S1 option-distribution covariate added, $+4.0$ ($+0.9$ to $+7.1$) with S1 above 0.30 accuracy and $+3.3$ ($+0.9$ to $+5.7$) in the expanded sample with S1. With S1 in the expanded sample above 0.30 accuracy the leave-one-root fits are singular and the jackknife interval is not usable. The shared-root coefficient stays between 11.7 and 14.9 points in these fits. Script: \texttt{scripts/run\_exp04\_matched\_followup.py}; output \texttt{results/exp04\_revision3/R13.csv}.
+
+\begin{table}[H]
+\caption{\textbf{Accuracy specification and answer-key errors} (post hoc; delete-one-root jackknife 95\% CIs).}
+\label{tab:r3}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lcccc}
+\toprule
+ & Primary & Primary, S2 & Expanded & Expanded, S2 \\
+\midrule
+\multicolumn{5}{l}{\textit{Shared root}} \\
+Pre-specified (linear accuracy terms) & $+0.133$ [$+0.108$, $+0.158$] & $+0.120$ [$+0.098$, $+0.142$] & $+0.127$ [$+0.110$, $+0.145$] & $+0.122$ [$+0.105$, $+0.139$] \\
+No accuracy terms (total association) & $+0.283$ [$+0.251$, $+0.315$] & $+0.185$ [$+0.152$, $+0.218$] & $+0.240$ [$+0.205$, $+0.275$] & $+0.184$ [$+0.163$, $+0.206$] \\
+Quadratic accuracy surface & $+0.123$ [$+0.094$, $+0.153$] & $+0.115$ [$+0.088$, $+0.141$] & $+0.117$ [$+0.101$, $+0.134$] & $+0.118$ [$+0.100$, $+0.136$] \\
+Accuracy cells: deciles (55 cells) & $+0.127$ [$+0.096$, $+0.158$] & $+0.113$ [$+0.078$, $+0.148$] & $+0.125$ [$+0.104$, $+0.145$] & $+0.124$ [$+0.104$, $+0.143$] \\
+Accuracy cells: 20 bins (210 cells) & $+0.119$ [$+0.084$, $+0.153$] & $+0.110$ [$+0.079$, $+0.141$] & $+0.118$ [$+0.099$, $+0.137$] & $+0.117$ [$+0.098$, $+0.136$] \\
+Accuracy-matched pairs ($|\Delta| \leq 0.02$) + decile cells & $+0.148$ [$+0.107$, $+0.189$] & $+0.134$ [$+0.098$, $+0.169$] & $+0.149$ [$+0.116$, $+0.181$] & $+0.133$ [$+0.102$, $+0.163$] \\
+MMLU-Redux: flagged items removed & $+0.135$ [$+0.110$, $+0.160$] & $+0.122$ [$+0.099$, $+0.144$] & $+0.129$ [$+0.111$, $+0.147$] & $+0.123$ [$+0.107$, $+0.140$] \\
+MMLU-Redux items only & $+0.129$ [$+0.102$, $+0.155$] & $+0.116$ [$+0.093$, $+0.139$] & $+0.127$ [$+0.108$, $+0.146$] & $+0.122$ [$+0.105$, $+0.138$] \\
+MMLU-Redux items annotated correct only & $+0.134$ [$+0.107$, $+0.160$] & $+0.120$ [$+0.097$, $+0.144$] & $+0.131$ [$+0.112$, $+0.150$] & $+0.125$ [$+0.108$, $+0.142$] \\
+\multicolumn{5}{l}{\textit{Same month}} \\
+Pre-specified (linear accuracy terms) & $+0.004$ [$-0.005$, $+0.013$] & $-0.015$ [$-0.030$, $+0.001$] & $+0.006$ [$-0.002$, $+0.014$] & $-0.009$ [$-0.022$, $+0.004$] \\
+No accuracy terms (total association) & $+0.087$ [$+0.051$, $+0.122$] & $+0.102$ [$+0.054$, $+0.150$] & $+0.092$ [$+0.065$, $+0.119$] & $+0.086$ [$+0.034$, $+0.138$] \\
+Quadratic accuracy surface & $+0.004$ [$-0.004$, $+0.013$] & $-0.012$ [$-0.028$, $+0.003$] & $+0.006$ [$-0.002$, $+0.014$] & $-0.010$ [$-0.023$, $+0.004$] \\
+Accuracy cells: deciles (55 cells) & $0.000$ [$-0.006$, $+0.006$] & $+0.002$ [$-0.010$, $+0.015$] & $+0.001$ [$-0.005$, $+0.008$] & $+0.003$ [$-0.007$, $+0.012$] \\
+Accuracy cells: 20 bins (210 cells) & $-0.004$ [$-0.010$, $+0.002$] & $-0.012$ [$-0.026$, $+0.001$] & $-0.001$ [$-0.007$, $+0.005$] & $-0.008$ [$-0.020$, $+0.003$] \\
+Accuracy-matched pairs ($|\Delta| \leq 0.02$) + decile cells & $+0.033$ [$+0.014$, $+0.052$] & $+0.034$ [$-0.006$, $+0.074$] & $+0.036$ [$+0.011$, $+0.060$] & $+0.056$ [$+0.023$, $+0.089$] \\
+MMLU-Redux: flagged items removed & $+0.003$ [$-0.005$, $+0.012$] & $-0.015$ [$-0.031$, $+0.001$] & $+0.006$ [$-0.003$, $+0.014$] & $-0.009$ [$-0.022$, $+0.005$] \\
+MMLU-Redux items only & $+0.006$ [$-0.003$, $+0.014$] & $-0.015$ [$-0.029$, $0.000$] & $+0.008$ [$-0.001$, $+0.016$] & $-0.011$ [$-0.023$, $0.000$] \\
+MMLU-Redux items annotated correct only & $+0.005$ [$-0.004$, $+0.013$] & $-0.015$ [$-0.029$, $-0.002$] & $+0.007$ [$-0.001$, $+0.016$] & $-0.011$ [$-0.022$, $0.000$] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection*{Item fixed effects, bootstrap and permutation}
+The pair-level outcome conditions on items both models get wrong, so a pair of strong models is compared on harder items than a pair of weak models. The pair $\times$ item model regresses the indicator of the same wrong option on the pair covariates over every (pair, item) cell in which both models are wrong, with a fixed effect for each item; it is computed exactly from item-level aggregates and weights each pair by its number of jointly wrong items, so it is shown beside a weighted pair-level fit without item effects. The root cluster bootstrap resamples lineage roots with replacement (999 draws) and keeps every pair of distinct models among the drawn copies, so a pair from a root drawn $k$ times enters $k^2$ times and remains a same-root pair, and a pair spanning roots drawn $k$ and $m$ times enters $km$ times (the vertex, or pigeonhole, bootstrap for dyadic data applied to roots; the resampling is checked against explicit enumeration in the test suite). The permutation test shuffles root labels among the models uploaded in the same quarter, preserving root sizes and the time structure (999 permutations, so the smallest attainable $p$ is 0.001). Across the 999 permutations the largest absolute shared-root coefficient is 1.2 points in the primary sample and 1.4 in the expanded sample. The bootstrap interval is asymmetric because resampling roots sometimes omits the two largest roots, whose coefficients are among the smallest. With 20{,}000 draws (ten independent blocks of 2{,}000; \texttt{audit/tools/independent\_bootstrap\_large.py}) the percentile interval is 11.4--18.8 points, and the upper bounds of the ten blocks range from 18.6 to 19.4, so the 19.6 from 999 draws carries Monte Carlo error of a few tenths of a point.
+
+\begin{table}[H]
+\caption{\textbf{Item fixed effects and resampling inference} (post hoc; 95\% CIs).}
+\label{tab:r3inf}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{Primary} & \multicolumn{2}{c}{Expanded} \\
+ & CI & Shared root & Same month & Shared root & Same month \\
+\midrule
+Item fixed effects & jackknife & $+0.142$ [$+0.107$, $+0.176$] & $+0.011$ [$-0.001$, $+0.024$] & $+0.136$ [$+0.116$, $+0.157$] & $+0.011$ [$+0.001$, $+0.022$] \\
+Same weights, no item effects & jackknife & $+0.142$ [$+0.108$, $+0.176$] & $+0.012$ [$-0.001$, $+0.024$] & $+0.136$ [$+0.116$, $+0.157$] & $+0.011$ [$+0.001$, $+0.022$] \\
+Root cluster bootstrap & bootstrap & $+0.133$ [$+0.114$, $+0.196$] & $+0.004$ [$-0.003$, $+0.014$] & $+0.127$ [$+0.106$, $+0.162$] & $+0.006$ [$-0.002$, $+0.015$] \\
+Root-label permutation & permutation & $p = 0.001$ & -- & $p = 0.001$ & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection*{Dose-response within roots, and every root counted once}
+Parent--child pairs come disproportionately from small roots (82 of 177), and small roots show larger coefficients, so the tree-distance gradient could reflect root composition. The within-root model uses same-root pairs only, with a fixed effect for each root, so each distance class is compared with distance 3+ pairs of the same root. The pre-specified coefficient weights roots by their number of same-root pairs, so the two largest roots dominate it; the last two rows of TABLE~\ref{tab:r3dose} count roots instead.
+
+\begin{table}[H]
+\caption{\textbf{Within-root dose-response and per-root pooling} (primary sample; post hoc). Within-root rows: delete-one-root jackknife 95\% CIs over the roots contributing same-root pairs. Random-effects pooling uses DerSimonian--Laird weights with model-level dyadic SEs and is restricted to roots with at least 10 same-root pairs, because a root with a single same-root pair fits it exactly and has no usable SE. Unweighted mean: SE from the spread across roots.}
+\label{tab:r3dose}
+\centering
+\footnotesize
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lcl}
+\toprule
+ & Estimate [95\% CI] & \\
+\midrule
+Within root: tree distance 1 (vs 3+) & $+0.055$ [$+0.041$, $+0.068$] & 51 roots \\
+Within root: tree distance 2 (vs 3+) & $+0.023$ [$+0.003$, $+0.042$] & 51 roots \\
+Within root: ancestor--descendant (vs more distant) & $+0.047$ [$+0.030$, $+0.063$] & 51 roots \\
+Within root: siblings (vs more distant) & $+0.022$ [$+0.002$, $+0.041$] & 51 roots \\
+Per-root coefficients, random-effects pooled ($\geq$ 10 same-root pairs) & $+0.166$ [$+0.125$, $+0.208$] & 16 roots; $\tau$ = 0.079, $I^2$ = 0.94 \\
+Per-root coefficients, unweighted mean & $+0.253$ [$+0.211$, $+0.295$] & 63 roots \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection*{Influence of the largest roots and of shared uploaders}
+Added after a pre-submission audit (code: \texttt{scripts/run\_exp04\_audit\_followup.py}; outputs: \texttt{results/exp04\_audit\_followup/}; delete-one-root jackknife 95\% CIs, primary sample unless stated). Of the squared deviations of the 351 delete-one-root estimates of the shared-root coefficient, the most influential deletion contributes 69\%, the five most influential 86\% and the ten most influential 93\%; the leave-one-root-out estimates range from 13.1 to 14.4 points. Removing every model of the two largest roots (Llama-3-8B and Mistral-7B-v0.1), which leaves 613 same-root pairs, raises the coefficient to 16.0 points (12.8--19.1); in the expanded sample, where the most influential deletion contributes 38\% of the jackknife variance, the same removal gives 13.8 points (11.6--16.0; 3{,}315 same-root pairs left). A same-uploader indicator (the same Hub account, the part of the repository identifier before the slash, compared case-insensitively; 238 accounts among the 590 entries) has a coefficient of 6.7 points (4.0--9.5); with it the shared-root coefficient is 12.9 points (10.8--15.1). Only 140 of the 2{,}020 same-root pairs share an uploader, against 1{,}186 different-root pairs; excluding the 140 gives 12.3 points (10.5--14.1). In the expanded sample the corresponding values are 5.3 (3.1--7.5) for the same uploader, 12.3 (10.6--13.9) for the shared root with it, and 12.0 (10.3--13.6) without same-root pairs by one uploader. The uploading account is a coarse proxy for a developer's data and recipes; these checks show that the lineage association is not an artefact of a few uploaders, not that developer practice is irrelevant.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.52\textwidth]{fig_v2_influence_inference.pdf}
+\caption{\textbf{Leave-one-root-out influence, inference interval comparisons, and variance concentration.} (a) Leave-one-root-out refit estimates of the shared-root coefficient $b_L$ across all 351 roots (bubble area proportional to same-root pairs). Callouts indicate the most influential deletions (Mistral-7B at $+14.36$~pp; Llama-3-70B at $+13.10$~pp). Horizontal dotted line: primary estimate ($+13.29$~pp). (b) 95\% confidence intervals for $b_L$ across four dependence units: model dyadic ($\Delta = 3.1$~pp), root dyadic ($\Delta = 3.8$~pp), root jackknife ($\Delta = 5.0$~pp), and root cluster bootstrap ($\Delta = 8.2$~pp). (c) Pareto cumulative concentration curves showing cumulative share of jackknife sampling variance (orange) and same-root pairs (navy) across the most influential roots. Conditional associations, not causal effects.}
+\label{fig:v2_influence}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_v2_subject_root_heatmap.pdf}
+\caption{\textbf{Lineage excess agreement across 57 MMLU academic disciplines and 7 major roots.} Heatmap cells show mean within-root wrong-answer agreement (\%) across 57 MMLU subjects grouped by disciplinary domain (STEM: navy, Social Sciences: teal, Humanities: orange, Other/Applied: grey). Right panel: marginal subject-level shared-root coefficients $b_L$ with 95\% confidence intervals; vertical dotted line marks median subject effect ($+12.2$~pp). Bottom colorbar: agreement scale (45\% to 100\%). Conditional associations, not causal effects.}
+\label{fig:v2_subject}
+\end{figure}
+\clearpage
+
+\subsection*{Simulation check with the real accuracies}
+The original check drew abilities independently of root and month. Here each model's ability is set so that its expected simulated accuracy equals its observed accuracy, so ability clusters by root and month exactly as in the data; the roster is the analysed primary sample (590 models), with 1{,}500 items and 200 replicates per scenario. A further scenario has no lineage or release-time effect, but the probability of choosing the common distractor rises with ability ($0.05 + 0.5\,\mathrm{acc}^2$), so agreement depends non-linearly on accuracy. Each replicate is fitted with the pre-specified model and with decile accuracy cells.
+
+\begin{table}[H]
+\caption{\textbf{Rejection rates (\%) with real accuracies} (Wilson 95\% intervals; model-level dyadic SEs; nominal 5\%).}
+\label{tab:simreal}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Pre-specified accuracy terms} & \multicolumn{2}{c}{Decile accuracy cells} \\
+Scenario & Shared root & Same month & Shared root & Same month \\
+\midrule
+No effect & 5.0 [2.7, 9.0] & 8.5 [5.4, 13.2] & 5.0 [2.7, 9.0] & 7.0 [4.2, 11.4] \\
+Release-time $\lambda_E$ = 0.03 & 6.5 [3.8, 10.8] & 28.0 [22.2, 34.6] & 5.5 [3.1, 9.6] & 27.5 [21.8, 34.1] \\
+Lineage $\lambda_L$ = 0.03 & 14.5 [10.3, 20.0] & 7.5 [4.6, 12.0] & 15.0 [10.7, 20.6] & 7.0 [4.2, 11.4] \\
+Release-time $\lambda_E$ = 0.05 & 5.0 [2.7, 9.0] & 96.0 [92.3, 98.0] & 4.5 [2.4, 8.3] & 97.5 [94.3, 98.9] \\
+Lineage $\lambda_L$ = 0.05 & 52.5 [45.6, 59.3] & 6.0 [3.5, 10.2] & 52.0 [45.1, 58.8] & 7.0 [4.2, 11.4] \\
+Release-time $\lambda_E$ = 0.10 & 6.0 [3.5, 10.2] & 100.0 [98.1, 100.0] & 7.5 [4.6, 12.0] & 100.0 [98.1, 100.0] \\
+Lineage $\lambda_L$ = 0.10 & 100.0 [98.1, 100.0] & 6.0 [3.5, 10.2] & 100.0 [98.1, 100.0] & 5.0 [2.7, 9.0] \\
+Ability-dependent distractor, no effect & 27.0 [21.3, 33.5] & 7.0 [4.2, 11.4] & 9.0 [5.8, 13.8] & 16.0 [11.6, 21.7] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{S7. Earlier per-model evaluation: model roster, execution environment and data-integrity audit}
+This section documents an evaluation that preceded the pair-level design. It is an audit record, not a second empirical study, and it does not validate or support any result of the main paper. None of its measurements enters any result of the main paper or of Sections~S3--S6. Section~S1 uses only the family and quarter labels of its \rpRows{} recorded models to define one simulated design (the point labelled 16 in Fig.~\ref{fig:scaling}). The section separates what was planned, what ran, what failed validation and what can be concluded. TABLE~\ref{tab:runpodcounts} and Fig.~\ref{fig:runpodflow} give the populations; TABLE~\ref{tab:runpodplan} the planned roster; TABLE~\ref{tab:runpodenv} the execution environment, with specified, author-reported and unrecorded values kept apart, and TABLE~\ref{tab:runpodpods} the pods and volumes in the provider's audit log; TABLE~\ref{tab:runpodledger} every planned entry; Fig.~\ref{fig:runpodintegrity} the per-question integrity audit; TABLE~\ref{tab:runpodfail} each verified defect and its status; and Fig.~\ref{fig:runpoddesign} the design diagnostics, which are simulations. The item-level output of every recorded run is invalid, and no recorded measurement is used.
+
+\subsection*{Evidence and reconciliation}
+Every count below was recomputed from the repository files by \texttt{scripts/make\_runpod\_audit.py} (outputs in \texttt{results/runpod\_audit/}), not copied from a summary. Four distinctions matter. (1) The \rpCand{}-model candidate frame, the \rpRoster{}-entry target roster and the \rpManifest{}-model GPU manifest are plans; only the \rpRows{} result rows are records. (2) A result row or a per-question file records an attempt, not a validated measurement: all \rpFailed{} per-question files fail the integrity checks, so the number of validated measurements is zero. (3) The two DeepSeek entries were never on the GPU manifest; their imputation is specified in code, and no output of it exists. (4) None of the three models planned at 4 bits was run, so no NF4 evaluation exists; the only result row with a 4-bit tag (Mistral-Small-4) was planned in bfloat16, and the precision it was actually run at is not confirmed.
+
+\begin{table}[H]
+\caption{\textbf{Populations of the earlier per-model evaluation} (not used for inference). Design: fixed by the plan. Plan: assigned by the run plan. Recorded: a file or row exists. Failed: the item-level integrity checks fail. Validated: passes them. Unexecuted: planned, no output exists. Counts are recomputed from the listed files by \texttt{scripts/make\_runpod\_audit.py}.}
+\label{tab:runpodcounts}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.3\textwidth}rlp{0.4\textwidth}}
+\toprule
+Population & Count & Status & Source \\
+\midrule
+Candidate universe & 47 & design & \texttt{minimum\_valid\_population.csv} \\
+G3-selected target roster & 22 & design & \texttt{minimum\_valid\_population.csv} (kept); \texttt{trait\_definition.csv} \\
+\quad of which GPU manifest & 20 & plan & \texttt{a100\_full\_subset.csv} \\
+\quad of which imputation-only (no GPU) & 2 & plan & \texttt{trait\_definition.csv} \\
+Recorded result rows & 16 & recorded & \texttt{phase2\_eval\_results.csv} (15 bf16 tag, 1 4-bit tag) \\
+Per-question JSONL files & 16 & recorded & \texttt{datasets/\allowbreak{}eval\_samples/} \\
+\quad failing item-level integrity checks & 16 & failed & constant option A; one log-likelihood per item \\
+\quad passing item-level integrity checks & 0 & validated & -- \\
+Validated measurements & 0 & validated & -- \\
+Manifest models with no result & 4 & unexecuted & 3 planned NF4 models and Phi-4-reasoning-vision-15B \\
+Planned NF4 evaluations completed & 0 of 3 & unexecuted & -- \\
+Imputation records executed & 0 of 2 & unexecuted & \texttt{impute.py} exists; no output \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{runpod_flow.pdf}
+\caption{\textbf{From planned models to validated measurements.} The target population (left) is a design; the execution population (right) is what exists. Of \rpManifest{} manifest models, \rpRows{} have a result row, and all \rpFailed{} corresponding per-question files fail item-level validation, leaving zero validated measurements. Dashed boxes mark planned work with no output: four models never run (including the three planned NF4 models) and the two DeepSeek imputations. An output file does not imply a passed integrity check. Counts and the planned GPU-minutes are recomputed from the committed coverage, result and per-question files.}
+\label{fig:runpodflow}
+\end{figure*}
+
+\subsection*{Selection and plan}
+A \rpCand{}-model candidate frame was reduced to a \rpRoster{}-model roster by a design gate that used only family $\times$ quarter occupancy, declared lineage edges, identifiability constraints and estimated cost, never measured traits (\texttt{datasets/coverage/minimum\_valid\_population.csv}, \texttt{g3\_report.md}; committed 3 August 2026, last revised 5 August). The two DeepSeek models of the roster (671B and 685B mixture-of-experts) did not fit the available compute; three re-gate variants that excluded them were infeasible because the gate then required other models of the same size class, and a rule to complete their traits by model-based multiple imputation (five draws, seed 2026) was recorded on 16 August 2026, before the first evaluation. The run plan, recorded the same day and also before the first evaluation, assigned the remaining \rpManifest{} models to one rented GPU. TABLE~\ref{tab:runpodplan} lists the planned roster. Earlier drafts of the runbook considered an eight-GPU H200 node and a split across several machines; neither was used.
+
+\begin{table}[H]
+\caption{\textbf{Planned roster of the earlier per-model evaluation} (\texttt{datasets/coverage/trait\_definition.csv}). Size: as listed in the plan. Gated: the repository requires an accepted licence and a Hugging Face token.}
+\label{tab:runpodplan}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lllllll}
+\toprule
+Model & Family & Quarter & Size & Planned repository & Planned precision & Gated \\
+\midrule
+Llama-1 & Llama & 2023Q1 & 7B & \texttt{meta-llama/Llama-1} & bf16 & yes \\
+Phi-1 & Phi & 2023Q2 & 1.3B & \texttt{microsoft/phi-1} & bf16 & no \\
+Mistral-7B & Mistral & 2023Q3 & 7B & \texttt{mistralai/Mistral-7B-Instruct-v0.3} & bf16 & no \\
+Phi-1.5 & Phi & 2023Q3 & 1.3B & \texttt{microsoft/phi-1\_5} & bf16 & no \\
+Qwen-7B & Qwen & 2023Q3 & 7B & \texttt{Qwen/Qwen-7B} & bf16 & no \\
+Phi-2 & Phi & 2023Q4 & 2.7B & \texttt{microsoft/phi-2} & bf16 & no \\
+Qwen1.5 & Qwen & 2024Q1 & 72B & \texttt{Qwen/Qwen1.5-72B-Chat} & 4-bit NF4 & no \\
+Phi-3 & Phi & 2024Q2 & 14B & \texttt{microsoft/Phi-3-medium-4k-instruct} & bf16 & no \\
+Llama-3.1 & Llama & 2024Q3 & 70B & \texttt{meta-llama/Meta-Llama-3.1-70B-Instruct} & 4-bit NF4 & yes \\
+Llama-3.3 & Llama & 2024Q4 & 70B & \texttt{meta-llama/Llama-3.3-70B-Instruct} & 4-bit NF4 & yes \\
+Phi-4 & Phi & 2024Q4 & 3.8B & \texttt{microsoft/Phi-4-mini-instruct} & bf16 & no \\
+Mistral-Small-3 & Mistral & 2025Q1 & 24B & \texttt{mistralai/Mistral-Small-3-24B-Instruct-2501} & bf16 & yes \\
+Mistral-Small-3.1 & Mistral & 2025Q1 & 24B & \texttt{mistralai/Mistral-Small-3.1-24B-Instruct-2503} & bf16 & no \\
+Gemma-3n & Gemma & 2025Q2 & 4B & \texttt{google/gemma-3n-4b-it} & bf16 & yes \\
+Mistral-Small-3.2 & Mistral & 2025Q2 & 24B & \texttt{mistralai/Mistral-Small-3.2-24B-Instruct-2510} & bf16 & yes \\
+Phi-4-reasoning-plus & Phi & 2025Q2 & 11B & \texttt{microsoft/Phi-4-reasoning-plus} & bf16 & no \\
+DeepSeek-V3.1 & DeepSeek & 2025Q3 & 671B/37B & \texttt{deepseek-ai/DeepSeek-V3.1} & imputed & no \\
+DeepSeek-V3.2 & DeepSeek & 2025Q4 & 685B/37B & \texttt{deepseek-ai/DeepSeek-V3.2} & imputed & no \\
+Devstral-2 & Mistral & 2025Q4 & 24B & \texttt{mistralai/Devstral-Small-2509} & bf16 & yes \\
+Mistral-Small-4 & Mistral & 2026Q1 & 32B & \texttt{mistralai/Mistral-Small-4-32B-Instruct-2603} & bf16 & yes \\
+Phi-4-reasoning-vision-15B & Phi & 2026Q1 & 15B & \texttt{microsoft/Phi-4-reasoning-vision-15B} & bf16 & no \\
+Gemma-4-12B & Gemma & 2026Q2 & 12B & \texttt{google/gemma-4-12b-it} & bf16 & no \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection*{Execution configuration and environment}
+The planned configuration (\texttt{docs/05\_Experiments/Exp02\_GPU\_Runbook.md}, addendum of 16 August 2026) was one RunPod pod with one NVIDIA A100 SXM4 80\,GB GPU: a single GPU, not a cluster. The provider's account audit log (TABLE~\ref{tab:runpodpods}) shows that the work was in fact carried by \rpEvalPods{} successive pods on different host machines, one at a time; it records no GPU model or count, so the single A100 rests on the plan and the authors' report. TABLE~\ref{tab:runpodenv} gives every environment field with its evidence class. Requested or specified values come from the run plan and the code; the observed or billed block is filled only where a record exists. Requested resources, observed resources and billed usage are not interchangeable, and the last two are largely unrecorded.
+\begin{itemize}
+\item \emph{Why \texttt{transformers} was pinned.} \texttt{lm-eval}~0.4.12 passes \texttt{load\_in\_4bit} to the model constructor, and \texttt{transformers}~5 removed that argument, so the plan pinned 4.57.6 (commit \texttt{179e8c2}, 16 August 2026, before the first run). Whether the pin was in force during the runs cannot be established: no environment dump or harness log survives, and two later items in the repository point the other way, a code comment about a missing auto-class mapping ``in transformers 5.15.0'' (commit \texttt{cca711c}, 18 August) and a commit message of 17 August stating that \texttt{transformers}~5.x supports all models natively (commit \texttt{d1d90fd}). The versions in TABLE~\ref{tab:runpodenv} are the planned ones, not verified ones.
+\item \emph{Model arguments.} \texttt{--dtype bfloat16}, \texttt{--attn sdpa}, \texttt{--batch auto}; \texttt{--quant none} for the 17 models planned in bfloat16 and \texttt{--quant 4bit} for the three 70B-class models; \texttt{max\_length=2048,truncation=True} for Phi-1, Phi-1.5 and Phi-2; \texttt{trust\_remote\_code} where the repository requires it. The code's 4-bit path passes only \texttt{load\_in\_4bit=True}, which selects the \texttt{bitsandbytes} default 4-bit type (FP4), not the NF4 type named in the plan; no NF4 setting exists anywhere in the code. A loader patch in force during the runs removed quantization arguments for one Mistral model class, so a run tagged 4-bit may not have been quantized as tagged.
+\item \emph{Procedure.} One model per invocation; check that \rpItems{} samples were scored; commit the result row and the per-question file; delete the model cache, so that the committed files are the durable record if the pod is reclaimed; previously completed models are skipped on resumption. A pilot (Phi-2, 100 items) failed before any measurement and wrote no data.
+\item \emph{Intake check.} \texttt{lineage\_era.analysis.eval\_check} with the \rpManifest{}-model manifest (\texttt{datasets/coverage/a100\_full\_subset.csv}) was to pass before any analysis. It requires one row per planned model, accuracy values in range, per-question row counts equal to the scored samples, valid correctness flags, a common item set, and, since the October 2026 fix, more than one log-likelihood per item and non-constant predictions. No passing run is recorded. Run on the committed outputs on 10 and again on 17 October 2026 it fails with \rpErrors{} errors: four planned models missing; \texttt{acc\_norm} empty for all sixteen rows; and, for every one of the sixteen per-question files, a constant prediction and a single log-likelihood per item. Row counts, correctness flags and the common item set pass.
+\end{itemize}
+
+\begin{table}[H]
+\caption{\textbf{RunPod execution environment and evaluation configuration.} Values in the first block are those requested or specified in the run plan and code; none was confirmed against a pod record. Values in the second block are observed or billed quantities: they are filled only where a record exists and otherwise read ``not recorded'' or ``not independently verified''. The post-run checklist of 19 August 2026 was written after the runs; no provider log, volume record, usage statement or package listing survives. Table generated from \texttt{datasets/coverage/runpod\_environment\_evidence.csv}.}
+\label{tab:runpodenv}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.15\textwidth}p{0.36\textwidth}p{0.18\textwidth}p{0.27\textwidth}}
+\toprule
+Field & Recorded or specified value & Evidence status & Source \\
+\midrule
+\multicolumn{4}{l}{\textit{Requested or specified}} \\
+GPU & NVIDIA A100 80 GB SXM4; one GPU on one node (not a multi-GPU cluster) & Specified in run plan & docs/\allowbreak{}05\_Experiments/\allowbreak{}Exp02\_GPU\_Runbook.md (addendum 2026-08-16) \\
+GPU memory & 80 GB VRAM & Specified in run plan & docs/\allowbreak{}05\_Experiments/\allowbreak{}Exp02\_GPU\_Runbook.md \\
+Requested GPU storage & At least 300 GB (70B weights are downloaded in bf16 before 4-bit loading; about 140 GB each) & Specified in run plan & docs/\allowbreak{}05\_Experiments/\allowbreak{}Exp02\_GPU\_Runbook.md \\
+Intended environment & Python 3.11 and a PyTorch template & Specified in run plan & docs/\allowbreak{}05\_Experiments/\allowbreak{}Exp02\_GPU\_Runbook.md \\
+Evaluation harness & \texttt{lm-eval==0.4.12} & Specified in run plan & Runbook install command; commit 179e8c2 (2026-08-16) \\
+Transformer library & \texttt{transformers==4.57.6}, pinned because version 5 removed the \texttt{load\_in\_4bit} argument that \texttt{lm-eval} 0.4.12 passes & Specified in run plan & Runbook; commit 179e8c2 (2026-08-16). Application of the pin at run time is not verified (see text) \\
+Supporting libraries & Accelerate; bitsandbytes (4-bit path only); versions not pinned & Specified in run plan & Runbook install command \\
+Evaluation task & MMLU, 5-shot & Specified in run plan; recorded in result rows & datasets/\allowbreak{}phase2\_eval\_results.csv (benchmark and fewshot columns) \\
+Scoring method & Log-likelihood of the four answer options (no generation) & Specified in run plan & Runbook; src/\allowbreak{}lineage\_era/\allowbreak{}phase2\_eval.py \\
+Item-set size & 14,042 questions per model & Verified from result files & datasets/\allowbreak{}phase2\_eval\_results.csv; datasets/\allowbreak{}eval\_samples/*.jsonl \\
+Batch size & Automatic batching (\texttt{--batch auto}) & Specified in run plan & Runbook; src/\allowbreak{}lineage\_era/\allowbreak{}phase2\_eval.py \\
+Attention & SDPA (\texttt{attn\_implementation=sdpa}) & Specified in code and run plan & src/\allowbreak{}lineage\_era/\allowbreak{}phase2\_eval.py (\_model\_args) \\
+Maximum sequence length & 2,048 with truncation, for Phi-1, Phi-1.5 and Phi-2 only & Specified in code & src/\allowbreak{}lineage\_era/\allowbreak{}phase2\_eval.py (EXTRA\_MODEL\_ARGS) \\
+Precision policy & Intended bf16 for 17 models; intended 4-bit (labelled NF4 in the plan) for Qwen1.5-72B, Llama-3.1-70B and Llama-3.3-70B. The command passes only \texttt{load\_in\_4bit=True}, which selects the bitsandbytes default type (FP4); no NF4 setting exists in the code & Specified in run plan; code path inspected & Runbook; src/\allowbreak{}lineage\_era/\allowbreak{}phase2\_eval.py (\_model\_args); no \texttt{bnb\_4bit\_quant\_type} in src/ or scripts/ \\
+Intended runtime & About 604 GPU-minutes (the cost model sums to 605.0 for the 20-model manifest) & Specified in run plan; sum recomputed & Runbook; datasets/\allowbreak{}coverage/\allowbreak{}gpu\_cost\_estimate.csv \\
+Estimated cost & About US\$16-20 at about US\$1.60 per hour & Specified in run plan & Runbook \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Observed or billed}} \\
+Pods and host machines & 5 pods on 4 host machines, created and stopped between 16 Aug 2026 15:15 and 18 Aug 2026 09:45 UTC. The evaluation passed through 3 successive pods, one at a time; the last two were created by migrations to different hosts & Provider audit log & datasets/\allowbreak{}coverage/\allowbreak{}runpod\_pod\_lifecycle.csv \\
+Actual allocated GPU & A100 SXM4 80 GB per the authors' post-run checklist. The provider audit log records pods and hosts but no GPU model or count & Author-reported; not independently verified & docs/\allowbreak{}archive/\allowbreak{}REPRODUCIBILITY\_CHECKLIST\_v1\_16model.md (written after the runs); provider audit log (no GPU field) \\
+Actual allocated disk size & Two network volumes: 300 GB (created 16 Aug 15:15 UTC) and 321 GB (created 16 Aug 16:45 UTC), both deleted by the provider on 01 Sep 2026. Container disk not recorded & Provider audit log (volume sizes); container disk not recorded & datasets/\allowbreak{}coverage/\allowbreak{}runpod\_pod\_lifecycle.csv (from the account audit log) \\
+Host RAM & 117 GB & Author-reported; not independently verified & Authors' report during review; no repository record \\
+CPU allocation & 16 vCPUs & Author-reported; not independently verified & Authors' report during review; no repository record \\
+Peak GPU memory & Not recorded & Not recorded & No monitoring output retained \\
+Observed runtime & Not measured. Pod create-to-stop intervals total 22.3 h for the three pods that span result commits (23.7 h for all 5 pods): an upper bound on allocated time, with GPU activity not logged. Result commits span 16 Aug 2026 18:08 to 18 Aug 2026 09:12 UTC (39 h) & Interval bounds from provider log; GPU runtime not recorded & datasets/\allowbreak{}coverage/\allowbreak{}runpod\_pod\_lifecycle.csv; git history of datasets/\allowbreak{}phase2\_eval\_results.csv \\
+Actual billed cost & Not recorded & Not recorded & No usage statement for the executed pods is in the repository; the log carries no prices \\
+Package versions at run time & Not recorded. PyTorch 2.8.0 is author-reported only; the repository holds conflicting indications of the transformers major version (see text) & Not independently verified & No \texttt{pip freeze}, environment dump or \texttt{lm-eval} log retained \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{\textbf{Pods and network volumes in the provider's account audit log} (times UTC). Interval: create to stop or delete, an upper bound on allocated time, not GPU run time or billed time. Host: machines numbered in order of first appearance. Commits: result commits (of 18) made while the pod existed. All 18 fall inside a pod interval. The log has no GPU, CPU, RAM, price or software field. Identifiers, account details and keys are not reproduced. Table generated from \texttt{datasets/coverage/runpod\_pod\_lifecycle.csv}, reduced from the export by \texttt{scripts/extract\_runpod\_audit\_log.py}.}
+\label{tab:runpodpods}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllrrrp{0.3\textwidth}}
+\toprule
+Item & Created & Ended (action) & Hours & Host & Commits & Role or size \\
+\midrule
+P1 & 16 Aug 15:15 & 16 Aug 16:23 (stop) & 1.1 & M1 & 0 & set-up (no result commit) \\
+P2 & 16 Aug 16:23 & 16 Aug 16:40 (stop) & 0.3 & M2 & 0 & set-up (no result commit); migration of P1 to a different machine \\
+P3 & 16 Aug 16:45 & 16 Aug 18:19 (stop) & 1.6 & M2 & 1 & evaluation \\
+P4 & 17 Aug 02:29 & 17 Aug 16:19 (stop) & 13.8 & M3 & 14 & evaluation; migration of P3 to a different machine \\
+P5 & 18 Aug 02:49 & 18 Aug 09:45 (delete) & 6.9 & M4 & 3 & evaluation; migration of P4 to a different machine \\
+\addlinespace
+V1 (network volume) & 16 Aug 15:15 & 01 Sep 2026 (deleted by provider) & -- & -- & -- & 300 GB \\
+V2 (network volume) & 16 Aug 16:45 & 01 Sep 2026 (deleted by provider) & -- & -- & -- & 321 GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Resource provenance}
+The plan specified a GPU disk of at least 300\,GB (the 70B models were to be downloaded in bfloat16 before 4-bit loading, about 140\,GB each), about 604 GPU-minutes (about 10 hours) and an estimated cost of USD 16--20 at about USD 1.60 per hour. These are planned values. The plan's cost model sums to \rpMin{} GPU-minutes for the manifest; \rpUnrunMin{} of them (\rpUnrunPct\%) belong to the \rpMissing{} models that never ran, so the recorded models account for the remainder at their planned sizes (Mistral-Small-4 was run at 119B, not the planned 32B, so its actual cost exceeds its plan). The commits of results span \rpFirst{} to \rpLast{} UTC (\rpSpanH{} hours); that is wall-clock time including idle periods, not measured run time. The provider's audit log adds allocation facts but no usage: \rpPods{} pods on \rpHosts{} hosts, whose create-to-stop intervals total \rpEvalPodH{}\,h for the three pods that span result commits, an upper bound on allocated time rather than GPU run time; and two network volumes of \rpVolOne{} and \rpVolTwo\,GB, both deleted by the provider on \rpVolDeleted{}. Peak memory, container disk, GPU model, run time and cost actually incurred are not recorded, and anything kept only on the volumes (raw \texttt{lm-eval} output, logs) no longer exists.
+
+\subsection*{What was recorded}
+Between 16 and 18 August 2026, results for \rpRows{} models were committed, one model per commit (\texttt{datasets/phase2\_eval\_results.csv}, \texttt{datasets/eval\_samples/}). TABLE~\ref{tab:runpodledger} compares them with the plan, entry by entry. These are recorded runs, not validated measurements.
+\begin{itemize}
+\item Qwen1.5-72B, Llama-3.1-70B, Llama-3.3-70B and Phi-4-reasoning-vision-15B were not run: the authors stopped the evaluation after \rpRows{} models because further GPU time could not be funded. No decision-log entry records the stop. None of the three models planned in 4-bit was therefore run.
+\item Mistral-Small-4, planned as a 32B model in bfloat16, was recorded from the repository \texttt{Mistral-Small-4-119B-2603} with a 4-bit tag. No decision-log entry records the change; the authors' post-run checklist notes only that the 119B model does not fit in bfloat16 on an 80\,GB GPU, and calls the precision NF4, which the code path cannot produce. \rpRepoDiff{} of the \rpRows{} recorded models were run from repositories other than those in the plan (TABLE~\ref{tab:runpodledger}).
+\item \emph{Integrity of the per-question files.} Every per-question file stores one log-likelihood per item and predicts option~A on all \rpItems{} items, because the extraction code read only the first option's score (\texttt{resps[0]}) instead of one score per option. The error was found and fixed in the code on 9 October 2026. No raw \texttt{lm-eval} output with all four scores per item was found in the repository, its full history (including stashes and unreachable commits) or the computer used for the analysis, so the per-question predictions cannot be reconstructed.
+\item \emph{Aggregate accuracies.} The recorded accuracies are \texttt{lm-eval}'s own aggregates and do not pass through the faulty extraction, but they cannot be validated item by item. Qwen-7B's value (\rpQwenAcc) equals the share of items whose correct answer is~A; the leaderboard's item-validated predictions give \rpQwenLb{} for the same repository. \rpChanceN{} models score at chance level (\rpChanceLo--\rpChanceHi) for reasons not established, including three 24B instruction models. Mistral-Small-3.1 and 3.2 were re-run after their first results, following a loader change that registered their architecture (Mistral3) with the causal-language-model loader (commit \texttt{cca711c}; an earlier fix to quantization arguments and rotary-position parameters, \texttt{27886ef}, preceded both runs), and remained at chance (0.249 and 0.250 before, 0.234 and 0.231 after). Phi-1.5, the only other model also in the validated leaderboard data, agrees with it (0.422 against 0.424); one agreeing model does not validate the rest.
+\item \emph{Imputation.} The DeepSeek imputation was implemented but never executed on measured data, so the planned \rpRoster{}-entry roster was never completed.
+\end{itemize}
+No recorded measurement is therefore used. Completing this evaluation, which the authors do not plan to do, would require re-running all \rpManifest{} planned models with the corrected extraction and resolving the chance-level results.
+
+\begin{sidewaystable}
+\caption{\textbf{Planned versus actual execution of every roster entry} (not used for inference). Repository: the repository actually evaluated, or the planned one where no run exists. Params: as planned. Planned: precision in the frozen run plan. Tag: precision tag recorded in the result file. CSV row: a row exists in the result CSV (lm-eval aggregate accuracy in brackets). JSONL: a per-question file exists (rows; scores stored per item, where four are needed). Integrity: item-level checks on that file. Intake: result of the repository's intake check. $^{a}$Repository differs from the plan. $^{b}$Tag written by the run script; the 4-bit path selects the \texttt{bitsandbytes} default type (FP4, not the planned NF4) and a loader patch removed quantization arguments for one Mistral model class, so the precision actually used is not confirmed. $^{c}$Failed: constant prediction (option~A on every item) and one score per item. $^{d}$Planned repository; no run exists. Table generated from the roster, manifest, result CSV and per-question files.}
+\label{tab:runpodledger}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{R{0.1\textheight}R{0.165\textheight}R{0.05\textheight}R{0.045\textheight}R{0.05\textheight}R{0.04\textheight}R{0.065\textheight}R{0.085\textheight}R{0.04\textheight}R{0.04\textheight}R{0.065\textheight}R{0.16\textheight}}
+\toprule
+Model & Repository & Params & Planned & Status & Tag & CSV row & JSONL & Integrity & Intake & Imputation & Reason for missingness or concern \\
+\midrule
+Llama-1 & \texttt{huggyllama/\allowbreak{}llama-\allowbreak{}7b}$^{a}$ & 7B & bf16 & recorded & bf16 & yes (0.342) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+Phi-1 & \texttt{microsoft/\allowbreak{}phi-\allowbreak{}1} & 1.3B & bf16 & recorded & bf16 & yes (0.248) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & chance-level accuracy, cause not established \\
+Mistral-7B & \texttt{mistralai/\allowbreak{}Mistral-\allowbreak{}7B-\allowbreak{}Instruct-\allowbreak{}v0.3} & 7B & bf16 & recorded & bf16 & yes (0.619) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+Phi-1.5 & \texttt{microsoft/\allowbreak{}phi-\allowbreak{}1\_5} & 1.3B & bf16 & recorded & bf16 & yes (0.422) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+Qwen-7B & \texttt{Qwen/\allowbreak{}Qwen-\allowbreak{}7B} & 7B & bf16 & recorded & bf16 & yes (0.229) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & aggregate accuracy equals the all-A rate; cause not established \\
+Phi-2 & \texttt{microsoft/\allowbreak{}phi-\allowbreak{}2} & 2.7B & bf16 & recorded & bf16 & yes (0.564) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+Qwen1.5 & \texttt{Qwen/\allowbreak{}Qwen1.5-\allowbreak{}72B-\allowbreak{}Chat}$^{d}$ & 72B & 4-bit (NF4) & not run & -- & no & no & no output & n/a & n/a & not run: GPU budget (author statement); no decision-log entry \\
+Phi-3 & \texttt{microsoft/\allowbreak{}Phi-\allowbreak{}3-\allowbreak{}medium-\allowbreak{}4k-\allowbreak{}instruct} & 14B & bf16 & recorded & bf16 & yes (0.780) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+Llama-3.1 & \texttt{meta-\allowbreak{}llama/\allowbreak{}Meta-\allowbreak{}Llama-\allowbreak{}3.1-\allowbreak{}70B-\allowbreak{}Instruct}$^{d}$ & 70B & 4-bit (NF4) & not run & -- & no & no & no output & n/a & n/a & not run: GPU budget (author statement); no decision-log entry \\
+Llama-3.3 & \texttt{meta-\allowbreak{}llama/\allowbreak{}Llama-\allowbreak{}3.3-\allowbreak{}70B-\allowbreak{}Instruct}$^{d}$ & 70B & 4-bit (NF4) & not run & -- & no & no & no output & n/a & n/a & not run: GPU budget (author statement); no decision-log entry \\
+Phi-4 & \texttt{microsoft/\allowbreak{}Phi-\allowbreak{}4-\allowbreak{}mini-\allowbreak{}instruct} & 3.8B & bf16 & recorded & bf16 & yes (0.686) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+Mistral-Small-3 & \texttt{mistralai/\allowbreak{}Mistral-\allowbreak{}Small-\allowbreak{}24B-\allowbreak{}Instruct-\allowbreak{}2501}$^{a}$ & 24B & bf16 & recorded & bf16 & yes (0.807) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+Mistral-Small-3.1 & \texttt{mistralai/\allowbreak{}Mistral-\allowbreak{}Small-\allowbreak{}3.1-\allowbreak{}24B-\allowbreak{}Instruct-\allowbreak{}2503} & 24B & bf16 & recorded & bf16 & yes (0.234) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & chance-level accuracy, cause not established \\
+Gemma-3n & \texttt{google/\allowbreak{}gemma-\allowbreak{}3n-\allowbreak{}E4B-\allowbreak{}it}$^{a}$ & 4B & bf16 & recorded & bf16 & yes (0.636) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+Mistral-Small-3.2 & \texttt{mistralai/\allowbreak{}Mistral-\allowbreak{}Small-\allowbreak{}3.2-\allowbreak{}24B-\allowbreak{}Instruct-\allowbreak{}2506}$^{a}$ & 24B & bf16 & recorded & bf16 & yes (0.231) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & chance-level accuracy, cause not established \\
+Phi-4-reasoning-plus & \texttt{microsoft/\allowbreak{}Phi-\allowbreak{}4-\allowbreak{}reasoning-\allowbreak{}plus} & 11B & bf16 & recorded & bf16 & yes (0.778) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+DeepSeek-V3.1 & \texttt{deepseek-\allowbreak{}ai/\allowbreak{}DeepSeek-\allowbreak{}V3.1}$^{d}$ & 671B/37B & imputed & not imputed & -- & no & no & no output & n/a & specified, not run & specified in code (\texttt{impute.py}); never executed; no imputed row or output exists \\
+DeepSeek-V3.2 & \texttt{deepseek-\allowbreak{}ai/\allowbreak{}DeepSeek-\allowbreak{}V3.2}$^{d}$ & 685B/37B & imputed & not imputed & -- & no & no & no output & n/a & specified, not run & specified in code (\texttt{impute.py}); never executed; no imputed row or output exists \\
+Devstral-2 & \texttt{mistralai/\allowbreak{}Devstral-\allowbreak{}Small-\allowbreak{}2-\allowbreak{}24B-\allowbreak{}Instruct-\allowbreak{}2512}$^{a}$ & 24B & bf16 & recorded & bf16 & yes (0.251) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & chance-level accuracy, cause not established \\
+Mistral-Small-4 & \texttt{mistralai/\allowbreak{}Mistral-\allowbreak{}Small-\allowbreak{}4-\allowbreak{}119B-\allowbreak{}2603}$^{a}$ & 32B; 119B run & bf16 & recorded & 4-bit$^{b}$ & yes (0.243) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & planned bf16 32B; 119B repository run with 4-bit tag; precision not confirmed \\
+Phi-4-reasoning-vision-15B & \texttt{microsoft/\allowbreak{}Phi-\allowbreak{}4-\allowbreak{}reasoning-\allowbreak{}vision-\allowbreak{}15B}$^{d}$ & 15B & bf16 & not run & -- & no & no & no output & n/a & n/a & not run: GPU budget (author statement); no decision-log entry \\
+Gemma-4-12B & \texttt{google/\allowbreak{}gemma-\allowbreak{}4-\allowbreak{}12b-\allowbreak{}it} & 12B & bf16 & recorded & bf16 & yes (0.440) & yes (14,042; 1 score) & failed$^{c}$ & fail & n/a & -- \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
+
+\subsection*{Per-question prediction-integrity audit}
+Fig.~\ref{fig:runpodintegrity} audits the \rpFailed{} per-question files directly. Each holds \rpItems{} records, one per MMLU item, and a single stored score per item, where four option scores are needed. Each has one distinct predicted option, A, on every item. The correctness flag in every file therefore equals the share of items whose gold answer is A, \rpGoldA{}, whatever the model and whatever its \texttt{lm-eval} aggregate accuracy (\rpAccMin--\rpAccMax). The gold answers are not uniform (A \rpGoldAPct\%, B \rpGoldBPct\%, C \rpGoldCPct\%, D \rpGoldDPct\%), so a constant predictor's accuracy depends on which option it picks; the all-A figure is a property of the answer key, not of any model, and is not an estimate of accuracy. A constant prediction together with one saved score per item is the signature of the extraction failure described above, not of model behaviour. No subject-level accuracy breakdown is shown, because none can be reconstructed: for a constant predictor, the accuracy within a subject is the subject's share of A answers.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{runpod_integrity.pdf}
+\caption{\textbf{Per-question prediction-integrity audit of the \rpFailed{} saved outputs; an artifact check, not benchmark performance.} (a) Share of the \rpItems{} items assigned to each option, per model, and the share of each option among the gold answers. All \rpFailed{} files assign every item to A. (b) The accuracy implied by each file (squares) is the same for all models and equals the gold-A share; the \texttt{lm-eval} aggregate (circles) differs, so the two cannot both describe the same predictions. Neither is validated. (c) Scores stored per item against the four needed. The pattern indicates an extraction failure; the plot does not represent valid model performance.}
+\label{fig:runpodintegrity}
+\end{figure*}
+
+\subsection*{Failure analysis}
+TABLE~\ref{tab:runpodfail} lists each verified defect with its evidence, the artifacts it affects, its consequence for inference, the corrective action and whether the result can be recovered from existing files. A defect is described as corrected only where a correction and a verification result both exist; for the extraction defect they do (a code change and passing unit tests), but the corrected code has not been applied to regenerate any output, so no output was repaired. Chat-template incompatibilities, sometimes cited for these models, are not evidenced anywhere in the repository and are not claimed.
+
+\begin{sidewaystable}
+\caption{\textbf{Verified failures of the earlier per-model evaluation} (not used for inference). Evidence: where the defect is documented or was recomputed. Recoverable: whether a valid result can be obtained from existing files. Table generated from \texttt{datasets/coverage/runpod\_failure\_register.csv}; counts and values are recomputed by \texttt{scripts/make\_runpod\_audit.py}.}
+\label{tab:runpodfail}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.98}
+\begin{tabular}{p{0.02\textheight}p{0.1\textheight}p{0.2\textheight}p{0.12\textheight}p{0.185\textheight}p{0.135\textheight}p{0.09\textheight}}
+\toprule
+ID & Issue & Evidence source & Affected & Consequence for inference & Corrective action and status & Recoverable \\
+\midrule
+F1 & Extractor kept only \texttt{resps[0]} (option A) & \texttt{\_choice\_logprobs} docstring and \texttt{test\_phase2\_eval\_samples.py}; commit 8aa1602 (9 Oct 2026); 16 files store one log-likelihood per item & All 16 per-question files & Predicted option and item correctness are extraction artefacts; no item-level analysis is possible & Corrected in code and unit-tested (22 tests pass); no regenerated output exists & No: raw \texttt{lm-eval} samples not found in the tree, its history or the host; new run needed \\
+\addlinespace[2pt]
+F2 & Constant option-A predictions & Recount of \texttt{datasets/\allowbreak{}eval\_samples/*.jsonl} in this audit; \texttt{INVALID\_DO\_NOT\_USE.md} & 16 of 16 files (14,042 items each) & Item-level correctness equals the share of items whose gold answer is A (0.2295) for every model; it carries no performance information & None possible; files kept unchanged and quarantined & No \\
+\addlinespace[2pt]
+F3 & Planned models with no result & 20-model manifest against 16 result rows and files & Qwen1.5-72B, Llama-3.1-70B, Llama-3.3-70B, Phi-4-reasoning-vision-15B & Execution population is 16 of 20; 322.3 of 605.0 planned GPU-minutes (53\%) never ran; the 70B tier is absent & Stop reason (funding) is an author statement made in review; no decision-log entry. Needs new runs & No: needs new valid runs \\
+\addlinespace[2pt]
+F4 & Intended NF4 versus the command actually specified (FP4 default) & \texttt{\_model\_args} passes only \texttt{load\_in\_4bit=True}; no \texttt{bnb\_4bit\_quant\_type} in \texttt{src/} or \texttt{scripts/}; the plan and the archived checklist say NF4 & Three planned NF4 models (none run); Mistral-Small-4, recorded with a 4-bit tag (planned bf16; 119B repository) & No NF4 result exists. The 4-bit tag does not show that NF4, or any quantization, was applied (one patch strips \texttt{load\_in\_*} arguments for a Mistral class). No bf16-versus-4-bit comparison & None applied. A rerun would set NF4 explicitly and log the effective configuration & No: needs new run \\
+\addlinespace[2pt]
+F5 & Tokenizer and loader incompatibilities & Patches in \texttt{phase2\_eval.py}: Qwen tokenizer end-of-sequence id (1472105), Mistral3 auto-class registration (cca711c), Ministral3 quantization-argument stripping and rope parameters (27886ef). Chat-template problems: no evidence in the repository, so none is claimed & Qwen-7B; Mistral-Small-3.1, 3.2, 4 and Devstral-2 (Mistral3 class) & Loader behaviour changed during the campaign; 6 recorded models score at chance level (0.229--0.251), cause not established; Mistral-Small-3.1 and 3.2 stayed at chance after the loader fix & None applied; diagnose on a small item subset with logged outputs before any full run & No: needs new run \\
+\addlinespace[2pt]
+F6 & Validation failure (constant and single-score outputs) & \texttt{eval\_check} run on 17 Oct 2026 with the 20-model manifest: 34 errors (1 missing models, 1 empty \texttt{acc\_norm}, 32 per-file constant or single-score) & 16 recorded models and 4 missing & No run passes intake; no measurement is accepted. Qwen-7B's aggregate (0.229) equals the all-A rate, while the leaderboard gives 0.584 for the same repository & Intake check kept as a fail-closed gate; passing needs new runs & No \\
+\addlinespace[2pt]
+F7 & Rank-deficient variance-decomposition design & \texttt{audit\_summary.json}; fixed-effects rank recomputed here; \texttt{precision\_gate.csv} & The 16-model family-by-era decomposition & Crossed shares are not identified (rank 14 of 15); era variance collapses to 2.1e-09; the family-only share interval spans [1e-05, 0.996]. The fit uses unvalidated aggregate accuracies, so no share is an estimate & Not repairable by analysis; even a full-rank 22-model design has a simulated worst-case RMSE of 0.256, above 0.10 & No \\
+\addlinespace[2pt]
+F8 & Imputation specified but not executed & \texttt{analysis/\allowbreak{}impute.py} exists; the result CSV has no \texttt{imputed} row; no imputation report or draw file exists in \texttt{datasets/} & DeepSeek-V3.1 and DeepSeek-V3.2 & The 22-entry roster was never completed; any statement that two traits were imputed describes a plan & Would need a separate methodological justification and a fully reported sensitivity analysis; none is planned & No, and not advisable on invalid inputs \\
+\addlinespace[2pt]
+F9 & Runtime package versions unverified & Pin committed 16 Aug (179e8c2); a later code comment cites transformers 5.15.0 (cca711c) and commit d1d90fd refers to 5.x; no environment dump retained & All recorded runs & Whether the harness-compatible pin was active cannot be confirmed; a 5.x runtime would reject \texttt{load\_in\_4bit}, which bears on the 4-bit tag & Record \texttt{pip freeze} and the harness configuration with every run & No: needs new run \\
+\addlinespace[2pt]
+F10 & Evaluated repository differs from the plan & Plan (\texttt{trait\_definition.csv}) against result CSV \texttt{hf\_repo} & 6 of 16 recorded models & The evaluated checkpoint is not always the planned one (Mistral-Small-4: 32B planned, 119B evaluated); the changes appear only in commit messages (6bbc1cb, 911ce13), not in the decision log & Freeze repository identifiers in the manifest before running & No \\
+\addlinespace[2pt]
+F11 & Evaluation spanned several pods and hosts; volumes deleted & Provider audit log: 5 pods, 4 hosts, migrations between pods; both network volumes deleted by the provider on 01 Sep 2026 & All recorded runs & The run was not one pod on one host, so the environment cannot be assumed constant; anything kept only on the volumes (raw \texttt{lm-eval} output, logs) no longer exists & None possible; keep logs and raw output in version control or off-pod & No \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
+
+\subsection*{Design diagnostics and the sixteen-model variance-decomposition attempt}
+Fig.~\ref{fig:runpoddesign}(a,b) are simulations on the committed design structure, not GPU measurements. The G3 gate accepted the \rpRoster{}-model roster because its simulated era-share bias stayed within 5\,pp at 300 repetitions and within a 4\,pp margin at a 1000-repetition confirmation, with era-share interval coverage and convergence at least 90\%; it did not test precision. The precision gate (Section~S1) rejects every design, including the selected roster (worst-case RMSE \rpRmseSel), the candidate frame (\rpRmseCand) and the recorded sixteen (\rpRmseObs). The G3 simulation was not re-run for this audit: panel (a) reads the committed \texttt{g3\_report.md}; the precision-gate Monte Carlo was independently replicated by the master audit to within 0.02 in RMSE.
+
+For the empirical sixteen-model attempt, the diagnostic is the design, not a share. Its fixed-effects design has rank \rpRank{} of \rpRankNeeded{} (recomputed from the family and quarter labels; it matches \texttt{results/phase2\_empirical/audit\_summary.json}), so the crossed family and era components are not separately identified. The committed fit, reproduced exactly here, puts the era variance at \rpEraVar{}, a boundary value; the family-only share has an interval spanning [\rpFamLo, \rpFamHi] and a bootstrap interval of [\rpBootLo, \rpBootHi]. Fig.~\ref{fig:runpoddesign}(c) shows why: the restricted log-likelihood falls by less than the 95\% profile cut-off for any family variance up to about \rpProfFam{} and any era variance up to about \rpProfEra{}, against a residual variance of \rpUniqVar{}, so values from near zero to the size of the residual are all consistent with the data. On one simulated response over the same design, the repository's optimizer stopped \rpRemlGap{} log-likelihood units short of an independent dense optimizer's maximum, at different variance components (\texttt{audit/outputs/reml\_check.json}), a further sign of the flat surface; it uses no RunPod output. These figures diagnose non-identification. They are not estimates: the traits are \texttt{lm-eval} aggregates that include \rpChanceN{} chance-level values and were never validated item by item, and no variance share is reported or interpreted from this design.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{runpod_design.pdf}
+\caption{\textbf{Why the planned design could not deliver variance shares.} (a, b) Simulations on committed design structure, not GPU measurements. (a) Absolute era-share bias at the 1000-repetition confirmation for the designs G3 confirmed, against its 4\,pp margin and 5\,pp bar; only two designs were accepted. (b) Worst-case Monte Carlo RMSE of a family or era share against the 0.10 bar, with the fixed-effects rank of each design; the recorded sixteen are rank-deficient (14 of 15). (c) Drop in the restricted log-likelihood of the sixteen-model design as one variance component is fixed at the value shown (the others re-optimized), using the unvalidated \texttt{lm-eval} aggregates: the curve stays under the 95\% cut-off over a wide range, so the components are not separable. No variance-share estimate is displayed or implied.}
+\label{fig:runpoddesign}
+\end{figure*}
+
+\subsection*{Imputation}
+The imputation rule for the two DeepSeek models exists in code (\texttt{src/lineage\_era/analysis/impute.py}) and in the decision log, but no imputed row, draw file or report was ever produced. The existence of the code does not make it an executed analysis. Any future imputation would need a separate methodological justification and a fully reported sensitivity analysis, and it would rest on traits that are not valid today.
+
+\subsection*{What can and cannot be concluded}
+\begin{itemize}
+\item \emph{Supported.} What was planned and when; that \rpRows{} of \rpManifest{} manifest models have a result row and none is a validated measurement; the defects in TABLE~\ref{tab:runpodfail}; that the recorded sixteen-model design is rank-deficient and that even the selected \rpRoster{}-model design is too imprecise for per-model variance shares (simulation).
+\item \emph{Not supported.} Any model's MMLU accuracy from these runs, any effect of 4-bit or NF4 quantization, any family or era variance share, any imputed trait, and the resources and cost actually consumed.
+\end{itemize}
+The earlier results are withdrawn for these reasons, and the pair-level study in the main paper rests on none of them.
+
+\subsection*{Reproduction}
+\texttt{python3 scripts/make\_runpod\_audit.py} regenerates the machine-readable audit files (\texttt{results/runpod\_audit/}), all tables of this section and Figs.~\ref{fig:runpodflow}, \ref{fig:runpodintegrity} and \ref{fig:runpoddesign}. It reads the committed result CSV, the sanitized pod lifecycle (\texttt{datasets/coverage/runpod\_pod\_lifecycle.csv}, produced from the provider's audit-log export by \texttt{scripts/extract\_runpod\_audit\_log.py}), per-question files, coverage files and design outputs without modifying them, re-runs the repository's intake check and unit tests, and stops if any headline count (\rpCand{}, \rpRoster{}, \rpManifest{}, \rpRows{} files, constant predictions in every file) fails to match the files. Per-model diagnostics are in \texttt{results/runpod\_audit/jsonl\_integrity.csv} and \texttt{model\_execution\_ledger.csv}.
+
+
+\clearpage
+\section*{S8. Lineage-resolution algorithm}
+Algorithm~\ref{alg:lineage} gives the exact rules used to resolve each model's declared parent chain to a lineage root (main paper, Section~III-B).
+
+\begin{algorithm}[H]
+\caption{Lineage root of a model}
+\label{alg:lineage}
+\begin{algsteps}
+\item $n \leftarrow$ canonical Hub identifier of the model (renames collapsed); $d \leftarrow 0$
+\item \algkw{while} $d < 20$:
+\item \algind{1}\algkw{if} $n$ declares several parents: \algkw{return} unresolved (merge)
+\item \algind{1}$p \leftarrow$ declared parent of $n$ (expanded population only: at $d = 0$, the configuration link if the card declares none)
+\item \algind{1}\algkw{if} $d > 0$ and $n$ no longer exists: \algkw{return} unresolved (missing ancestor)
+\item \algind{1}\algkw{if} $p$ is none and $n$ is a listed re-upload: $p \leftarrow$ the checkpoint it copies
+\item \algind{1}\algkw{if} $p$ is none: \algkw{if} the leaderboard lists $n$ as a fine-tune, \algkw{return} unresolved (undeclared parent); \algkw{else return} root $n$
+\item \algind{1}\algkw{if} $p$ was already visited: \algkw{return} unresolved (cycle)
+\item \algind{1}$n \leftarrow$ canonical identifier of $p$; $d \leftarrow d + 1$
+\item \algkw{return} unresolved (chain too deep)
+\end{algsteps}
+\end{algorithm}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_v2_sample_flow.pdf}
+\caption{\textbf{Sample attrition and data filtration pipeline across analysis stages.} Proportional Sankey flow diagram tracking model cohorts from the Open LLM Leaderboard (6,896 models) through lineage eligibility (Primary: 721; Expanded: 1{,}295), root sample cap ($\leq 40$ per root: Primary 613; Expanded 967), answer file validation (Primary: 590 models, 173{,}755 pairs; Expanded: 928 models, 430{,}128 pairs), to base-verified strict lineage subsets (Primary: 554; Expanded: 789). Callout badges annotate exact counts and categories of excluded models at each transition.}
+\label{fig:v2_flow}
+\end{figure}
+
+\begin{thebibliography}{1}
+\bibitem{claude2026} Anthropic, ``Claude (Claude Opus 5, Claude Opus 5.5 and Claude Sonnet 5.5), accessed through Claude Code,'' large language model, Aug.--Oct. 2026. [Online]. Available: \url{https://www.anthropic.com/claude}
+\end{thebibliography}
+\end{document}

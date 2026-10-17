@@ -1,0 +1,148 @@
+{
+ "A_accuracy_specs": {
+  "quadratic": {
+   "1": [
+    0.12346975198497587,
+    0.015057325878796518
+   ],
+   "2": [
+    0.004306266806054827,
+    0.004424756222503091
+   ]
+  },
+  "deciles_55": {
+   "1": [
+    0.12733445306853663,
+    0.01584072545660042
+   ],
+   "2": [
+    -0.0003914771816452278,
+    0.00305268386100356
+   ]
+  },
+  "bins20_210": {
+   "1": [
+    0.11887892275321976,
+    0.01754978407790204
+   ],
+   "2": [
+    -0.0043116080512923816,
+    0.0031530721522136395
+   ]
+  },
+  "matched_0.02": {
+   "1": [
+    0.1476687069444532,
+    0.02091006517902359
+   ],
+   "2": [
+    0.03298323516263427,
+    0.009822816609804979
+   ],
+   "pairs": 28170
+  }
+ },
+ "B_tree": {
+  "same_root_pairs": 2020,
+  "same_root_pairs_without_common_node": 0,
+  "dist_counts": {
+   "0": 32,
+   "1": 177,
+   "2": 699,
+   "3+": 1112
+  },
+  "relation_counts": {
+   "same repository": 32,
+   "ancestor-descendant": 260,
+   "siblings": 627,
+   "more distant": 1101
+  },
+  "estimates": {
+   "tree distance|same repository": {
+    "mine": 0.3803030817273603,
+    "se_jk": 0.08368094695180926
+   },
+   "tree distance|distance 1": {
+    "mine": 0.18489648051888133,
+    "se_jk": 0.014282276778036873
+   },
+   "tree distance|distance 2": {
+    "mine": 0.13632128125413276,
+    "se_jk": 0.009610198941858522
+   },
+   "tree distance|distance 3+": {
+    "mine": 0.1153475715092919,
+    "se_jk": 0.00643752384266221
+   },
+   "relation type|same repository": {
+    "mine": 0.38026713853780614,
+    "se_jk": 0.08368302158866953
+   },
+   "relation type|ancestor-descendant": {
+    "mine": 0.17294842470221,
+    "se_jk": 0.013780557646266333
+   },
+   "relation type|siblings": {
+    "mine": 0.13518704746579474,
+    "se_jk": 0.0097998862468848
+   },
+   "relation type|more distant": {
+    "mine": 0.11493410133627018,
+    "se_jk": 0.00649552337969262
+   }
+  }
+ },
+ "B_within_root": {
+  "within root: tree distance (ref. 3+)|distance 1": {
+   "mine": 0.054583699055590795,
+   "se_jk": 0.006906756093009575,
+   "committed": 0.0545837007767936
+  },
+  "within root: tree distance (ref. 3+)|distance 2": {
+   "mine": 0.02252876167688911,
+   "se_jk": 0.00998568167422587,
+   "committed": 0.0225287612466889
+  },
+  "within root: relation (ref. more distant)|ancestor-descendant": {
+   "mine": 0.04668421949589047,
+   "se_jk": 0.008463375552801937,
+   "committed": 0.04668422160817
+  },
+  "within root: relation (ref. more distant)|siblings": {
+   "mine": 0.021523273484402763,
+   "se_jk": 0.010069452916195184,
+   "committed": 0.0215232728450026
+  }
+ },
+ "C_per_subject": {
+  "max_abs_diff_same_root": 3.527938149949783e-09,
+  "max_abs_diff_gap0": 4.168491801737062e-10,
+  "n_positive_ci_excl_zero": 57,
+  "median_same_root": 0.12206825305646415,
+  "min": [
+   "management",
+   0.07034344341607579
+  ],
+  "max": [
+   "moral_scenarios",
+   0.18017934703486513
+  ],
+  "median_gap0": 0.005538606048103676,
+  "gap0_ci_excl_zero": 13,
+  "gap0_ci_excl_zero_positive": 12
+ },
+ "D_item_null": {
+  "N1a": {
+   "mean": 0.002195277918645173,
+   "shared_root": 0.1331387185441956,
+   "se_jk": 0.01315070112003896,
+   "same_month": 0.004012081061658697
+  },
+  "N1b": {
+   "mean": 0.019361229495443808,
+   "shared_root": 0.13317193825773876,
+   "se_jk": 0.012962164968233011,
+   "same_month": 0.003772744434832689
+  }
+ }
+}
