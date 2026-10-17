@@ -1,0 +1,61 @@
+eval intake: 16 CSV rows; 34 error(s); 4 warning(s)
+  WARN Qwen1.5: no per-question JSONL found
+  WARN Llama-3.1: no per-question JSONL found
+  WARN Llama-3.3: no per-question JSONL found
+  WARN Phi-4-reasoning-vision-15B: no per-question JSONL found
+  FAIL 4 model(s) missing from the eval CSV: ['Llama-3.1', 'Llama-3.3', 'Phi-4-reasoning-vision-15B', 'Qwen1.5']; 2 are gated (['Llama-3.1', 'Llama-3.3']) — rerun those with an HF token (--skip-gated leaves them out by design); 2 are token-free and should NOT be missing (['Phi-4-reasoning-vision-15B', 'Qwen1.5'])
+  FAIL acc_norm not in [0.0, 1.0] or NaN for: ['Devstral-2', 'Gemma-3n', 'Gemma-4-12B', 'Llama-1', 'Mistral-7B', 'Mistral-Small-3', 'Mistral-Small-3.1', 'Mistral-Small-3.2', 'Mistral-Small-4', 'Phi-1', 'Phi-1.5', 'Phi-2', 'Phi-3', 'Phi-4', 'Phi-4-reasoning-plus', 'Qwen-7B']
+  FAIL Devstral-2: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Devstral-2: only 1 logprob per item; expected one per answer choice
+  FAIL Gemma-3n: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Gemma-3n: only 1 logprob per item; expected one per answer choice
+  FAIL Gemma-4-12B: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Gemma-4-12B: only 1 logprob per item; expected one per answer choice
+  FAIL Llama-1: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Llama-1: only 1 logprob per item; expected one per answer choice
+  FAIL Mistral-7B: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Mistral-7B: only 1 logprob per item; expected one per answer choice
+  FAIL Mistral-Small-3.1: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Mistral-Small-3.1: only 1 logprob per item; expected one per answer choice
+  FAIL Mistral-Small-3.2: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Mistral-Small-3.2: only 1 logprob per item; expected one per answer choice
+  FAIL Mistral-Small-3: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Mistral-Small-3: only 1 logprob per item; expected one per answer choice
+  FAIL Mistral-Small-4: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Mistral-Small-4: only 1 logprob per item; expected one per answer choice
+  FAIL Phi-1.5: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Phi-1.5: only 1 logprob per item; expected one per answer choice
+  FAIL Phi-1: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Phi-1: only 1 logprob per item; expected one per answer choice
+  FAIL Phi-2: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Phi-2: only 1 logprob per item; expected one per answer choice
+  FAIL Phi-3: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Phi-3: only 1 logprob per item; expected one per answer choice
+  FAIL Phi-4-reasoning-plus: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Phi-4-reasoning-plus: only 1 logprob per item; expected one per answer choice
+  FAIL Phi-4: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Phi-4: only 1 logprob per item; expected one per answer choice
+  FAIL Qwen-7B: every item predicts choice 0 — per-choice logprobs were not extracted
+  FAIL Qwen-7B: only 1 logprob per item; expected one per answer choice
+                 full_name  has_jsonl  n_rows rows_match correct_ok  n_missing_correct item_set_match
+                   Llama-1       True 14042.0       True       True                0.0           True
+                     Phi-1       True 14042.0       True       True                0.0           True
+                Mistral-7B       True 14042.0       True       True                0.0           True
+                   Phi-1.5       True 14042.0       True       True                0.0           True
+                   Qwen-7B       True 14042.0       True       True                0.0           True
+                     Phi-2       True 14042.0       True       True                0.0           True
+                   Qwen1.5      False     NaN       None       None                NaN           None
+                     Phi-3       True 14042.0       True       True                0.0           True
+                 Llama-3.1      False     NaN       None       None                NaN           None
+                 Llama-3.3      False     NaN       None       None                NaN           None
+                     Phi-4       True 14042.0       True       True                0.0           True
+           Mistral-Small-3       True 14042.0       True       True                0.0           True
+         Mistral-Small-3.1       True 14042.0       True       True                0.0           True
+                  Gemma-3n       True 14042.0       True       True                0.0           True
+         Mistral-Small-3.2       True 14042.0       True       True                0.0           True
+      Phi-4-reasoning-plus       True 14042.0       True       True                0.0           True
+                Devstral-2       True 14042.0       True       True                0.0           True
+           Mistral-Small-4       True 14042.0       True       True                0.0           True
+Phi-4-reasoning-vision-15B      False     NaN       None       None                NaN           None
+               Gemma-4-12B       True 14042.0       True       True                0.0           True
+FAIL

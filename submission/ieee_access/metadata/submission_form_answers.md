@@ -1,7 +1,7 @@
 # Portal answers for the IEEE Access submission form
 
 Generated from `paper/src/ieee_access_manuscript.tex` by `scripts/build_submission_folder.py`
-(2026-10-16). Do not edit by hand: change the source and rebuild.
+(2026-10-17). Do not edit by hand: change the source and rebuild.
 
 | Field | Answer |
 |---|---|

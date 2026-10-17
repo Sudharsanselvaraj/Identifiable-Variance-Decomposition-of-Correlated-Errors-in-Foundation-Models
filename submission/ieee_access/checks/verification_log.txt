@@ -1,9 +1,9 @@
-IEEE Access submission folder, built 2026-10-16
+IEEE Access submission folder, built 2026-10-17
 title: Lineage and Release Timing in Correlated Errors of Open-Weight Language Models: A Pair-Level Study
 abstract words: 239 (IEEE Access: 150-250) -> OK
 keywords: 7 (IEEE Access: 3-10) -> OK: ['Correlated errors', 'dyadic regression', 'error agreement', 'Hugging Face', 'large language models', 'model lineage', 'Open LLM Leaderboard']
-manuscript PDF pages: 17 (recommended under 20); supplementary PDF pages: 16
-upload file sizes (MB; limit 40 each): ieee_access_manuscript.pdf 1.16, ieee_access_manuscript_source.zip 0.83, supplementary_material.pdf 0.70
+manuscript PDF pages: 18 (recommended under 20); supplementary PDF pages: 26
+upload file sizes (MB; limit 40 each): ieee_access_manuscript.pdf 1.32, ieee_access_manuscript_source.zip 0.84, supplementary_material.pdf 1.49
 LaTeX source compiles standalone and its PDF text equals the repository PDF: verified by scripts/make_submission_package.py (exit 0)
 class/style files byte-identical to the official 13 May 2026 template in ~/Downloads: ieeeaccess.cls=True, IEEEtran.cls=True, spotcolor.sty=True
 authors on the source: 6; biographies present: 6; biographies still lacking a degree: ['Shree Harish V', 'Lavanya R']

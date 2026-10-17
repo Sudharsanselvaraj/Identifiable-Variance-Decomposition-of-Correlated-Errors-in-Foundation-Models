@@ -502,7 +502,10 @@ def fig_dataflow():
         _stack(ax, x + 0.04, 0.17, 0.52, 0.46, count, size=8, ls="--" if later else "-")
         ax.text(x + 0.66, 0.42, note, ha="left", va="center", fontsize=8, color=GREY,
                 linespacing=1.1)
-    return save(fig, "fig_dataflow")
+    fig.savefig(FIG / "fig_dataflow.pdf", metadata={"CreationDate": None})
+    fig.savefig(FIG / "fig_pipeline.pdf", metadata={"CreationDate": None})
+    plt.close(fig)
+    return "fig_dataflow"
 
 
 # ------------------------------------------------------------------ 1 agreement matrix
@@ -1446,13 +1449,38 @@ def fig_accuracy():
     return save(fig, "fig_accuracy")
 
 
-ALL = {"precision": fig_precision, "workflow": fig_workflow, "schematic": fig_schematic,
-       "dataflow": fig_dataflow, "agreement": fig_agreement, "gate": fig_gate,
-       "forest": fig_forest, "rawadj": fig_rawadj, "inference": fig_inference,
-       "outcomes": fig_outcomes, "itemnull": fig_itemnull, "controls": fig_controls,
-       "heatmap": fig_heatmap, "gap": fig_gap, "dose": fig_dose, "timing": fig_timing,
-       "itemnull_main": fig_itemnull_main, "heterogeneity": fig_heterogeneity,
-       "detection": fig_detection, "accuracy": fig_accuracy}
+try:
+    import advanced_figure_redesign as AFR
+    _AFR_LOADED = True
+except ImportError:
+    _AFR_LOADED = False
+
+ALL = {
+    "precision": fig_precision,
+    "workflow": fig_workflow,
+    "schematic": AFR.fig_schematic if _AFR_LOADED else fig_schematic,
+    "dataflow": fig_dataflow,
+    "pipeline": fig_dataflow,
+    "dataset_composition": AFR.fig_dataset_composition if _AFR_LOADED else fig_accuracy,
+    "agreement": AFR.fig_agreement if _AFR_LOADED else fig_agreement,
+    "gate": fig_gate,
+    "forest_flagship": AFR.fig_forest_flagship if _AFR_LOADED else fig_forest,
+    "forest": fig_forest,
+    "rawadj": fig_rawadj,
+    "inference": AFR.fig_inference if _AFR_LOADED else fig_inference,
+    "outcomes": fig_outcomes,
+    "itemnull": fig_itemnull,
+    "controls": fig_controls,
+    "heatmap": fig_heatmap,
+    "gap": AFR.fig_gap if _AFR_LOADED else fig_gap,
+    "dose": AFR.fig_dose if _AFR_LOADED else fig_dose,
+    "timing": AFR.fig_timing if _AFR_LOADED else fig_timing,
+    "itemnull_main": fig_itemnull_main,
+    "robustness_influence": AFR.fig_robustness_influence if _AFR_LOADED else fig_rawadj,
+    "heterogeneity": AFR.fig_heterogeneity if _AFR_LOADED else fig_heterogeneity,
+    "detection": fig_detection,
+    "accuracy": fig_accuracy,
+}
 
 
 README_FIGS = ["gap", "dose", "timing", "heterogeneity", "detection", "dataflow", "forest"]

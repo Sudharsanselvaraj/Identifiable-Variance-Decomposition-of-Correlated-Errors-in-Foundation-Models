@@ -1,0 +1,8 @@
+kind,label,created_utc,ended_utc,end_action,machine,size_gb,note
+pod,P1,2026-08-16T15:15:22.000Z,2026-08-16T16:23:16.000Z,stop,M1,,
+pod,P2,2026-08-16T16:23:57.000Z,2026-08-16T16:40:40.000Z,stop,M2,,migration of P1 to a different machine
+pod,P3,2026-08-16T16:45:57.000Z,2026-08-16T18:19:27.000Z,stop,M2,,
+pod,P4,2026-08-17T02:29:08.000Z,2026-08-17T16:19:07.000Z,stop,M3,,migration of P3 to a different machine
+pod,P5,2026-08-18T02:49:56.000Z,2026-08-18T09:45:07.000Z,delete,M4,,migration of P4 to a different machine
+network volume,V1,2026-08-16T15:15:20.000Z,2026-09-01T13:13:47.000Z,delete (system),,300,
+network volume,V2,2026-08-16T16:45:56.000Z,2026-09-01T13:13:47.000Z,delete (system),,321,
