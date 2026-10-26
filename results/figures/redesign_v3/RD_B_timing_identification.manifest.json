@@ -1,0 +1,26 @@
+{
+  "figure_id": "RD_B_timing_identification",
+  "script": "analysis/figures/redesign/rd_b_timing.py",
+  "status": "generated; review pending",
+  "seed": 20261026,
+  "bootstrap_draws": 999,
+  "inputs": [
+    {
+      "path": "results/figures/data/fe5_gap0_specs.csv",
+      "sha256": "5035ea75be311549a2cf2003fb2f25b8b60b55010d42ecb2e1007ca75a30aace"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_b_bootstrap_primary.csv",
+      "sha256": "ca696f749cc9b12e39c201dfdc32d07361b16c156157640d46e24541ba50316c"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_b_bootstrap_primary_S2.csv",
+      "sha256": "d9a5308f759035e09206f09b7dab65c447b933fc820797c297bcc9c9248c67f2"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_b_summary.json",
+      "sha256": "d0fec876e6e63d7899fa7e0d7a46a75958117792a5773a6d0b403a77bd17ae06"
+    }
+  ],
+  "git_commit": "9c57d98"
+}

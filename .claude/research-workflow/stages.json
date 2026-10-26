@@ -1,0 +1,533 @@
+{
+  "schema": 1,
+  "description": "Routing, prerequisites and handoff gates for /research-workflow. Single source of truth: the command, docs/research-workflow-architecture.md and scripts/scholar/check_integration.py all read or mirror this file.",
+  "deps": {
+    "python3": {
+      "kind": "binary",
+      "name": "python3"
+    },
+    "git": {
+      "kind": "binary",
+      "name": "git"
+    },
+    "node": {
+      "kind": "binary",
+      "name": "node",
+      "note": "only needed by Claude Scholar hooks, which are NOT enabled here"
+    },
+    "latex": {
+      "kind": "any_binary",
+      "names": [
+        "tectonic",
+        "pdflatex"
+      ]
+    },
+    "numpy": {
+      "kind": "pymodule",
+      "name": "numpy"
+    },
+    "pandas": {
+      "kind": "pymodule",
+      "name": "pandas"
+    },
+    "scipy": {
+      "kind": "pymodule",
+      "name": "scipy"
+    },
+    "statsmodels": {
+      "kind": "pymodule",
+      "name": "statsmodels"
+    },
+    "matplotlib": {
+      "kind": "pymodule",
+      "name": "matplotlib"
+    },
+    "requests": {
+      "kind": "pymodule",
+      "name": "requests",
+      "note": "citation-verification scripts call Crossref/arXiv/Semantic Scholar APIs"
+    },
+    "bibtexparser": {
+      "kind": "pymodule",
+      "name": "bibtexparser",
+      "note": "citation-verification/scripts/format-checker.py prints a warning and has limited BibTeX parsing without it"
+    },
+    "pubfig": {
+      "kind": "pymodule",
+      "name": "pubfig",
+      "note": "install is a researcher decision (changes the Python environment)"
+    },
+    "pubtab": {
+      "kind": "pymodule",
+      "name": "pubtab",
+      "note": "install is a researcher decision (changes the Python environment)"
+    },
+    "zotero_mcp": {
+      "kind": "mcp_or_binary",
+      "name": "zotero",
+      "binary": "zotero-mcp",
+      "note": "needed for writable Zotero collections; without it /research-init runs in dry-run/audit mode"
+    }
+  },
+  "stages": [
+    {
+      "id": "S01",
+      "name": "Research ideation",
+      "route": {
+        "skills": [
+          "research-ideation"
+        ],
+        "agents": [],
+        "commands": [
+          "research-init"
+        ]
+      },
+      "requires": [],
+      "inputs": [
+        "topic or existing manuscript",
+        "target venue"
+      ],
+      "outputs": [
+        "research-question card",
+        "hypotheses with falsifiers",
+        "scope",
+        "evaluation criteria"
+      ],
+      "gate": "Question, primary metric, unit of analysis and success criteria are written down and approved by the researcher. Hypotheses fixed before outcomes are inspected are marked pre-specified; later ones are marked post hoc.",
+      "approval": [
+        "research question and scope"
+      ],
+      "deps_required": [],
+      "deps_optional": [
+        "zotero_mcp"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "Literature discovery",
+      "route": {
+        "skills": [
+          "research-ideation",
+          "citation-verification"
+        ],
+        "agents": [
+          "literature-reviewer"
+        ],
+        "commands": [
+          "research-init"
+        ]
+      },
+      "requires": [
+        "S01"
+      ],
+      "inputs": [
+        "S01 research-question card"
+      ],
+      "outputs": [
+        "candidate-source list with identifiers",
+        "gap analysis",
+        "references.bib only from verified metadata"
+      ],
+      "gate": "Every listed source has a resolvable identifier (DOI, arXiv id or URL) and a read level (full text / abstract only / not read). Abstract-only sources cannot support claims in later stages.",
+      "approval": [
+        "creating Zotero collections or importing papers"
+      ],
+      "deps_required": [
+        "python3"
+      ],
+      "deps_optional": [
+        "zotero_mcp",
+        "requests"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "Evidence management",
+      "route": {
+        "skills": [
+          "planning-with-files"
+        ],
+        "agents": [],
+        "commands": [],
+        "project_artifacts": [
+          "docs/EVIDENCE_MATRIX.md",
+          "docs/CLAIM_AUDIT.md"
+        ]
+      },
+      "requires": [
+        "S02"
+      ],
+      "inputs": [
+        "S02 sources",
+        "S01 hypotheses"
+      ],
+      "outputs": [
+        "claim ledger: each claim tagged established | hypothesis | open question, with source and read level"
+      ],
+      "gate": "No claim without a source or a result file. Claim strength is copied from the source, not upgraded. The project's existing evidence matrix is the default ledger; do not start a second one.",
+      "approval": [],
+      "deps_required": [],
+      "deps_optional": []
+    },
+    {
+      "id": "S04",
+      "name": "Research implementation",
+      "route": {
+        "skills": [],
+        "agents": [
+          "code-reviewer"
+        ],
+        "commands": [],
+        "project_artifacts": [
+          "src/",
+          "scripts/"
+        ],
+        "rules": [
+          "research-integrity"
+        ]
+      },
+      "requires": [
+        "S01"
+      ],
+      "inputs": [
+        "S01 design",
+        "existing code"
+      ],
+      "outputs": [
+        "reviewed code",
+        "pinned dependencies",
+        "seed and configuration handling"
+      ],
+      "gate": "Code review findings of severity high are resolved or recorded as open. No repository skill covers experiment design; this stage is project-owned and the report says so.",
+      "approval": [
+        "changes to analysis code that has already produced reported results"
+      ],
+      "deps_required": [
+        "python3",
+        "git"
+      ],
+      "deps_optional": []
+    },
+    {
+      "id": "S05",
+      "name": "Experiment execution",
+      "route": {
+        "skills": [
+          "planning-with-files"
+        ],
+        "agents": [],
+        "commands": [],
+        "project_artifacts": [
+          "scripts/",
+          "results/"
+        ],
+        "rules": [
+          "research-integrity"
+        ]
+      },
+      "requires": [
+        "S04"
+      ],
+      "inputs": [
+        "S04 code",
+        "datasets"
+      ],
+      "outputs": [
+        "run manifest: configuration, dataset hash, seeds, dependency versions, code commit",
+        "raw result files"
+      ],
+      "gate": "Every result file maps to a manifest entry. Missing manifest fields are listed as blockers, not filled in from memory. Existing result files are never overwritten without a backup or a clean git state.",
+      "approval": [
+        "re-running anything that regenerates committed result files",
+        "paid compute"
+      ],
+      "deps_required": [
+        "python3",
+        "git"
+      ],
+      "deps_optional": []
+    },
+    {
+      "id": "S06",
+      "name": "Statistical analysis",
+      "route": {
+        "skills": [
+          "results-analysis"
+        ],
+        "agents": [],
+        "commands": [
+          "analyze-results"
+        ]
+      },
+      "requires": [
+        "S05"
+      ],
+      "inputs": [
+        "S05 raw results and manifest"
+      ],
+      "outputs": [
+        "analysis-report.md",
+        "stats-appendix.md",
+        "figure-catalog.md",
+        "claim candidates"
+      ],
+      "gate": "Unit of analysis, sample sizes, comparison family, effect sizes, uncertainty intervals and assumption checks are stated. Contradictory stats files are quarantined. results-analysis runs its own blocker-first gate; its blocker summary stops the workflow.",
+      "approval": [
+        "deciding which analyses are pre-specified versus post hoc"
+      ],
+      "deps_required": [
+        "python3",
+        "numpy",
+        "pandas",
+        "scipy"
+      ],
+      "deps_optional": [
+        "statsmodels",
+        "matplotlib"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "Results reporting",
+      "route": {
+        "skills": [
+          "results-report"
+        ],
+        "agents": [],
+        "commands": [
+          "analyze-results"
+        ]
+      },
+      "requires": [
+        "S06"
+      ],
+      "inputs": [
+        "S06 analysis bundle (all three files)"
+      ],
+      "outputs": [
+        "results report with traceable claims; each claim cites a stats-appendix row"
+      ],
+      "gate": "results-report refuses to write a full report when analysis-report.md, stats-appendix.md, figure-catalog.md or provenance is missing. Numbers are copied, never re-derived or rounded differently.",
+      "approval": [],
+      "deps_required": [],
+      "deps_optional": []
+    },
+    {
+      "id": "S08",
+      "name": "Figures and tables",
+      "route": {
+        "skills": [
+          "publication-chart-skill",
+          "ieee-figure-engineering"
+        ],
+        "agents": [],
+        "commands": [],
+        "reference": ".claude/research-workflow/figure-engineering-ieee-access.md",
+        "project_artifacts": [
+          "analysis/figures/",
+          "docs/figure-engineering/"
+        ]
+      },
+      "requires": [
+        "S06",
+        "S07"
+      ],
+      "inputs": [
+        "S06 validated source data",
+        "S07 report",
+        "existing figures and scripts"
+      ],
+      "outputs": [
+        "plotting scripts under version control",
+        "PDF/SVG vector exports",
+        "PNG previews",
+        "figure QA record"
+      ],
+      "gate": "Source data are the files S06 validated; the figure script reads them directly. If pubfig/pubtab are missing, the skill's design-spec fallback applies and the state record says 'degraded'. Illustrative figures are labelled illustrative in the caption.",
+      "approval": [
+        "installing pubfig/pubtab",
+        "replacing a figure that is already in a submitted PDF"
+      ],
+      "deps_required": [
+        "python3",
+        "matplotlib"
+      ],
+      "deps_optional": [
+        "pubfig",
+        "pubtab"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "Scientific writing",
+      "route": {
+        "skills": [
+          "ml-paper-writing"
+        ],
+        "agents": [],
+        "commands": [],
+        "project_artifacts": [
+          "paper/src/ieee_access_manuscript.tex"
+        ]
+      },
+      "requires": [
+        "S03",
+        "S07",
+        "S08"
+      ],
+      "inputs": [
+        "S03 claim ledger",
+        "S07 report",
+        "S08 figures"
+      ],
+      "outputs": [
+        "manuscript sections built from the ledger"
+      ],
+      "gate": "Every quantitative statement traces to a stats-appendix row; every cited claim traces to a ledger entry. ml-paper-writing ships no IEEE Access template, so the project's own IEEEtran source is authoritative for layout; the skill supplies structure and citation discipline only.",
+      "approval": [
+        "any edit to the manuscript source (work on a branch; original stays in git)"
+      ],
+      "deps_required": [],
+      "deps_optional": [
+        "latex"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "Citation verification",
+      "route": {
+        "skills": [
+          "citation-verification",
+          "ml-paper-writing"
+        ],
+        "agents": [],
+        "commands": []
+      },
+      "requires": [
+        "S09"
+      ],
+      "inputs": [
+        "bibliography",
+        "manuscript citing sentences"
+      ],
+      "outputs": [
+        "per-reference verdict: exists / metadata matches / supports the sentence / unverified"
+      ],
+      "gate": "A reference without an accessible source is 'unverified', never 'ok'. The check covers both existence and whether the source supports the attributed claim.",
+      "approval": [],
+      "deps_required": [
+        "python3"
+      ],
+      "deps_optional": [
+        "requests",
+        "bibtexparser"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "Manuscript self-review",
+      "route": {
+        "skills": [
+          "paper-self-review"
+        ],
+        "agents": [],
+        "commands": []
+      },
+      "requires": [
+        "S10"
+      ],
+      "inputs": [
+        "manuscript PDF/source",
+        "S07 report",
+        "S10 verdicts"
+      ],
+      "outputs": [
+        "claim audit (keep / weaken / revise / remove per claim)",
+        "section checklist",
+        "verdict"
+      ],
+      "gate": "Every 'revise' or 'remove' item is either fixed (back to S09) or recorded as an open issue before S12.",
+      "approval": [
+        "changing a conclusion; the review may recommend, the researcher decides"
+      ],
+      "deps_required": [],
+      "deps_optional": []
+    },
+    {
+      "id": "S12",
+      "name": "Submission preparation",
+      "route": {
+        "skills": [],
+        "agents": [],
+        "commands": [],
+        "project_artifacts": [
+          "submission/ieee_access/",
+          "docs/REPRODUCIBILITY_CHECKLIST.md"
+        ],
+        "external_check": "current IEEE Access author instructions (fetched at run time)"
+      },
+      "requires": [
+        "S11"
+      ],
+      "inputs": [
+        "S11 verdict",
+        "target journal"
+      ],
+      "outputs": [
+        "requirements checklist dated and sourced",
+        "package built by the project's submission scripts"
+      ],
+      "gate": "The journal's requirements are read from its current official page in this run and the URL and date are recorded. Nothing is uploaded or sent. post-acceptance (slides, posters) is not vendored because it applies after acceptance.",
+      "approval": [
+        "any upload or submission",
+        "pushing or opening a PR"
+      ],
+      "deps_required": [
+        "git"
+      ],
+      "deps_optional": [
+        "latex"
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "Review response (optional, after reviews arrive)",
+      "route": {
+        "skills": [
+          "review-response"
+        ],
+        "agents": [
+          "rebuttal-writer"
+        ],
+        "commands": [
+          "rebuttal"
+        ]
+      },
+      "requires": [
+        "S11"
+      ],
+      "inputs": [
+        "reviewer comments"
+      ],
+      "outputs": [
+        "atomic-objection table",
+        "response letter",
+        "change list"
+      ],
+      "gate": "Each response that promises a new experiment or analysis re-enters the workflow at S05/S06; nothing is promised as done until its stage is verified.",
+      "approval": [
+        "sending any response"
+      ],
+      "deps_required": [],
+      "deps_optional": []
+    }
+  ],
+  "project_owned": [
+    ".claude/commands/research-workflow.md",
+    ".claude/skills/ieee-figure-engineering/SKILL.md"
+  ],
+  "path_overrides": {
+    "note": "Vendored files hard-code ~/.claude/skills/...; at project scope read the same relative path under .claude/skills/. Vendored files are not edited so the lock stays verifiable.",
+    "~/.claude/skills/": ".claude/skills/"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "project": "Lineage and Release Timing in Correlated Errors of Open-Weight Language Models (IEEE Access)",
+  "updated": "2026-10-26",
+  "note": "Seeded by the integration. Every stage starts not_assessed: nothing here claims earlier work was verified. A stage may be set to 'verified' only with evidence paths, a date and verified prerequisites (checked by scripts/scholar/check_integration.py --verify).",
+  "stages": {
+    "S01": {
+      "status": "not_assessed"
+    },
+    "S02": {
+      "status": "not_assessed"
+    },
+    "S03": {
+      "status": "not_assessed"
+    },
+    "S04": {
+      "status": "not_assessed"
+    },
+    "S05": {
+      "status": "not_assessed"
+    },
+    "S06": {
+      "status": "not_assessed"
+    },
+    "S07": {
+      "status": "not_assessed"
+    },
+    "S08": {
+      "status": "in_progress",
+      "limitations": "Eight reproducible figures generated and tested (analysis/figures); six integrated in the manuscript source; Fig. 1 still has no generator; pubfig/pubtab not used; S06 itself is not marked verified."
+    },
+    "S09": {
+      "status": "not_assessed"
+    },
+    "S10": {
+      "status": "not_assessed"
+    },
+    "S11": {
+      "status": "not_assessed"
+    },
+    "S12": {
+      "status": "not_assessed"
+    },
+    "S13": {
+      "status": "not_assessed"
+    }
+  },
+  "open_issues": [
+    {
+      "stage": "S08",
+      "status": "open",
+      "text": "pubfig and pubtab are not installed; publication-chart-skill will run in design-spec fallback until the researcher approves installation."
+    },
+    {
+      "stage": "S08",
+      "status": "open",
+      "text": "No separate 'IEEE Access Figure Engineer' skill exists in this project, user config or Claude Scholar; the project-level procedure in .claude/research-workflow/figure-engineering-ieee-access.md stands in for it."
+    },
+    {
+      "stage": "S09",
+      "status": "open",
+      "text": "ml-paper-writing has no IEEE Access template; the project's IEEEtran source is authoritative for layout."
+    },
+    {
+      "stage": "S12",
+      "status": "open",
+      "text": "No skill covers pre-submission journal-requirement checks; current IEEE Access instructions must be fetched at run time."
+    },
+    {
+      "stage": "S02",
+      "status": "open",
+      "text": "No Zotero MCP server detected; /research-init would run in dry-run mode."
+    },
+    {
+      "stage": "S09",
+      "status": "open",
+      "text": "Manuscript revision (Stage H) applied on branch fix/manuscript-full-repair, uncommitted; figure regeneration blocked by missing generator (audit/full-manuscript-repair/issue_ledger.csv P-01, H-02)."
+    },
+    {
+      "stage": "S08",
+      "status": "open",
+      "text": "Figure pipeline built on branch feat/figure-engineering (uncommitted). Skill ieee-figure-engineering added at project level; discoverability in a fresh session not yet verified. Manuscript is 20 pages with the new figures (recommended: under 20)."
+    }
+  ]
+}

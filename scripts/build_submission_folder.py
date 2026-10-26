@@ -79,7 +79,9 @@ def main() -> int:
     for sub in ("upload", "source", "metadata", "checks"):
         (DEST / sub).mkdir(parents=True)
     for f in sorted(PKG.iterdir()):
-        if f.suffix != ".pdf":
+        # the compiled manuscripts go to upload/; every other file, including figure PDFs, belongs to the source
+        # (an earlier version skipped all PDFs and shipped a source that could not compile without the figures)
+        if f.name not in (f"{NAME}.pdf", "supplement.pdf"):
             shutil.copy(f, DEST / "source" / f.name)
     shutil.copy(PKG / f"{NAME}.pdf", DEST / "upload" / f"{NAME}.pdf")
     shutil.copy(PKG / "supplement.pdf", DEST / "upload" / "supplementary_material.pdf")

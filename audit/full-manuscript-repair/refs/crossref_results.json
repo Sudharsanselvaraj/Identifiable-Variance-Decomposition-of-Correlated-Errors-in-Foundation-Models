@@ -1,0 +1,1377 @@
+{
+ "dietterich2000": [
+  {
+   "DOI": "10.1007/3-540-45014-9_1",
+   "title": [
+    "Ensemble Methods in Machine Learning"
+   ],
+   "author": [
+    {
+     "given": "Thomas G.",
+     "family": "Dietterich",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Lecture Notes in Computer Science",
+    "Multiple Classifier Systems"
+   ],
+   "page": "1-15",
+   "issued": {
+    "date-parts": [
+     [
+      2000
+     ]
+    ]
+   },
+   "publisher": "Springer Berlin Heidelberg",
+   "type": "book-chapter"
+  },
+  {
+   "publisher": "Springer Science and Business Media LLC",
+   "issue": "2",
+   "DOI": "10.1023/a:1022652016863",
+   "type": "journal-article",
+   "page": "187-226",
+   "title": [
+    "A Study of Explanation-Based Methods for Inductive Learning"
+   ],
+   "volume": "4",
+   "author": [
+    {
+     "given": "Nicholas S.",
+     "family": "Flann",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Thomas G.",
+     "family": "Dietterich",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Machine Learning"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1989,
+      11
+     ]
+    ]
+   }
+  }
+ ],
+ "kuncheva2003": [
+  {
+   "publisher": "Springer Science and Business Media LLC",
+   "issue": "2",
+   "DOI": "10.1023/a:1022859003006",
+   "type": "journal-article",
+   "page": "181-207",
+   "title": [
+    "Measures of Diversity in Classifier Ensembles and Their Relationship with the Ensemble Accuracy"
+   ],
+   "volume": "51",
+   "author": [
+    {
+     "given": "Ludmila I.",
+     "family": "Kuncheva",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Christopher J.",
+     "family": "Whitaker",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Machine Learning"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2003,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "DOI": "10.1109/ciel.2013.6613141",
+   "title": [
+    "On diversity measures for fuzzy one-class classifier ensembles"
+   ],
+   "author": [
+    {
+     "given": "Bartosz",
+     "family": "Krawczyk",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Michal",
+     "family": "Wozniak",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "2013 IEEE Symposium on Computational Intelligence and Ensemble Learning (CIEL)"
+   ],
+   "page": "60-65",
+   "issued": {
+    "date-parts": [
+     [
+      2013,
+      4
+     ]
+    ]
+   },
+   "publisher": "IEEE",
+   "type": "proceedings-article"
+  }
+ ],
+ "patterson1971": [
+  {
+   "publisher": "Oxford University Press (OUP)",
+   "issue": "3",
+   "DOI": "10.1093/biomet/58.3.545",
+   "type": "journal-article",
+   "page": "545-554",
+   "title": [
+    "Recovery of inter-block information when block sizes are unequal"
+   ],
+   "volume": "58",
+   "author": [
+    {
+     "given": "H. D.",
+     "family": "PATTERSON",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "R.",
+     "family": "THOMPSON",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Biometrika"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1971
+     ]
+    ]
+   }
+  },
+  {
+   "publisher": "JSTOR",
+   "issue": "3",
+   "DOI": "10.2307/3001814",
+   "type": "journal-article",
+   "page": "287",
+   "title": [
+    "An Analysis of Rectangular Lattices with Unequal Block Sizes, Using Inter-Block Information"
+   ],
+   "volume": "7",
+   "author": [
+    {
+     "given": "Pamela M.",
+     "family": "Clarke",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Biometrics"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1951,
+      9
+     ]
+    ]
+   }
+  }
+ ],
+ "harville1977": [
+  {
+   "publisher": "JSTOR",
+   "issue": "358",
+   "DOI": "10.2307/2286798",
+   "type": "journal-article",
+   "page": "339",
+   "title": [
+    "Maximum Likelihood Approaches to Variance Component Estimation and to Related Problems: Rejoinder"
+   ],
+   "volume": "72",
+   "author": [
+    {
+     "given": "David A.",
+     "family": "Harville",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Journal of the American Statistical Association"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1977,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "publisher": "JSTOR",
+   "issue": "358",
+   "DOI": "10.2307/2286797",
+   "type": "journal-article",
+   "page": "338",
+   "title": [
+    "Maximum Likelihood Approaches to Variance Component Estimation and to Related Problems: Comment"
+   ],
+   "volume": "72",
+   "author": [
+    {
+     "given": "J. N. K.",
+     "family": "Rao",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Journal of the American Statistical Association"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1977,
+      6
+     ]
+    ]
+   }
+  }
+ ],
+ "fafchamps2007": [
+  {
+   "publisher": "Elsevier BV",
+   "issue": "2",
+   "DOI": "10.1016/j.jdeveco.2006.05.005",
+   "type": "journal-article",
+   "page": "326-350",
+   "title": [
+    "The formation of risk sharing networks"
+   ],
+   "volume": "83",
+   "author": [
+    {
+     "given": "Marcel",
+     "family": "Fafchamps",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Flore",
+     "family": "Gubert",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Journal of Development Economics"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2007,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "publisher": "American Economic Association",
+   "issue": "2",
+   "DOI": "10.1257/aer.97.2.75",
+   "type": "journal-article",
+   "page": "75-79",
+   "title": [
+    "Risk Sharing and Network Formation"
+   ],
+   "volume": "97",
+   "author": [
+    {
+     "given": "Marcel",
+     "family": "Fafchamps",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Department of Economics, University of Oxford, Manor Road, Oxford OX1 UQ."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Flore",
+     "family": "Gubert",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "IRD, DIAL, 4 Rue d'Enghien, 75010 Paris."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "American Economic Review"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2007,
+      4,
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "cameron2011": [
+  {
+   "DOI": "10.2139/ssrn.4707275",
+   "title": [
+    "Reliable Wild Bootstrap Inference with Multiway Clustering"
+   ],
+   "author": [
+    {
+     "given": "Ulrich",
+     "family": "Hounyo",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Jiahao",
+     "family": "Lin",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "posted-content"
+  },
+  {
+   "DOI": "10.2139/ssrn.4701693",
+   "title": [
+    "Reliable Wild Bootstrap Inference with Multiway Clustering"
+   ],
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0003-2305-9745",
+     "authenticated-orcid": true,
+     "given": "Ulrich",
+     "family": "Hounyo",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0003-2779-7796",
+     "authenticated-orcid": true,
+     "given": "Jiahao",
+     "family": "Lin",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "posted-content"
+  }
+ ],
+ "aronow2015": [
+  {
+   "publisher": "Cambridge University Press (CUP)",
+   "issue": "4",
+   "DOI": "10.1093/pan/mpv018",
+   "type": "journal-article",
+   "page": "564-577",
+   "title": [
+    "Cluster\u2013Robust Variance Estimation for Dyadic Data"
+   ],
+   "volume": "23",
+   "author": [
+    {
+     "given": "Peter M.",
+     "family": "Aronow",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Cyrus",
+     "family": "Samii",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Valentina A.",
+     "family": "Assenova",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Political Analysis"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2015
+     ]
+    ]
+   }
+  },
+  {
+   "publisher": "Oxford University Press (OUP)",
+   "issue": "2",
+   "DOI": "10.1111/j.0006-341x.2000.00645.x",
+   "type": "journal-article",
+   "page": "645-646",
+   "title": [
+    "A Note on Robust Variance Estimation for Cluster\u2010Correlated Data"
+   ],
+   "volume": "56",
+   "author": [
+    {
+     "given": "Rick L.",
+     "family": "Williams",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Biometrics"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2000,
+      6
+     ]
+    ]
+   }
+  }
+ ],
+ "breiman2001": [
+  {
+   "publisher": "Springer Science and Business Media LLC",
+   "issue": "1",
+   "DOI": "10.1023/a:1010933404324",
+   "type": "journal-article",
+   "page": "5-32",
+   "title": [
+    "Random Forests"
+   ],
+   "volume": "45",
+   "author": [
+    {
+     "given": "Leo",
+     "family": "Breiman",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Machine Learning"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2001,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "DOI": "10.32614/cran.package.randomforest",
+   "title": [
+    "randomForest: Breiman and Cutlers Random Forests for Classification and Regression"
+   ],
+   "author": [
+    {
+     "given": "Leo",
+     "family": "Breiman",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Adele",
+     "family": "Cutler",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Andy",
+     "family": "Liaw",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Matthew",
+     "family": "Wiener",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "CRAN: Contributed Packages"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2002,
+      4,
+      1
+     ]
+    ]
+   },
+   "publisher": "The R Foundation",
+   "type": "dataset"
+  }
+ ],
+ "kleinberg2021": [
+  {
+   "DOI": "10.1145/3603195.3603211",
+   "title": [
+    "Algorithmic Monoculture and Social Welfare"
+   ],
+   "container-title": [
+    "The Societal Impacts of Algorithmic Decision-Making"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      9,
+      7
+     ]
+    ]
+   },
+   "publisher": "ACM",
+   "type": "book-chapter"
+  },
+  {
+   "DOI": "10.1145/3603195.3603202",
+   "title": [
+    "Algorithmic Monoculture and Social Welfare"
+   ],
+   "container-title": [
+    "The Societal Impacts of Algorithmic Decision-Making"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      9,
+      7
+     ]
+    ]
+   },
+   "publisher": "ACM",
+   "type": "book-chapter"
+  }
+ ],
+ "gema2025": [
+  {
+   "DOI": "10.1515/9783110621495-001",
+   "title": [
+    "Basel III: Are we done now?"
+   ],
+   "author": [
+    {
+     "given": "Stefan",
+     "family": "Ingves",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Basel III: Are We Done Now?"
+   ],
+   "page": "3-10",
+   "issued": {
+    "date-parts": [
+     [
+      2018,
+      11,
+      19
+     ]
+    ]
+   },
+   "publisher": "De Gruyter",
+   "type": "book-chapter"
+  },
+  {
+   "DOI": "10.1515/9783110621495-019",
+   "title": [
+    "Basel III: \u201cAre we done now? Not really\u201d"
+   ],
+   "author": [
+    {
+     "given": "Andrea",
+     "family": "Enria",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Basel III: Are We Done Now?"
+   ],
+   "page": "129-136",
+   "issued": {
+    "date-parts": [
+     [
+      2018,
+      11,
+      19
+     ]
+    ]
+   },
+   "publisher": "De Gruyter",
+   "type": "book-chapter"
+  }
+ ],
+ "goel2025": [
+  {
+   "DOI": "10.7312/glei20410-012",
+   "title": [
+    "Contributors"
+   ],
+   "container-title": [
+    "Great Minds Don\u2019t Think Alike"
+   ],
+   "page": "247-254",
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      12,
+      31
+     ]
+    ]
+   },
+   "publisher": "Columbia University Press",
+   "type": "book-chapter"
+  },
+  {
+   "DOI": "10.7312/glei20410-001",
+   "title": [
+    "Introduction"
+   ],
+   "container-title": [
+    "Great Minds Don\u2019t Think Alike"
+   ],
+   "page": "vii-xiv",
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      12,
+      31
+     ]
+    ]
+   },
+   "publisher": "Columbia University Press",
+   "type": "book-chapter"
+  }
+ ],
+ "li2026roots": [
+  {
+   "DOI": "10.18653/v1/2026.acl-long.435",
+   "title": [
+    "Tracing the Roots: A Multi-Agent Framework for Uncovering Data Lineage in Post-Training LLMs"
+   ],
+   "author": [
+    {
+     "given": "Yu",
+     "family": "Li",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Xiaoran",
+     "family": "Shang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Qizhi",
+     "family": "Pei",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Yun",
+     "family": "Zhu",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Xin",
+     "family": "Gao",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Honglin",
+     "family": "Lin",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Zhanping",
+     "family": "Zhong",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Zhuoshi",
+     "family": "Pan",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Zheng",
+     "family": "Liu",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Xiaoyang",
+     "family": "Wang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Conghui",
+     "family": "He",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Dahua",
+     "family": "Lin",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Feng",
+     "family": "Zhao",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Lijun",
+     "family": "Wu",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+   ],
+   "page": "9606-9625",
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "publisher": "Association for Computational Linguistics",
+   "type": "proceedings-article"
+  },
+  {
+   "DOI": "10.2139/ssrn.6379203",
+   "title": [
+    "Multi-agent LLMs for Intelligent Retrieval and Summarization in Enterprise Data Leaks"
+   ],
+   "author": [
+    {
+     "given": "Linga Reddy",
+     "family": "Alva",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "posted-content"
+  }
+ ],
+ "brennan2001": [
+  {
+   "DOI": "10.1007/978-1-4757-3456-0_5",
+   "title": [
+    "Advanced Topics in Univariate Generalizability Theory"
+   ],
+   "author": [
+    {
+     "given": "Robert L.",
+     "family": "Brennan",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Generalizability Theory"
+   ],
+   "page": "141-177",
+   "issued": {
+    "date-parts": [
+     [
+      2001
+     ]
+    ]
+   },
+   "publisher": "Springer New York",
+   "type": "book-chapter"
+  },
+  {
+   "DOI": "10.1007/978-1-4757-3456-0_6",
+   "title": [
+    "Variability of Statistics in Generalizability Theory"
+   ],
+   "author": [
+    {
+     "given": "Robert L.",
+     "family": "Brennan",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Generalizability Theory"
+   ],
+   "page": "179-213",
+   "issued": {
+    "date-parts": [
+     [
+      2001
+     ]
+    ]
+   },
+   "publisher": "Springer New York",
+   "type": "book-chapter"
+  }
+ ],
+ "searle1992": [
+  {
+   "publisher": "JSTOR",
+   "issue": "2",
+   "DOI": "10.2307/1269669",
+   "type": "journal-article",
+   "page": "221",
+   "title": [
+    "Variance Components"
+   ],
+   "volume": "35",
+   "author": [
+    {
+     "given": "Subir",
+     "family": "Ghosh",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Shayle R.",
+     "family": "Searle",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "George",
+     "family": "Casella",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Charles E.",
+     "family": "McCulloch",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Technometrics"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1993,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "publisher": "JSTOR",
+   "issue": "4",
+   "DOI": "10.2307/2533462",
+   "type": "journal-article",
+   "page": "1224",
+   "title": [
+    "Variance Components."
+   ],
+   "volume": "50",
+   "author": [
+    {
+     "given": "R. M.",
+     "family": "Loynes",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "S. R.",
+     "family": "Searle",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "G.",
+     "family": "Casella",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "C. E.",
+     "family": "McCulloch",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Biometrics"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1994,
+      12
+     ]
+    ]
+   }
+  }
+ ],
+ "efron1982": [
+  {
+   "DOI": "10.1137/1.9781611970319.ch7",
+   "title": [
+    "7. Cross Validation, the Jackknife and the Bootstrap"
+   ],
+   "container-title": [
+    "The Jackknife, the Bootstrap and Other Resampling Plans"
+   ],
+   "page": "49-59",
+   "issued": {
+    "date-parts": [
+     [
+      1982,
+      1,
+      1
+     ]
+    ]
+   },
+   "publisher": "Society for Industrial and Applied Mathematics",
+   "type": "book-chapter"
+  },
+  {
+   "DOI": "10.1137/1.9781611970319.ch5",
+   "title": [
+    "5. The Bootstrap"
+   ],
+   "container-title": [
+    "The Jackknife, the Bootstrap and Other Resampling Plans"
+   ],
+   "page": "27-36",
+   "issued": {
+    "date-parts": [
+     [
+      1982,
+      1,
+      1
+     ]
+    ]
+   },
+   "publisher": "Society for Industrial and Applied Mathematics",
+   "type": "book-chapter"
+  }
+ ]
+}

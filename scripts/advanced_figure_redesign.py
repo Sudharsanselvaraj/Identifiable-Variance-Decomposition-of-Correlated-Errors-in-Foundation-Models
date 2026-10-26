@@ -1077,12 +1077,15 @@ def fig_timing():
     j_p = jt.loc["primary"]
     j_up = j_p.loc["gap0", "estimate"] * 100
     j_rt = j_p.loc["root_gap0", "estimate"] * 100
+    # Intervals come from the same table row as the estimates (jackknife 95% CI), not typed in.
+    j_up_lo, j_up_hi = j_p.loc["gap0", "ci95_low"] * 100, j_p.loc["gap0", "ci95_high"] * 100
+    j_rt_lo, j_rt_hi = j_p.loc["root_gap0", "ci95_low"] * 100, j_p.loc["root_gap0", "ci95_high"] * 100
 
     ax_b.add_patch(FancyBboxPatch((0.02, 0.01), 0.96, 0.16, boxstyle="round,pad=0.01",
                                   fc="#f8f9fa", ec=LGREY, lw=0.6))
     ax_b.text(0.50, 0.09,
               r"$\mathbf{Joint\ collinear\ model\ (Primary):}\ b_L = +13.3\ \mathrm{pts}\ [10.8, 15.8]$ preserved;" + "\n"
-              f"Upload gap 0: {j_up:+.1f} pts [−0.5, +0.7]; Root gap 0: {j_rt:+.1f} pts [−0.6, +0.4] (collinear split)",
+              f"Upload gap 0: {j_up:+.1f} pts [{j_up_lo:+.1f}, {j_up_hi:+.1f}]; Root gap 0: {j_rt:+.1f} pts [{j_rt_lo:+.1f}, {j_rt_hi:+.1f}] (jackknife 95% CI; collinear split)",
               ha="center", va="center", fontsize=6.7, color=DARK_INK, linespacing=1.2)
 
     ax_b.set_xlim(0, 1.0)
@@ -1307,7 +1310,7 @@ def fig_robustness_influence():
         ("Omitting top 2 largest roots", 16.00, 12.80, 19.10, BLUE),
         ("Controlling for Hub uploader", 12.90, 10.80, 15.10, TEAL),
         ("Excluding same-uploader pairs", 12.30, 10.50, 14.10, TEAL),
-        ("MMLU-Redux clean items only", redux_clean.estimate * 100,
+        ("MMLU-Redux flagged items removed", redux_clean.estimate * 100,
          redux_clean.ci95_low * 100, redux_clean.ci95_high * 100, GREEN),
     ]
 

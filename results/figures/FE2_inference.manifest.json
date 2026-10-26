@@ -1,0 +1,190 @@
+{
+  "figure_id": "FE2_inference",
+  "script": "analysis/figures/fe2_inference.py",
+  "method": "OLS Eq.2; dyadic SEs (model, root); delete-one-root jackknife; root cluster bootstrap B=999; leave-k-largest-roots-out",
+  "seed": 20261026,
+  "inputs": [
+    {
+      "path": "results/exp04_final/inference_audit.csv",
+      "sha256": "3180b1004ca49edb7d14d7bd51515406e3427e8a999e987db03e3fdb2c5b3ab8"
+    },
+    {
+      "path": "results/figures/data/fe2_bootstrap_primary.csv",
+      "sha256": "44e6182566d080c726b39aa577734a0162094b998c7e76602030f6e04804f094"
+    },
+    {
+      "path": "results/figures/data/fe2_bootstrap_expanded.csv",
+      "sha256": "f38a7c5bca76fec0a7b83c38f3dfa6565fee70cd9c3f4077d223a767bd3761cb"
+    }
+  ],
+  "outputs": [
+    "results/figures/FE2_inference.pdf",
+    "results/figures/FE2_inference.png"
+  ],
+  "output_sha256": {
+    "pdf": "cf09a837e08678e240af9c283cf78bad2fc2425f846c877b87ba50846623936b"
+  },
+  "git_commit": "9c57d98",
+  "created_utc": "2026-10-26T06:46:06+00:00",
+  "validation_status": "generated; not yet validated",
+  "summary": {
+    "primary": {
+      "b": 0.13292895500991286,
+      "se_model": 0.007869634845501098,
+      "se_root": 0.009783720066016537,
+      "se_jk": 0.012811314966190859,
+      "df": 62,
+      "leave": [
+        {
+          "k": 0,
+          "dropped": [],
+          "estimate": 0.13292895500979182,
+          "se": 0.012811314966190859,
+          "pairs": 173755,
+          "same_root_pairs": 2020
+        },
+        {
+          "k": 1,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B"
+          ],
+          "estimate": 0.13694346522644327,
+          "se": 0.02375958413524496,
+          "pairs": 151525,
+          "same_root_pairs": 1279
+        },
+        {
+          "k": 2,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B",
+            "mistralai/Mistral-7B-v0.1"
+          ],
+          "estimate": 0.15950474409849694,
+          "se": 0.01610962959183264,
+          "pairs": 131841,
+          "same_root_pairs": 613
+        },
+        {
+          "k": 3,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B",
+            "mistralai/Mistral-7B-v0.1",
+            "google/gemma-2b"
+          ],
+          "estimate": 0.16221383301631126,
+          "se": 0.021674650659355334,
+          "pairs": 123256,
+          "same_root_pairs": 477
+        },
+        {
+          "k": 4,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B",
+            "mistralai/Mistral-7B-v0.1",
+            "google/gemma-2b",
+            "google/gemma-7b"
+          ],
+          "estimate": 0.17381792295587312,
+          "se": 0.028085111741816618,
+          "pairs": 115921,
+          "same_root_pairs": 372
+        },
+        {
+          "k": 5,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B",
+            "mistralai/Mistral-7B-v0.1",
+            "google/gemma-2b",
+            "google/gemma-7b",
+            "mistralai/Mixtral-8x7B-v0.1"
+          ],
+          "estimate": 0.1947152849053337,
+          "se": 0.026426742688317052,
+          "pairs": 109278,
+          "same_root_pairs": 281
+        }
+      ],
+      "G": 351,
+      "same_pairs": 2020
+    },
+    "expanded": {
+      "b": 0.1274456946332485,
+      "se_model": 0.006474684684440153,
+      "se_root": 0.00801802530592401,
+      "se_jk": 0.009013830464467154,
+      "df": 107,
+      "leave": [
+        {
+          "k": 0,
+          "dropped": [],
+          "estimate": 0.12744569463292382,
+          "se": 0.009013830464467154,
+          "pairs": 430128,
+          "same_root_pairs": 4836
+        },
+        {
+          "k": 1,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B"
+          ],
+          "estimate": 0.1305075987888406,
+          "se": 0.010947250475383566,
+          "pairs": 393828,
+          "same_root_pairs": 4056
+        },
+        {
+          "k": 2,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B",
+            "mistralai/Mistral-7B-v0.1"
+          ],
+          "estimate": 0.13785168402882628,
+          "se": 0.011105535396616762,
+          "pairs": 359976,
+          "same_root_pairs": 3315
+        },
+        {
+          "k": 3,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B",
+            "mistralai/Mistral-7B-v0.1",
+            "meta-llama/Llama-2-13b-hf"
+          ],
+          "estimate": 0.14081093112267482,
+          "se": 0.015641431374772335,
+          "pairs": 327645,
+          "same_root_pairs": 2574
+        },
+        {
+          "k": 4,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B",
+            "mistralai/Mistral-7B-v0.1",
+            "meta-llama/Llama-2-13b-hf",
+            "meta-llama/Llama-2-7b-hf"
+          ],
+          "estimate": 0.1380762121538936,
+          "se": 0.02059185878110424,
+          "pairs": 299151,
+          "same_root_pairs": 1944
+        },
+        {
+          "k": 5,
+          "dropped": [
+            "meta-llama/Meta-Llama-3-8B",
+            "mistralai/Mistral-7B-v0.1",
+            "meta-llama/Llama-2-13b-hf",
+            "meta-llama/Llama-2-7b-hf",
+            "mistralai/Mixtral-8x7B-v0.1"
+          ],
+          "estimate": 0.14727276373372408,
+          "se": 0.02899035045376596,
+          "pairs": 276396,
+          "same_root_pairs": 1509
+        }
+      ],
+      "G": 422,
+      "same_pairs": 4836
+    }
+  }
+}

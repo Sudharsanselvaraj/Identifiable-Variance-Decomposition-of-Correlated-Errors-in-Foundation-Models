@@ -1,0 +1,35 @@
+{
+  "figure_id": "FE7_spec_curve",
+  "script": "analysis/figures/fe7_spec_curve.py",
+  "method": "assembly of recorded coefficients; no refitting",
+  "seed": null,
+  "inputs": [
+    {
+      "path": "results/exp04_final/prereg_12.csv",
+      "sha256": "8134545ba9177fbb9114def72f290ccf3996f2bcfa684c68f268193a36024ba0"
+    },
+    {
+      "path": "results/exp04_revision3/R7.csv",
+      "sha256": "f2f6798749f12750efe4300508d42542e2b8416d03c2a603b5c943f30e8e580b"
+    },
+    {
+      "path": "results/exp04_revision3/R12.csv",
+      "sha256": "e02cf498b90492d1dd4e1fdc6e948a2f377b2b91d9216a0d2d1799d882dadc95"
+    },
+    {
+      "path": "results/figures/data/fe7_specs.csv",
+      "sha256": "2a9267250e744c94698d5a37655ec81925777aaab914683fc3c947391e5fee45"
+    }
+  ],
+  "outputs": [
+    "results/figures/FE7_spec_curve.pdf",
+    "results/figures/FE7_spec_curve.png"
+  ],
+  "output_sha256": {
+    "pdf": "f15ca87f5a1575d76cc0e7b9b20706047180657490899cc5201a06fe35d3cb79"
+  },
+  "git_commit": "9c57d98",
+  "created_utc": "2026-10-26T06:46:21+00:00",
+  "validation_status": "generated; not yet validated",
+  "n_specs": 52
+}

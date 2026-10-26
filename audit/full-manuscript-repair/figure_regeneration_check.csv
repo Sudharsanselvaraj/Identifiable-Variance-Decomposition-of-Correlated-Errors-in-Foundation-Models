@@ -1,0 +1,12 @@
+figure,file,generator,regeneration_matches_working_tree,note
+Fig1,fig_pipeline.pdf,not identified (advanced_figure_redesign.fig_pipeline writes no fig_pipeline.pdf in this setup),no,generator missing
+Fig2,fig_dataset_composition.pdf,scripts/advanced_figure_redesign.py:fig_dataset_composition,yes,text identical
+Fig3,fig_agreement.pdf,scripts/advanced_figure_redesign.py:fig_agreement,yes,text identical
+Fig4,fig_schematic.pdf,scripts/advanced_figure_redesign.py:fig_schematic,yes,text identical (size differs by 150 bytes)
+Fig5,fig_v2_ridgeline_gap.pdf,scripts/make_advanced_figures_v2.py:fig_v2_ridgeline_gap,yes,text identical
+Fig6,fig_v2_spec_curve.pdf,scripts/make_advanced_figures_v2.py:fig_v2_spec_curve,no,text differs
+Fig7,fig_timing.pdf,scripts/advanced_figure_redesign.py:fig_timing,no,different design
+Fig8,fig_inference.pdf,scripts/advanced_figure_redesign.py:fig_inference,no,different output
+Fig9,fig_dose.pdf,scripts/advanced_figure_redesign.py:fig_dose,yes,text identical
+Fig10,fig_robustness_influence.pdf,scripts/advanced_figure_redesign.py:fig_robustness_influence,no,text differs
+Fig11,fig_heterogeneity.pdf,scripts/advanced_figure_redesign.py:fig_heterogeneity,no,different output

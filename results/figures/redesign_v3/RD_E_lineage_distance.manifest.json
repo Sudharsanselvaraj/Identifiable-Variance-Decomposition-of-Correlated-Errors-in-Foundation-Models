@@ -1,0 +1,20 @@
+{
+  "figure_id": "RD_E_lineage_distance",
+  "script": "analysis/figures/redesign/rd_e_dose.py",
+  "status": "generated; review pending",
+  "inputs": [
+    {
+      "path": "results/figures/redesign_v3/data/rd_e_per_root.csv",
+      "sha256": "dae2869a614ef13a87a2e14350209ef1e263ea9faa30d7548f451756104f5c27"
+    },
+    {
+      "path": "results/exp04_revision2/revision2.csv",
+      "sha256": "15f29270fc167170b6964094a06c2c296f7af7e728b67032e059b00d82b974a6"
+    },
+    {
+      "path": "results/exp04_revision3/R8.csv",
+      "sha256": "eae3225357162d6082a4d3f0ba9037d1a15938be304b10c34ef11e4abd77a0ac"
+    }
+  ],
+  "git_commit": "9c57d98"
+}

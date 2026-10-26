@@ -1,0 +1,20 @@
+{
+  "figure_id": "RD_C_agreement_landscape",
+  "script": "analysis/figures/redesign/rd_c_landscape.py",
+  "status": "generated; review pending",
+  "inputs": [
+    {
+      "path": "results/figures/redesign_v3/data/rd_c_within_vs_outside.csv",
+      "sha256": "89fc9cc0dc0179ae616c5718965688ecc0d51f0b804d2875b0bc32773f2b30be"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_c_block_means.csv",
+      "sha256": "88d89bc1d5a3614b3af018e0397c06c4e1a63d2e4c2fd83d254f7bf3a5db1869"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_c_block_pairs.csv",
+      "sha256": "5d55fb109fc23ebe555618cc007d92a3bf14f332f5555f52dc7e7ce8a24f0eb2"
+    }
+  ],
+  "git_commit": "9c57d98"
+}
