@@ -69,7 +69,7 @@ def compute():
 def draw(res, specs):
     style.apply()
     fig = plt.figure(figsize=(COL2, 6.2))
-    outer = fig.add_gridspec(2, 1, height_ratios=[1.0, 0.95], hspace=0.38, left=0.14, right=0.97, top=0.95, bottom=0.1)
+    outer = fig.add_gridspec(2, 1, height_ratios=[1.0, 0.95], hspace=0.38, left=0.16, right=0.985, top=0.95, bottom=0.1)
     top = outer[0].subgridspec(2, 6, width_ratios=[1, 1, 1, 1, 1, 0.07], hspace=0.28, wspace=0.12)
     vmax = max(g.max() for t in res.values() for g in t["grids"])
     for r, (tag, title) in enumerate((("primary", "All primary models"), ("primary_S2", "Accuracy >= 0.30 (S2)"))):
@@ -97,7 +97,7 @@ def draw(res, specs):
         if r == 0:
             cax = fig.add_subplot(top[:, 5])
             cb = fig.colorbar(im, cax=cax); cb.set_label("share of the bin's pairs per cell", fontsize=5.8); cb.ax.tick_params(labelsize=5)
-    bot = outer[1].subgridspec(1, 3, width_ratios=[1.25, 1.0, 1.0], wspace=0.55)
+    bot = outer[1].subgridspec(1, 4, width_ratios=[1.2, 0.95, 0.95, 0.9], wspace=0.7)
     # (b) specifications
     ax = fig.add_subplot(bot[0, 0])
     nS = len(SPECS)
@@ -160,6 +160,20 @@ def draw(res, specs):
     ax.set_title("Root bootstrap (999 draws)", loc="left", pad=4, fontsize=6.8)
     ax.text(0.99, 0.02, "black: bootstrap 2.5-50-97.5%\norange: estimate and jackknife 95% CI", transform=ax.transAxes, ha="right", va="bottom", fontsize=4.9)
     style.panel(ax, "d", x=-0.3, y=1.12)
+    # (e) joint upload-month and root-release-month model, read from the authoritative table
+    ax = fig.add_subplot(bot[0, 3])
+    rv = pd.read_csv(data.RES / "exp04_revision2/revision2.csv")
+    j = rv[(rv.analysis == "upload month and root release month together") & (rv.population == "primary")].set_index("term")
+    terms = [("gap0", "upload gap 0", style.PRE), ("root_gap0", "root-release gap 0", style.EXPL)]
+    for k, (t_, lab, col) in enumerate(terms):
+        r_ = j.loc[t_]
+        ax.errorbar(r_.estimate * 100, 1 - k, xerr=[[(r_.estimate - r_.ci95_low) * 100], [(r_.ci95_high - r_.estimate) * 100]], fmt="o", ms=4, color=col, lw=1.0, capsize=2)
+        ax.text(r_.estimate * 100, 1 - k + 0.22, f"{r_.estimate*100:+.2f}\n[{r_.ci95_low*100:+.2f}, {r_.ci95_high*100:+.2f}]", fontsize=4.9, ha="center", va="bottom")
+    ax.axvline(0, color=style.INK, lw=0.5); ax.set_yticks([1, 0]); ax.set_yticklabels([t[1] for t in terms], fontsize=5.4); ax.set_ylim(-0.7, 1.8)
+    ax.set_xlim(-5, 6); ax.set_ylim(-0.7, 2.0); ax.set_xlabel("joint model, primary\n(points; jackknife 95% CI)", fontsize=5.8)
+    ax.set_title("Both timing measures\nentered together", loc="left", pad=4, fontsize=6.4)
+    ax.text(0.0, -0.3, "collinear indicators: opposite\nsigns = one signal split in two", transform=ax.transAxes, fontsize=4.8, color=style.GREY, va="top")
+    style.panel(ax, "e", x=-0.45, y=1.12)
     return fig
 
 

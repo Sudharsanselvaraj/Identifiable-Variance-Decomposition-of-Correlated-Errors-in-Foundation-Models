@@ -118,3 +118,61 @@ def test_rd_e_counts_and_means_match_sources():
     assert len(ok) == 5 and (ok[["n1", "n2", "n3"]] >= 10).all().all()
     # per-root differences are raw-mean differences (no controls), so they must equal the mean gaps
     assert np.allclose(ok.b1, ok.mean1 - ok.mean3, atol=1e-9) and np.allclose(ok.b2, ok.mean2 - ok.mean3, atol=1e-9)
+
+
+def test_rd_b_joint_model_values_come_from_the_source_table():
+    rv = data.csv("exp04_revision2/revision2.csv")
+    j = rv[(rv.analysis == "upload month and root release month together") & (rv.population == "primary")].set_index("term")
+    assert round(j.loc["gap0", "estimate"] * 100, 2) == 1.80 and round(j.loc["gap0", "ci95_low"] * 100, 2) == 0.32 and round(j.loc["gap0", "ci95_high"] * 100, 2) == 3.27
+    assert round(j.loc["root_gap0", "estimate"] * 100, 2) == -1.54 and round(j.loc["root_gap0", "ci95_low"] * 100, 2) == -3.00 and round(j.loc["root_gap0", "ci95_high"] * 100, 2) == -0.08
+    src = (style.ROOT / "analysis/figures/redesign/rd_b_timing.py").read_text()
+    assert "1.80" not in src and "-1.54" not in src            # not typed into the plotting script
+
+
+R4 = style.OUT / "redesign_v4"
+IDS4 = ["RD_F_study_design", "RD_G_dataset_composition", "RD_H_outcome_definition", "RD_I_dependence_uncertainty"]
+
+
+def test_round4_outputs_manifests_fonts_width():
+    for f in IDS4:
+        man = json.loads((R4 / f"{f}.manifest.json").read_text())
+        for inp in man["inputs"]:
+            assert style.sha256(style.ROOT / inp["path"]) == inp["sha256"], (f, inp["path"])
+        assert "Type 3" not in subprocess.run(["pdffonts", str(R4 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        info = subprocess.run(["pdfinfo", str(R4 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        assert float(next(l for l in info.splitlines() if l.startswith("Page size")).split()[2]) / 72 <= 7.3
+
+
+def test_rd_f_counts_equal_flow_table_and_text():
+    flow = data.csv("exp04_final/model_flow.csv")
+    txt = subprocess.run(["pdftotext", str(R4 / "RD_F_study_design.pdf"), "-"], capture_output=True, text=True).stdout.replace(",", "")
+    for v in (6896, 721, 1295, 613, 967, 590, 928, 173755, 430128, 2020, 351, 422):
+        assert str(v) in txt, v
+    assert int(flow.loc[4, "primary"]) == 590
+    inf = data.csv("exp04_final/inference_audit.csv")
+    assert "13.3 points" in txt.replace("\n", " ") and abs(inf[(inf.population == "primary") & (inf.term == "same_root")].estimate.iloc[0] - 0.1329) < 1e-4
+
+
+def test_rd_g_summary_matches_data():
+    man = json.loads((R4 / "RD_G_dataset_composition.manifest.json").read_text())
+    d = data.pairs("primary")
+    assert man["summary"]["n"] == 590 == len(d["pop"]) and man["summary"]["same_pairs"] == 2020
+    from scipy.stats import spearmanr
+    pop = d["pop"]; mon = pd.PeriodIndex(pop.created_month, freq="M").asi8
+    assert man["summary"]["rho"] == pytest.approx(spearmanr(mon, np.asarray(d["acc"]))[0], abs=1e-9)
+
+
+def test_rd_h_toy_example_is_arithmetically_consistent():
+    from analysis.figures.redesign import rd_h_definition as H
+    st = H.pair_stats("A1", "A2")
+    assert (len(st["joint"]), len(st["same"]), st["a"], st["gap"], st["bin"], st["s"]) == (5, 4, 0.8, 2, "1-2", 1)
+    st = H.pair_stats("A3", "B2")
+    assert (st["s"], st["gap"], st["bin"]) == (0, 0, "0") and abs(st["a"] - 0.4) < 1e-12
+
+
+def test_rd_i_estimands_match_sources():
+    r8 = data.csv("exp04_revision3/R8.csv")
+    re_ = r8[r8.analysis.str.startswith("per-root coefficients, random-effects")].iloc[0]
+    assert round(re_.estimate * 100, 1) == 16.6 and int(re_.roots) == 16
+    fe2 = json.loads((style.OUT / "FE2_inference.manifest.json").read_text())["summary"]["primary"]
+    assert fe2["b"] == pytest.approx(0.132929, abs=1e-6)
