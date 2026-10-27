@@ -1,4 +1,5 @@
 # IEEE Access manuscript build.
+# NOTE: the manuscript source (src/) is not part of this repository during the release review; only the tables and figures targets work without it.
 #
 # Layout:
 #   src/       ieee_access_manuscript.tex   (manuscript source)

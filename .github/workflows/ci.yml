@@ -2,7 +2,9 @@ name: ci
 
 # Light checks on every push and pull request. The figure/text tests and the full data reproduction need the
 # frozen inputs (about 11 GB downloaded from the public source) and are run locally with `make test` and
-# `make reproduce-full`; the LaTeX build runs on demand.
+# `make reproduce-full`.
+# This repository does not currently contain the manuscript (release boundary, 27 Oct 2026), so CI does not build it.
+# When an approved manuscript version is released, restore a paper-build job against that exact version.
 on:
   push:
   pull_request:
@@ -23,21 +25,3 @@ jobs:
         run: python -m pytest -m "not slow" -q
       - name: Compile check
         run: python -m compileall -q src scripts analysis
-
-  paper:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install TeX Live
-        run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended texlive-science texlive-publishers
-      - name: Build manuscript and supplement from a clean state
-        run: |
-          rm -f paper/build/*.aux
-          make -C paper pdf
-          make -C paper supplement
-      - name: Fail on unresolved references
-        run: |
-          ! grep -E "LaTeX Warning: (Reference|Citation).*undefined" paper/build/ieee_access_manuscript.log
-          sudo apt-get install -y poppler-utils
-          ! pdftotext paper/build/ieee_access_manuscript.pdf - | grep -F "??"

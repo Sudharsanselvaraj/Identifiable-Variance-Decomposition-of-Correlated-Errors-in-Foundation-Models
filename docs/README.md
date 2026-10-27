@@ -1,6 +1,6 @@
 # Documentation index
 
-Status of each document group. The current study is *Lineage and Release Timing in Correlated Errors of Open-Weight Language Models: A Pair-Level Study*; see [`../RESEARCH_STATUS.md`](../RESEARCH_STATUS.md).
+Status of each document group. The manuscript, supplement and submission package are not part of this repository while the release scope is under review. The current study is *Lineage and Release Timing in Correlated Errors of Open-Weight Language Models: A Pair-Level Study*; see [`../RESEARCH_STATUS.md`](../RESEARCH_STATUS.md).
 
 ## Current
 | Path | Purpose |
