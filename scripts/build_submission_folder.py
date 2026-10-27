@@ -72,7 +72,7 @@ def main() -> int:
     for a in authors:
         assert a.upper() in tex.upper(), a
     bios = re.findall(r"\\begin\{IEEEbiographynophoto\}\{([^}]*)\}\s*(.*?)\\end\{IEEEbiographynophoto\}", tex, re.S)
-    ai_sections = len(re.findall(r"Drafted with AI assistance", tex)) + len(re.findall(r"drafted with artificial intelligence", tex))
+    ai_sections = len(re.findall(r"drafted with (?:AI|artificial intelligence)", tex, re.I))
 
     if DEST.exists():
         shutil.rmtree(DEST)

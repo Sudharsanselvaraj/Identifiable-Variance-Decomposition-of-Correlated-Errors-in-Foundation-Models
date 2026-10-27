@@ -155,8 +155,9 @@ def test_a01_unified_bootstrap_reproduces_R10_and_feeds_figures_and_text():
             assert summ[lab][term]["matches_R10"], (lab, term)                       # identical to results/exp04_revision3/R10.csv
     d = pd.read_csv(UNI / "draws_primary.csv"); assert len(d) == 999
     lo, hi = np.percentile(d.same_root, [2.5, 97.5])
+    tex_results_a01 = (style.ROOT / "paper" / "src" / "ieee_access_manuscript.tex").read_text()   # the bootstrap interval is quoted in Study Design and Results
     ab = _abstract()
-    assert "11.4--19.6" in ab and lo == pytest.approx(0.114197, abs=1e-6) and hi == pytest.approx(0.196395, abs=1e-6)   # abstract interval = unified run
+    assert "11.4--19.6" in tex_results_a01 and lo == pytest.approx(0.114197, abs=1e-6) and hi == pytest.approx(0.196395, abs=1e-6)   # quoted interval = unified run
     tex = (style.ROOT / "paper" / "src" / "ieee_access_manuscript.tex").read_text()
     cap = lambda k: tex[tex.rindex("\\caption{", 0, tex.index("\\label{fig:%s}" % k)):tex.index("\\label{fig:%s}" % k)]
     assert "20261026" not in cap("5e") + cap("6f") and "seed 20261010" in cap("5e") and "seed 20261010" in cap("6f")   # captions cite the seed of the interval in the text
@@ -179,18 +180,20 @@ def test_a02_abstract_and_fig5d_report_phi_wls_and_matched_pairs():
     m = pd.read_csv(style.ROOT / "results" / "exp04_revision3" / "R13.csv").query("analysis == 'accuracy-matched pairs + decile cells (R7)' and sample == 'primary' and term == 'gap0'").iloc[0]
     pre = pd.read_csv(style.ROOT / "results" / "exp04_final" / "inference_audit.csv").query("population == 'primary' and term == 'gap0' and inference == 'delete-one-root jackknife'").iloc[0]
     ab = _abstract()
-    assert f"phi $+{jk.loc['phi'].estimate:.3f}$" in ab and f"jackknife $+{jk.loc['phi'].ci_low:.3f}$ to $+{jk.loc['phi'].ci_high:.3f}$" in ab and f"$+{100 * m.estimate:.1f}$ points" in ab
+    tex_all = (style.ROOT / "paper" / "src" / "ieee_access_manuscript.tex").read_text()
+    results = tex_all[tex_all.index("\\section{Results"):tex_all.index("\\section{Discussion")]
+    assert f"$+{jk.loc['phi'].estimate:.3f}$" in results and f"$+{100 * m.estimate:.1f}$" in results   # secondary results live in Results, not the abstract
     assert f"$+{100 * pre.estimate:.1f}$ points" in ab and f"$-{abs(100 * pre.ci_low):.1f}$ to $+{100 * pre.ci_high:.1f}$" in ab          # primary same-month + jackknife CI
-    assert len(re.sub(r"\$([^$]*)\$", r"\1", ab).replace("{,}", ",").split()) <= 250        # abstract word limit used by the build script
+    assert len(re.sub(r"\$([^$]*)\$", r"\1", ab).replace("{,}", ",").split()) <= 200        # abstract word limit used by the build script
     tex = (style.ROOT / "paper" / "src" / "ieee_access_manuscript.tex").read_text()
     for v in (f"$+{wls.estimate * 100:.2f}$", f"jackknife ${100 * jk.loc['wls'].ci_low:+.2f}$ to $+{100 * jk.loc['wls'].ci_high:.2f}$".replace("$-", "$-"),
               f"$+{phi.estimate:.4f}$", f"$+{jk.loc['phi'].ci_low:.4f}$ to $+{jk.loc['phi'].ci_high:.4f}$"):
         assert v in tex, v                                                                  # Fig. 5d caption and abstract values equal the result files
-    conc = tex[tex.index("\\section{Conclusion}"):tex.index("\\section*{Data Availability}")]
-    assert "stable across" not in conc and "phi" in conc and "28 same-estimand" in conc      # A-13: no 'stable across' claim; phi stated
+    conc = tex[tex.index("\\section{Conclusion"):tex.index("\\section*{Data Availability}")]
+    assert "stable across" not in conc and "$+0.4$ points" in conc and "$-0.5$ to $+1.3$" in conc      # A-13: no 'stable across' claim; primary timing result stated
     from analysis.figures.redesign import rd7_lineage
     est = [r["est"] for r in rd7_lineage.forest_rows() if r["kind"] != "E"]; lo = [r["lo"] for r in rd7_lineage.forest_rows() if r["kind"] != "E"]
-    assert len(est) == 28 and min(lo) > 0 and f"{min(est):.1f} to {max(est):.1f} points" in conc  # Conclusion's '28 ... 11.7 to 16.0 ... above zero' equals Fig. 6a rows
+    assert len(est) == 28 and min(lo) > 0 and f"all 28 same-estimand analyses the shared-root coefficient ranges from {min(est):.1f} to {max(est):.1f} points" in tex  # Robustness: '28 ... 11.7 to 16.0 ... above zero' equals Fig. 5a rows
     t5 = subprocess.run(["pdftotext", str(V9 / "v9_fig5d.pdf"), "-"], capture_output=True, text=True).stdout
     assert "phi" in t5 and "correlation scale" in t5                                    # (rotated tick labels are not reliably extractable)
     from analysis.figures.redesign import rd9_remediation as R9
@@ -209,3 +212,12 @@ def test_r13_only_known_cell_is_degenerate():
     wide = d[(d.ci95_high - d.ci95_low) > 1]
     assert len(wide) == 2 and set(wide["sample"]) == {"expanded_S2"} and set(wide.term) == {"same_root", "gap0"} and wide.analysis.str.endswith("+ S1").all()
     assert (style.ROOT / "results" / "exp04_revision3" / "NOTES_R13_degenerate_row.md").exists()
+
+
+def test_section_labels_and_ai_footnotes_present():
+    """The eight section titles each carry a footnote with the AI-use citation, and the section labels resolve (a clean build must show no '??')."""
+    tex = (style.ROOT / "paper" / "src" / "ieee_access_manuscript.tex").read_text()
+    for sec, lab in (("Introduction", "introduction"), ("Related Work", "related"), ("Data and Lineage", "data"), ("Study Design", "design"), ("Results", "results"),
+                     ("Discussion", "discussion"), ("Limitations", "limitations"), ("Conclusion", "conclusion")):
+        assert f"\\section{{{sec}\\protect\\footnotemark}}\n\\label{{sec:{lab}}}\\footnotetext{{Drafted with" in tex, sec
+    assert tex.count("\\footnotetext{Drafted") == 8 and "Drafted with artificial intelligence (AI) assistance~\\cite{claude2026}" in tex

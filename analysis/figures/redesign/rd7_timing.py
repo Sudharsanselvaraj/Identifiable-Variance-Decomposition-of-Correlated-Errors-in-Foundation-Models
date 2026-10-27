@@ -102,7 +102,7 @@ def panel_b(fig, region):
                 ax.plot([0, sv], [k + off[(cov, tag)]] * 2, color=col, lw=0.5, alpha=0.5, zorder=1)
             out += [dict(sample=tag, covariate=cov, bin=BINS[k], smd=sv) for k, sv in enumerate(smd)]
     ax.set_yticks(range(4)); ax.set_yticklabels(BINS); ax.set_ylim(3.6, -0.75); ax.set_ylabel("gap bin (months) vs >= 12")
-    ax.set_xlabel("standardised mean difference"); ax.set_xlim(-1.3, 1.6)
+    ax.set_xlabel("standardized mean difference"); ax.set_xlim(-1.3, 1.6)
     ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.24), ncol=2, fontsize=C.f(4.6), frameon=False)
     ax.text(0, -0.55, "|SMD| <= 0.25", ha="center", va="top", fontsize=C.f(4.6), color="#555555")
     C.head(ax, "b", "Covariate balance across gap bins", x=-0.02)

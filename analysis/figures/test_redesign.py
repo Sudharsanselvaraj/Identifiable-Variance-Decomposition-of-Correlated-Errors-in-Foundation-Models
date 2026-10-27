@@ -402,6 +402,6 @@ def test_split_panels_size_fonts_and_placement():
         env = "figure*" if json.loads((R6 / "panels" / f"fig{p}.manifest.json").read_text())["column"] == "double" else "figure"
         assert tex.count(f"{{fig{p}.pdf}}") == 1 and f"\\label{{fig:{p}}}" in tex, p
         assert f"\\begin{{{env}}}" in tex[tex.index(f"{{fig{p}.pdf}}") - 80: tex.index(f"{{fig{p}.pdf}}")], (p, env)
-    for n, lab in (("2", "composition"), ("3", "agreement"), ("4", "gap"), ("5", "timing"), ("6", "inference")):
+    for n, lab in (("2", "composition"), ("3", "agreement"), ("4", "gap"), ("5", "inference"), ("6", "timing")):
         assert tex.count(f"\\numberlabel{{fig:{lab}}}{{{n}}}") == 1
     assert "R6_composition.pdf" not in tex and "[H]" not in tex

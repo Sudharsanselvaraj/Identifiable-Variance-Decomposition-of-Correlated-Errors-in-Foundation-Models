@@ -3,7 +3,7 @@
   "script": "analysis/figures/redesign/rd_p_definition.py",
   "status": "pilot; review pending",
   "inputs": [],
-  "git_commit": "e8c4e5d",
+  "git_commit": "0406eb9",
   "note": "hypothetical",
   "toy_key": "BADCABCDAB",
   "toy_models": {

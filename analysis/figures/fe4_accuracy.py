@@ -69,7 +69,7 @@ def draw(res):
         for xi, ni in zip(tab["center"], tab["same_n"]):
             ax2.text(xi, ni + 6, f"{int(ni)}", ha="center", fontsize=4.8)
         ax2.set_ylabel("Same-root\npairs") if c == 0 else None
-        ax2.set_xlabel("Accuracy sum of the pair (decile centres)")
+        ax2.set_xlabel("Accuracy sum of the pair (decile centers)")
         ax2.set_ylim(0, max(tab["same_n"].max() * 1.2, 10))
     fig.legend(handles=[plt.Line2D([], [], marker="s", color=style.SAME, ls="-", ms=4, label="same-root, binned mean (jackknife 95% CI; open: < 50 pairs)"),
                         plt.Line2D([], [], marker="o", color=style.DIFF, ls="-", ms=4, label="different-root, binned mean"),

@@ -18,9 +18,9 @@
     "results/figures/FE4_accuracy.png"
   ],
   "output_sha256": {
-    "pdf": "775a254eb2a83c8e37539477546ebaeb53e041f15cf1593510765a899a4c1ee4"
+    "pdf": "18083418c686bb50a4de0ba4e55bfa82f4be07410cdcfea34057ab52c90b04bf"
   },
-  "git_commit": "9c57d98",
-  "created_utc": "2026-10-26T06:46:09+00:00",
+  "git_commit": "0406eb9",
+  "created_utc": "2026-10-27T09:55:44+00:00",
   "validation_status": "generated; not yet validated"
 }

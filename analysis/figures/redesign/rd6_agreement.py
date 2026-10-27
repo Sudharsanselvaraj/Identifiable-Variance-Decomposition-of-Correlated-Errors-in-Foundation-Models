@@ -145,7 +145,7 @@ def panel_d(fig, ctx, region):
     ax.set_xlim(ext[0], ext[1]); ax.set_ylim(0, 1.0)
     ax.set_xlabel("accuracy sum of the pair"); ax.set_ylabel("$a_{ij}$")
     ax.legend(loc="lower right", fontsize=C.f(5.0))
-    C.statbox(ax, f"different root: n = {int((~same).sum()):,} (colour = density)\nsame root: n = {int(same.sum()):,} (black points)", loc="upper left", fs=5.1)
+    C.statbox(ax, f"different root: n = {int((~same).sum()):,} (color = density)\nsame root: n = {int(same.sum()):,} (black points)", loc="upper left", fs=5.1)
     ins = ax.inset_axes([0.05, 0.78, 0.22, 0.025]); cb = fig.colorbar(sc, cax=ins, orientation="horizontal"); cb.set_ticks([0, 1]); cb.set_ticklabels(["low", "high"])
     cb.ax.tick_params(labelsize=C.f(4.4), length=1.5); cb.outline.set_linewidth(0.4)
     C.head(ax, "d", "All 173,755 pairs by capability", x=-0.15)

@@ -127,7 +127,7 @@ def panel_b(fig, region):
     ax.axhline(0, color=C.INK, lw=0.6)
     ax.set_xticks([]); ax.set_xlabel(f"{len(pr)} roots with same-root pairs, ranked by estimate"); ax.set_ylabel("shared-root coefficient (points)")
     ax.legend(loc="upper left", fontsize=C.f(4.8))
-    C.statbox(ax, f"blue: {int(big.sum())} roots with >= 10 pairs\n(model-level 95% CI)\ngrey: < 10 pairs, no interval\narea ~ same-root pairs", loc="lower right", fs=4.8)
+    C.statbox(ax, f"blue: {int(big.sum())} roots with >= 10 pairs\n(model-level 95% CI)\ngray: < 10 pairs, no interval\narea ~ same-root pairs", loc="lower right", fs=4.8)
     C.head(ax, "b", "Per-root coefficients", x=-0.02)
 
 

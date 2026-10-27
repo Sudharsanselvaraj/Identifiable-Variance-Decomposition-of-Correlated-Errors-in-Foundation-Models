@@ -71,7 +71,7 @@ def draw():
             wrong = r != "key" and ch != KEY[k]
             ax.add_patch(Rectangle((k - 0.42, yp[r] - 0.36), 0.84, 0.72, fc=OKABE[ch] if (wrong or r == "key") else "#EFEFEF", ec="none", alpha=0.85 if wrong else (1 if r == "key" else 1)))
             ax.text(k, yp[r], ch, ha="center", va="center", fontsize=5.6, color="white" if (wrong or r == "key") else style.GREY, fontweight="bold")
-    ax.text(-1.3, -0.5, "coloured = wrong option (key on top); grey = correct. A pair is scored only on items where both models are wrong.", fontsize=4.6, color=style.INK)
+    ax.text(-1.3, -0.5, "colored = wrong option (key on top); gray = correct. A pair is scored only on items where both models are wrong.", fontsize=4.6, color=style.INK)
     ax.set_title("Item-by-model answers", loc="left", fontsize=5.8, pad=1); style.panel(ax, "b", x=-0.02, y=1.08)
     # (c)
     sub = G[1, 0].subgridspec(2, 2, height_ratios=[0.07, 1], width_ratios=[0.07, 1], hspace=0.03, wspace=0.03)
@@ -93,7 +93,7 @@ def draw():
     ar.imshow([[list(map(float, plt.matplotlib.colors.to_rgb(RCOL[ROOT[m]]))) for m in order]], aspect="auto"); ar.axis("off")
     al.imshow([[list(map(float, plt.matplotlib.colors.to_rgb(RCOL[ROOT[m]])))] for m in order], aspect="auto"); al.axis("off")
     for i, m in enumerate(order): al.text(0, i, m, ha="center", va="center", fontsize=5, color="white", fontweight="bold")
-    ac.set_title("", fontsize=1); ar.set_title("Outcome $a_{ij}$ (cell: same wrong / jointly wrong, ratio); outlined = same root;\nbars and labels: root colour and release month", loc="left", fontsize=4.6, pad=2)
+    ac.set_title("", fontsize=1); ar.set_title("Outcome $a_{ij}$ (cell: same wrong / jointly wrong, ratio); outlined = same root;\nbars and labels: root color and release month", loc="left", fontsize=4.6, pad=2)
     style.panel(ar, "c", x=-0.12, y=4.6)
     # (d)
     ax = fig.add_subplot(G[1, 1]); ax.axis("off")

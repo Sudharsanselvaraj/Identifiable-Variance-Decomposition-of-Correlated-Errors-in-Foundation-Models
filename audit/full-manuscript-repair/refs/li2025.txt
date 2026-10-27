@@ -1,0 +1,639 @@
+                                               Quantifying Correlations of Machine Learning
+                                                                  Models
+                                                          Yuanyuan Li                            Neeraj Sarna                             Yang Lin
+                                                           Munich RE                             Munich RE                         Hartford Steam Boiler
+                                                          California, US                      Munich, Germany                        Connecticut, US
+                                                        yli@munichre.com                    nsarna@munichre.com                     yang_lin@hsb.com
+
+
+
+                                           Abstract—Machine Learning models are being extensively          several of the hospital could simultaneously prescribe incorrect
+
+
+
+
+arXiv:2502.03937v1 [cs.LG] 6 Feb 2025
+                                        used in safety critical applications where errors from these       dosage to multitudes of patients, resulting in grave conse-
+                                        models could cause harm to the user. Such risks are amplified      quences. The domain of connected self-driving cars is similar
+                                        when multiple machine learning models, which are deployed
+                                        concurrently, interact and make errors simultaneously. This paper  where different technology providers develop their own models
+                                        explores three scenarios where error correlations between multiple based upon similar underlying datasets [3]–[5].
+                                        models arise, resulting in such aggregated risks. Using real-world    The advent of fine-tune foundation models could further
+                                        data, we simulate these scenarios and quantify the correlations in exacerbate the error correlations between models. Once trained,
+                                        errors of different models. Our findings indicate that aggregated  these foundation models can be fine-tuned for specific tasks
+                                        risks are substantial, particularly when models share similar
+                                        algorithms, training datasets, or foundational models. Overall, we by further training them on task-specific data, a process
+                                        observe that correlations across models are pervasive and likely   known as fine-tuning. A crucial question to then consider
+                                        to intensify with increased reliance on foundational models and    is: whether fine-tuned downstream models exhibit correlations
+                                        widely used public datasets, highlighting the need for effective   and if their performance can be collectively influenced by the
+                                        mitigation strategies to address these challenges.                 foundational model’s capabilities. This phenomenon, referred
+                                           Index Terms—Model vulnerabilities, AI safety, Error analysis,
+                                        Foundation models                                                  to as "homogenization" [6], [7], highlights that downstream
+                                                                                                           models may converge toward a more uniform set of judgments
+                                                                                                           rooted in the underlying foundation model. Consequently,
+                                                               I. I NTRODUCTION
+                                                                                                           any defects or biases present in the foundation model are
+                                           Machine Learning (ML) has experienced widespread adop- likely inherited by all the fine-tuned models derived from it,
+                                        tion across a multitude of industries due to its potential amplifying systemic risks in AI applications. To the best of
+                                        to improve operational efficiency, enhance decision-making our knowledge, there has been no prior work that quantifies
+                                        processes, and accelerate scientific discovery. From healthcare the extent of this effect. Our study addresses this gap by
+                                        and finance to manufacturing and transportation, ML has driven systematically analyzing and measuring the correlations among
+                                        significant technological advancements, automating tasks and downstream models fine-tuned from the same foundation
+                                        unlocking new insights. However, as more organizations adopt model.
+                                        ML models, it’s becoming clear that proper governance and risk        The above discussion indicates that, especially for safety
+                                        management are essential [1]. With the growing complexity critical applications, error correlations can result in larger-scale
+                                        and number of models being deployed, understanding how disruptions that are difficult to predict and mitigate. Therefore,
+                                        these models interact—particularly how their errors may be understanding and quantifying these error correlations is a
+                                        linked—is becoming more important.                                 critical step in developing robust and reliable ML systems.
+                                           While the performance of individual models is often an- Our study provides insights into how errors between different
+                                        alyzed in isolation, the interplay between models and their ML models are correlated. Through these insights, we aim
+                                        simultaneous errors is an area that has received less attention. to help organizations better assess the risks associated with
+                                        For instance, do errors in one model tend to coincide with errors deploying multiple models, particularly in critical or high-stakes
+                                        in another model, especially when both models are applied environments. Furthermore, this work lays the groundwork
+                                        to the same underlying problem or when they share common for developing more effective risk management strategies and
+                                        data sources or structures?                                        governance frameworks that can be employed to mitigate the
+                                           Although such questions haven’t received much attention cascading effects of correlated model failures. Ultimately, our
+                                        in the literature, study of error correlation between models is paper contributes to a more comprehensive understanding of
+                                        paramount in safety critical applications. Consider, for instance, how ML models interact, while also highlighting the need
+                                        medicine dosage prediction using AI [2]. Multiple hospital for further research focused on enhancing the resilience and
+                                        might develop dosage prediction models using similar public reliability of AI-driven applications. We now summarize the
+                                        datasets. The underlying similarity of datasets would result contributions of the current work.
+                                        in the errors of these models being correlated. Consequently,         Current contributions: We make the following contribu-
+tions:                                                                  The aforementioned error variance analysis has focused
+  • We introduces a novel framework for systematically               primarily on errors resulting from one model. However, the
+    analyzing the correlations between errors in multiple ML         current work is concerned with identifying scenarios where
+    models. The proposed framework defines the correlation           errors from different models could be correlated, and numeri-
+    mathematically by identifying the underlying random              cally investigating these correlations for state-of-the-art models.
+    variables and sources of uncertainty that influence model        To the best of our knowledge, ours is the only work that
+    performance.                                                     examines such correlations. We argue that our framework that
+  • We outline specific scenarios in which such correlations         considers multiple models deployed simultaneously is closer
+    are likely to emerge, focusing on common practical               to real life scenarios where multiple models are deployed for
+    situations where ML models are deployed in parallel or           similar applications, resulting in correlations.
+    sequentially.
+  • We empirically investigate how the correlations in model                                III. C ORRELATION S CENARIOS
+    errors manifest and the implications they have for system-
+                                                                        Below, we elaborate on the three relevant scenarios we
+    level performance.
+                                                                     identified where the errors between different models could be
+                                                                     correlated. Table I summarizes these three scenarios.
+                     II. R ELATED W ORK
+                                                                        1) Scenario 1: Different model architecture but same
+   Ensemble Learning: Ensemble learning intends to combine                 dataset With the advent of public datasets, same problem
+models to produce more accurate and reliable predictions.                  might be solved by different technology providers using
+Similar to our work, the error correlation between these models            different model architectures but the same dataset. For
+is of interest. The greater the extent of error independence               instance, in computer vision, technology providers may
+between the models, the better the performance of the ensemble             train their own convolutional neural network model
+[8], [9]. Several measures have been introduced in the literature          (ResNet, VGG, DenseNet, etc.) using the same pub-
+to quantify this concept of diversity, including pairwise                  lic datasets like ImageNet [23] and Microsoft COCO
+measures such as the Q-statistic, correlation coefficient, and             datasets [24]. This similarity of the underlying dataset is
+disagreement measure [9], [10]. Non-pairwise measures are                  likely to result in correlated errors.
+also widely employed, often based on the average variation in           2) Scenario 2: Overlapping features but same model
+models’ losses [11]. In addition to improving performance,                 architecture and same dataset When models are trained
+research shows that diverse ensembles are robust against                   on datasets with similar but not identical features—such
+adversarial attacks [12], [13] and can counteract covariate shift          as datasets with overlapping covariates—their predictions
+[14]. These benefits have also motivated the investigation into            and associated errors can exhibit correlations. This
+understanding and quantifying model diversity and correlations             scenario is particularly common in tabular datasets, where
+in this paper.                                                             different organizations utilize same public datasets to
+   Error variance analysis: Model selection in ML is often                 build models containing a shared subset of features, with
+done by computing errors either on a hold-out set or via cross-            only minor differences in additional covariates—battery
+validation. For reliable model selection, an accurate grasp on             health prediction, for instance, often uses the same public
+the variance of these errors and its estimation is paramount.              dataset but different overlapping features [25], [26]. If the
+Several previous works have developed theoretical framework                overlapping features are highly predictive of the outcome,
+to analyze this variance. Already in [15], authors derived bounds          the differences between the models’ predictions become
+for the variance of cross-validation for nearest neighbor type             minimal. Consequently, the models are likely to exhibit
+algorithms. The difficulty of accurately estimating this variance          consistent behavior, leading to highly correlated error
+has been studied extensively in [16]–[18]. Furthermore, the                terms.
+authors in [17] investigated the theoretical and practical merits       3) Scenario-3: Different fine-tuned models, different
+of different variance estimation techniques for cross-validation.          datasets but same foundation model Different machine
+We refer to [19]–[22] for additional works on the same topic.              learning models can be built upon the same foundation
+   Comparison to current work: While the ensemble model                    model [27]. In such case, the weights of foundation
+literature primarily emphasizes leveraging diversity to enhance            models influence the fine-tuned models, potentially
+an ensemble model’s predictive performance and robustness,                 leading to correlations in predictions across different
+this study focuses on identifying scenarios where models exhibit           fine-tuning tasks. Further details can be found in our
+significant correlations. Recognizing such scenarios is crucial            experiment section below.
+for developing strategies to mitigate risks, such as widespread
+failures caused by adversarial attacks and data drift. By studying     Scenario
+                                                                      Scenario-1
+                                                                                   Overlapping features
+                                                                                         ✓ (all)
+                                                                                                          Same Dataset
+                                                                                                               ✓
+                                                                                                                         Same model architecture
+                                                                                                                                  ✗
+                                                                                                                                                   Same foundation model
+                                                                                                                                                           N/A
+these correlations, we aim to establish a robust framework            Scenario-2
+                                                                      Scenario-3
+                                                                                        ✓ (some)
+                                                                                            ✗
+                                                                                                               ✓
+                                                                                                               ✗
+                                                                                                                                  ✓
+                                                                                                                                  ✗
+                                                                                                                                                           N/A
+                                                                                                                                                            ✓
+for risk management, which would help in enhancing the
+reliability and resilience of machine learning models in real-                             TABLE I: Summary of Scenarios.
+world applications.
+A. Definition of error correlation                                  solution for correlation is difficult. Hence, we later undertake
+   Before defining the error correlations, we first assign nota- an empirical approach that involves using various example
+tions to training dataset, errors and models. Let {(Xi , Yi )}ni=1 datasets to simulate the scenarios of interest, allowing us to
+be the training data, fˆ(·) be the model trained in the training estimate the correlations in practice.
+data. Let Xn+1 be a future input to the trained ML model Remark 2 (Correlation coefficients). To study the correlations,
+fˆ(·), and Yn+1 be the ground-truth value of the outcome for we use correlation coefficients. One of the coefficients we
+Xn+1 , the error term is defined as the difference between the consider is the Pearson’s correlation coefficient [28]. Since
+ground-truth value and model predicted value, i.e.,                 Pearson’s coefficient is inadequate in capturing non-linear
+                                                                    relationships among categorical variables, we also consider the
+            ϵ(Yn+1 , fˆ(Xn+1 )) = Yn+1 − fˆ(Xn+1 ).             (1) ϕ measure [29]. ϕ is a versatile correlation measure that
+                                                                      K                   K
+Futhermore, for classification, we define the error as              works across variable types (numerical, categorical, or mixed)
+                                                                    and can capture both linear and non-linear dependencies. We
+              ϵ(Yn+1 , fˆ(Xn+1 )) = 1Yn+1 ̸=fˆ(Xn+1 ) .         (2) use Pearson’s correlation coefficient to compute the correlation
+Notice that the error term is a function of the test data between continuous variables and ϕK for categorical variables.
+(Xn+1 ,Yn+1 ) and the trained model fˆ. Therefore, similar Therefore, given the definition of error in 1 and 2, we use
+models may result in similar error terms on the same input Pearson’s coefficient and ϕK for regression and classification,
+test data. This results in errors being correlated across different respectively.
+models.                                                                                   IV. E XPERIMENTS
+   Using the above notation, the correlation (Corr) of error           We conduct experiments to quantify model correlations in
+between two models is defined as below.                             the scenarios described in Section III. The code is available
+Definition 1 (Correlation of error terms across models). The                           online at this repository.
+correlation of error terms between two models fˆ1 and fˆ2 is                           A. Datasets
+given by
+                                                                         Throughout the experiments, we use 1 tabular dataset
+  ρfˆ1 ,fˆ2 = Corr ϵ(Yn+1 , fˆ1 (Xn+1 )), ϵ(Yn+1 , fˆ2 (Xn+1 )) .      (California Housing [30]), 4 image datasets (CIFAR-10 [31],
+                                                                 (3)   EUROSAT [32], MNIST [33], Fashion-MNIST [34]) and
+                                                                       4 text datasets (financial_phrasebank [35], twitter-financial-
+    Note that the randomness in above expression comes from news-sentiment [36], emotion-balanced [37], ag_news [38])
+the training and test datasets.                                        for the classification tasks. The tabular and images datasets
+    The above definition suffices for Scenario-1 and Scenario-2. are available in the Sklearn [39] and Tensorflow [40] Python
+For Scenario-3, we would like to study how the aggregated packages, and the text datasets are downloaded from Hugging
+performance of a fine-tuned model over a test-set correlates to Face [41]. These datasets collectively offer comprehensive
+the aggregate performance of another fine-tuned model. Any evaluation benchmarks, facilitating the training and assessment
+performance metric (like precision, recall, etc.) that aggregates of machine learning models across a spectrum of tasks. We
+the model’s performance over a test set would suffice here. Let provide the descriptions of all the datasets in Table II.
+E(fˆ, Z) represent such a performance metric that computes                 As we focus on quantifying the error correlations across
+the performance of a model fˆ over a testset Z. Then, we define models, the accuracy of the models are not optimized in our
+the correlation as below.                                              experiments to allow faster computations and more variations in
+Definition 2 (Correlations of performance between fine-tuned the errors. Therefore we use random sampling to get the subsets
+models). Let F be a pre-trained foundation model, and let of datasets for training and testing when the original datasets
+fˆ1 (F ) and fˆ2 (F ) be two fine-tuned models based on F . Let Z1 are large. For regression task, the data size for training and
+and Z2 be the test datasets for fˆ1 (F ) and fˆ2 (F ), respectively. testing are 16512 and 4128 (i.e., 80-20 random split). For image
+The correlation of the performance is then given by:                   classification, we sample ntrain = 2000 training and ntest = 500
+                                                                     testing data from each datasets. For text classification models,
+    Πfˆ1 (F ),fˆ2 (F ) = Corr E(fˆ1 (F ), Z1 ), E(fˆ2 (F ), Z2 ) . (4) we finetune the Large Language Models on the 4 text datasets,
+                                                                       with ntrain = ntest = 300 × K, where K is the number of
+    In this work, for simplicity, we consider the average error, classes in the labels of each dataset.
+which reads
+                                                                        Dataset Name            Purpose                                   Outcomes
+                                      n
+                          ˆ        1X           ˆ
+                                                                        California Housing [30] Housing Prices (Regression)               Median house value for districts
+                    Eavg (f , Z) =       ϵ(Yi , f (Xi )),          (5) EUROSAT [32]
+                                                                        CIFAR-10 [31]           Common Objects (Classification)
+                                                                                                Satellite Images of Land (Classification)
+                                                                                                                                          10 classes (e.g., airplane, cars)
+                                                                                                                                          10 classes (e.g., river, forest)
+                                   n i=1                                MNIST [33]              Handwritten Digits (Classification)       10 classes (digits 0-9)
+                                                                                        FASHION [34]                            Fashion Items (Classification)              10 classes (e.g., T-shirt, trouser)
+                                                                                        financial_phrasebank [35]               Financial News (Classification)             Positive, Negative, Neutral
+                                                                                        twitter-financial-news-sentiment [36]   Finance-related Tweets (Classification)     Bullish, Bearish, Neutral
+where fˆ and Z represent the model and the testset, respectively.                       emotion-balanced [37]
+                                                                                        ag_news [38]
+                                                                                                                                English Twitter messages (Classification)
+                                                                                                                                News articles (Classification)
+                                                                                                                                                                            Joy, Sadness, Anger, Fear, Love, Surprise, Neutral
+                                                                                                                                                                            World, Sports, Business, Sci/Tech
+
+Remark 1 (Closed-form solution). Since the distributions for
+test and training datasets are often intractable and may not have                                                  TABLE II: Description of Datasets.
+closed-form representations, obtaining an explicit analytical
+B. Models                                                         Random Forest, XGBoost, and the Generalized Additive Model
+   On the tabular dataset, we perform regression using various    (GAM)    exhibit a strong correlation. Additionally, the two neural
+types of models: linear regression, random forest, XGBoost,       network    models, NN1 and NN2, show a significant correlation
+generalized additive model and neural network models. For         with each      other, as well as with the linear regression model.
+image classification tasks, we also create models using different This suggests        that similar model architectures tend to produce
+algorithms including logistic regression, random forest, XG-      similar  model        predictions and error patterns.
+Boost, neural network model, and convolutional neural network
+                                                                                                                                1.0
+models. In the experiments that involve foundation models,              linear_regression
+we download pre-trained foundation models from Tensorflow
+library [40] or Hugging Face [42]. Fine-tuning of foundational                                                                  0.8
+                                                                           random_forest
+image classification models is done by adding one trainable
+dense layer with 64 nodes on top of the foundation models.                       xgboost                                        0.6
+For large language models, we apply Parameter-Efficient Fine-
+Tuning (PEFT) [43], including techniques such as Low-Rank                            gam                                        0.4
+Adaptation on all linear layers. The descriptions of all fully
+trained models and the pre-trained foundation models are                             NN1
+                                                                                                                                0.2
+summarized in Table III. All implementation is done in Python.
+                                                                                         NN2
+ Model                      Number of parameters                                                                                         0.0
+                                                                                               on        forest   boost   m
+                                                                                                                          ga
+                                                                                                                               1
+                                                                                                                               NN   2
+                                                                                                                                    NN
+                                                                                             ssi
+ linear_regression [44]     Number of input features p                                  r_reg        m_           xg
+ logistic_regression [45]   p                                                                 re    do
+                                                                                                   ran
+                                                                                       ea
+                                                                                      lin
+ random_forest [46]         depends on number of trees and nodes
+ xgboost [47]               depends on number of trees and nodes
+ gam [48]                   p × number of parameters in smooth functions   Fig. 1: Pearson correlations between errors of different models
+ NN1 [49]                   1 hidden layer with 64 neurons                 on the same data (Scenario 1; tabular data). The errors
+ NN2 [49]                   2 hidden layers with 64 and 32 neurons
+ CNN1 [50]                  1 hidden convolutional layer with 64 neurons
+                                                                           are computed on California Housing dataset. Darker colors
+ CNN2 [50]                  2 hidden layers with 64 and 32 neurons         represent higher correlations.
+ ResNet50 [51]              25.6M
+ ResNet101 [51]             44.5M
+ VGG16 [52]                 138M
+                                                                              We present the correlations of image classification model
+ VGG19 [52]                 144M                                           errors on the CIFAR-10 dataset in Figure 2. The correlation
+ DenseNet121 [53]           7.9M                                           metric used is ϕK [29], which is adapted to handle binary
+ DenseNet169 [53]           14M
+ MobileNet [54]             4.2M                                           classification errors. As observed with regression models, the
+ MobileNetV2 [55]           3.4M                                           errors of the random forest and XGBoost models exhibit a high
+ Mistral-7B-v0.3 [56]       7B                                             degree of correlation. In contrast, logistic regression shows
+ Meta-LLaMA-3-8B [57]       8B
+ Qwen2-7B [58]              7B                                             weak to moderate correlations with all other models. The two
+ Llama-2-7b-hf [59]         7B                                             neural network models, NN1 and NN2, are strongly correlated
+ aya-23-8B [60]             8B
+ falcon-7b [61]             7B                                             with each other. Similarly, CNN1 and CNN2 display a high
+ bloom-7b1 [62]             7.1B                                           degree of correlation but show only weak correlations with the
+ phi-2 [63]                 2B                                             other models.
+                                                                              For the text classification task, we fine-tune the large
+               TABLE III: Description of Models.                           language models (LLMs) listed in Table III on the training
+                                                                           split of the financial_phrasebank dataset described in Table II.
+                                                                           Consistent with the image classification results, we use the
+C. Results                                                                 ϕK correlation metric to measure the correlations between the
+   1) (Scenario-1) Similar algorithms lead to similar errors:              errors of different text classification models. The corresponding
+For the dataset presented in Table II, we train and evaluate the           correlation plot is shown in Figure 3. Interestingly, we observe
+various models listed in Table III. Subsequently, we calculate             more widespread correlations across the LLMs compared to
+the testing errors of each model and compute their pairwise                those of the image classification models in Figure 2. This
+correlation coefficients. Specifically, for the California Housing         finding aligns with our expectations, as all LLMs are based
+dataset, we present the Pearson’s correlation coefficient matrix           on foundational transformer architectures, which share greater
+of model errors in Figure 1, where the color scheme is                     similarity in their model structures and therefore exhibit more
+designed to reflect the magnitude of the correlation—darker                consistent error patterns.
+shades correspond to higher values. Our analysis reveals that                 2) (Scenario-2) Similar features lead to similar errors:
+all correlation coefficients are positive, indicating a positive           We use the California Housing dataset and create 8 XGBoost
+correlation between the models’ error terms. A correlation                 models, each removing a different input variable from the
+coefficient greater than 0.7 is generally considered indicative            original dataset. We then calculate the Pearson’s correlation
+of a strong correlation [64]. From the figure, we observe that             coefficients of the regression model errors. The results, pre-
+                                                                             1.0                                                                                                    1.0
+                                                                                                 model_no_longitude
+      logistic_regression
+                                                                                                   model_no_latitude                                                                0.8
+          random_forest                                                      0.8
+                                                                                         model_no_housingMedianAge
+                                                                                                                                                                                    0.6
+                                                                                               model_no_totalRooms
+                xgboost
+                                                                             0.6            model_no_totalBedrooms
+                                                                                                                                                                                    0.4
+                    NN1                                                                         model_no_population
+
+                                                                             0.4               model_no_households                                                                  0.2
+                    NN2
+                                                                                            model_no_medianIncome
+                                                                                                                                                                                    0.0
+                   CNN1                                                      0.2                                         ude                   singM  ed        de
+                                                                                                                     ng        titumo            o_t Age  ian
+                                                                                                                        it    _la     de l_n otalR
+                                                                                                                                            o_t             oo
+                                                                                                                   _lo   l_n           mo alBe s ot            m
+                                                                                                                 l_n         o             de l_n        dro  om
+                   CNN2                                                                                      de      o
+                                                                                                                     mo
+                                                                                                                         de
+                                                                                                                             o_h
+                                                                                                                                      mo o_po
+                                                                                                                                       l_nde
+                                                                                                                                   mo l_no_ ation
+                                                                                                                                      de
+                                                                                                                                     de             ho
+                                                                                                                                                        pu  l     s
+                                                                                                         mo                     ou      l_n o_m seho   u
+                                                                             0.0                                         l_n
+                                                                                                                                     mo           ed ian s
+                                                                                                                                                         Inc   ld
+                                                                                                                                                              om e
+                                                                                                                         de
+                       res sio     forest    ost
+                                            bo
+                                                   NN1   NN2   CNN1   CNN2                                           mo
+                               n   m_       xg
+                    reg        do
+                  ic_       ran
+              log
+                 ist
+                                                                                   Fig. 4: Pearson correlations between errors of different models
+                                                                                   with overlapping features (Scenario 2; tabular data) on Califor-
+Fig. 2: ϕK correlations between errors of different models                         nia Housing dataset.
+on the same data (Scenario 1; image data). The errors are
+computed on CIFAR-10 dataset.
+                                                                                                                                                 Feature Importances
+
+                                                                                                 longitude
+                                                                             1.0
+        Mistral-7B-v0.3                                                                           latitude
+
+      Meta-Llama-3-8B                                                                       medianIncome
+                                                                             0.8
+                                                                                         housingMedianAge
+             Qwen2-7B
+                                                                             0.6                population
+         Llama-2-7b-hf
+                                                                                               totalRooms
+             aya-23-8B
+                                                                             0.4            totalBedrooms
+              falcon-7b
+                                                                                               households
+
+            bloom-7b1                                                        0.2
+                                                                                                             0               200           400            600          800   1000
+                                                                                                                                                      Importance
+                  phi-2
+
+                      tra
+                                                                             0.0   Fig. 5: Feature importance of XGBoost model on California
+                 Me       l-7 B-v                                      i-2
+                                                                                   Housing dataset.
+                   ta- Lla ma  -3-0.3                                 ph
+                        Qw   en 2-78B
+                    Lla ma  -2- 7b  B
+                                   -hf
+                        ay  a-2 3-8 B
+               Mis       fal
+                        blo  co
+                            om   n-7 b
+                                 -7b 1
+
+Fig. 3: ϕK correlations between errors of different models on
+                                                                                      3) (Scenario-3) Errors in foundation models propagate
+the same data (Scenario 1; text data). The errors are computed
+                                                                                   downstream through fintuning: To evaluate the impact of
+on financial_phrasebank dataset.
+                                                                                   foundational models on model correlations, we fine-tune the
+                                                                                   foundation models listed in Table III on the image and text
+                                                                                   datasets described in Table II. We analyze the dependencies
+sented in Figure 4, show that all models exhibit moderate to                       of model performance based on average error frequencies (see
+strong correlations with each other. A notable group of models,                    Equation 5) and present the results in Figure 6 and Figure 7.
+Mf = {model_no_housingMedianAge, model_no_totalRooms,                              In Figure 6a, the error frequencies across different datasets
+model_no_population, model_no_households}, demonstrates                            (represented by distinct colored lines) exhibit similar trends as
+strong correlations. This group corresponds to those models that                   the foundational models vary. For instance, error frequencies are
+remove features from the set {housingMedianAge, totalRooms,                        consistently lower when using VGG16 or VGG19 compared
+population, households}.                                                           to ResNet50 or ResNet101, regardless of the dataset. This
+   As predicted in Section III, when the overlapping features                      observation suggests a high degree of correlation among the
+among models are highly predictive of the outcome, the                             performance of fine-tuned models across datasets. We further
+differences between the models become negligible, lead-                            compute the Pearson correlation coefficients, and the resulting
+ing to similar error patterns. To validate this projection,                        correlation matrix, presented in Figure 6b, corroborates these
+we calculate the predictive power of all features in the                           findings.
+XGBoost model using feature importance, as shown in                                   For fine-tuned text classification models, performance on
+Figure 5. The analysis reveals that the most predictive                            datasets such as financial_phrasebank, financial_sentiment,
+features—longitude, latitude, medianIncome—are also the over-                      and emotion-balanced data varies consistently across different
+lapping features of the models exhibiting strong correlations,                     foundational models. In contrast, performance on the ag_news
+M∫ . This finding aligns with and confirms our projection.                         dataset demonstrates greater variability when switching foun-
+dational models. This aligns with our understanding that news                                                                          financial_phrasebank
+categorization represents a distinct use case compared to                                                              0.40            twitter-financial-news-sentiment
+                                                                                                                                       emotion-balanced
+emotion detection, leading to lower correlations among fine-                                                           0.35            ag_news
+tuned models derived from the same foundational model. The                                                             0.30
+
+                                                                                                     Error frequency
+Pearson correlation values across fine-tuned models, shown in
+Figure 7b, reflect the expected magnitudes of these correlations.                                                      0.25
+                                                                                                                       0.20
+                       0.8                                     CIFAR10                                                 0.15
+                                                               EUROSAT
+                       0.7                                     FASHION                                                 0.10
+                                                               MNIST
+                       0.6                                                                                                                                               -8B        n-7
+                                                                                                                         0.3          8B             B            f                          -7b    ph
+
+
+     Error frequency
+                                                                                                                                    -3-       en             7b -h                      b       1     i-2
+                                                                                                                       B-v                      2-7                   a-2
+                       0.5                                                                                tra                    ma       Qw         ma
+                                                                                                                                                            -2-
+                                                                                                                                                                   ay     3      co
+                                                                                                                                                                               fal     bloom
+                                                                                                             l-7               Lla
+                                                                                                    Mis                   ta-                      Lla
+                       0.4                                                                                              Me
+                                                                                                                                                                  Finetuned model
+                       0.3
+                       0.2                                                                           (a) Error frequencies of fine-tuned foundation models on
+                                                                                                     different datasets.
+                       0.1                                                                                                                                                                                  1.0
+
+                             0          01    6         9         1       9       et   etV                                    financial_phrasebank
+                        et5                  g1        g1      t12     t16    en           2
+              res
+                                       et1   vg        vg   en       en       bil      en                                                                                                                   0.8
+                  n          res n                          ns e   ns   e    mo     bil
+                                                        de        de              mo
+                                                        Finetuned model                                 twitter-financial-news-sentiment                                                                    0.6
+
+     (a) Error frequencies of fine-tuned foundation models on
+                                                                                                                                emotion-balanced                                                            0.4
+     different datasets.
+                                                                                    1.0
+                                                                                                                                                                                                            0.2
+                             CIFAR10                                                                                                     ag_news
+                                                                                    0.8
+                                                                                                                                                                                                            0.0
+
+                             EUROSAT
+                                                                                                                                                   seb
+                                                                                                                                                       k             en t        ced         ws
+                                                                                                                                                      an           tim         lan          _ne
+                                                                                    0.6                                                        hra            s-sen         on
+                                                                                                                                                                              -ba           ag
+                                                                                                                                              l_p            ew          oti
+                                                                                                                                           cia              l-n          em
+                                                                                                                                          an           cia
+                                                                                                                                        fin          an
+                             FASHION
+                                                                                    0.4                                                        itter-fi n
+                                                                                                                                              tw
+
+                                                                                    0.2              (b) Pearson correlation between error frequencies of fine-
+                             MNIST                                                                   tuned models on different datasets.
+                                                                                    0.0
+                                        10        AT        ION        IST                     Fig. 7: Model performance and their correlations on text
+                                 CIF         RO         FA           MN
+                                    AR       EU
+                                                S         SH                                   finetuning datasets (Scenario 3; text data).
+                             (b) Pearson correlation between error fre-
+                             quencies of fine-tuned models on different
+                                                                                               potential for cascading failures across various use cases of
+                             datasets.
+                                                                                               foundational models. By examining these correlations, this
+Fig. 6: Model performance and their correlations on image                                      paper aims to inform researchers and practitioners in designing
+finetuning datasets (Scenario 3; image data).                                                  robust AI systems and implementing effective risk management
+                                                                                               strategies to mitigate the risks associated with correlated failures
+                                                                                               in machine learning models.
+                                              V. C ONCLUSIONS
+   We propose a framework to analyze the correlations among                                                                   VI. D ISCUSSIONS AND D RAWBACKS
+machine learning models under three specific scenarios, sup-                                      This paper is not intended to provide a comprehensive
+ported by empirical studies. Our findings reveal that similar                                  assessment of all possible model correlation scenarios encoun-
+machine learning algorithms trained on the same dataset tend                                   tered in real-life applications. Instead, it aims to serve as a
+to produce highly correlated error terms, indicating potential                                 starting point to encourage further research on quantifying
+risks of simultaneous failures due to algorithmic similarity.                                  model correlations and systematically evaluating the potential
+Models built using highly predictive overlapping features also                                 consequences of model failures. By highlighting key scenarios
+exhibit similar error patterns, as the dominance of these features                             and their implications, we hope to inspire more in-depth
+minimizes differences between models. Furthermore, models                                      investigations into the risks and challenges posed by correlated
+based on the same foundational architecture but fine-tuned on                                  machine learning model failures in diverse contexts.
+different datasets demonstrate correlated performance metrics,                                    Being empirical in nature, the conclusions we have drawn
+particularly when the datasets are similar, suggesting the                                     are limited to the datasets and the models we have considered.
+It would be desirable to derive bounds on the error correlations                    [21] Marianthi Markatou, Hong Tian, Shameek Biswas, and George Hripcsak.
+at least for some simple models and under distributional                                 Analysis of variance of cross-validation estimators of the generalization
+                                                                                         error. Journal of Machine Learning Research, 6(39):1127–1168, 2005.
+assumptions. Such bounds could further corroborate the results                      [22] David M. W. Powers and Adham Atyabi. The problem of cross-validation:
+we have presented here. We intend to present such theoretical                            Averaging and bias, repetition and significance. In 2012 Spring Congress
+results in the future.                                                                   on Engineering and Technology, pages 1–5, 2012.
+                                                                                    [23] Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li Fei-Fei.
+                                                                                         Imagenet: A large-scale hierarchical image database. In 2009 IEEE
+                               R EFERENCES                                               Conference on Computer Vision and Pattern Recognition, pages 248–255,
+                                                                                         2009.
+ [1] Araz Taeihagh. Governance of artificial intelligence. Policy and Society,      [24] Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona,
+     40(2):137–157, 06 2021.                                                             Deva Ramanan, Piotr Dollár, and C. Lawrence Zitnick. Microsoft coco:
+ [2] Elizabeth Huynh, Ahmed Hosny, Christian Guthier, Danielle S Bitterman,              Common objects in context. In David Fleet, Tomas Pajdla, Bernt Schiele,
+     Steven F Petit, Daphne A Haas-Kogan, Benjamin Kann, Hugo JWL Aerts,                 and Tinne Tuytelaars, editors, Computer Vision – ECCV 2014, pages
+     and Raymond H Mak. Artificial intelligence in radiation oncology. Nature            740–755, Cham, 2014. Springer International Publishing.
+     Reviews Clinical Oncology, 17(12):771–781, 2020.                               [25] Xiaosong Hu, Yunhong Che, Xianke Lin, and Simona Onori. Battery
+ [3] Adnan Qayyum, Muhammad Usama, Junaid Qadir, and Ala Al-Fuqaha.                      health prediction using fusion-based feature selection and machine
+     Securing connected and autonomous vehicles: Challenges posed by                     learning. IEEE Transactions on Transportation Electrification, 7(2):382–
+     adversarial machine learning and the way forward. IEEE Communications               398, 2021.
+     Surveys and Tutorials, 22(2):998–1026, 2020.                                   [26] Kaushik Das, Roushan Kumar, and Anurup Krishna. Analyzing electric
+ [4] Gourav Bathla, Kishor Bhadane, Rahul Kumar Singh, Rajneesh Kumar,                   vehicle battery health performance using supervised machine learning.
+     Rajanikanth Aluvalu, Rajalakshmi Krishnamurthi, Adarsh Kumar, R. N                  Renewable and Sustainable Energy Reviews, 189:113967, 2024.
+     Thakur, and Shakila Basheer. Autonomous vehicles and intelligent au-
+                                                                                    [27] Uday Kamath, Kevin Keenan, Garrett Somers, and Sarah Sorenson. Large
+     tomation: Applications, challenges, and opportunities. Mobile Information
+                                                                                         language models: A deep dive, 2024.
+     Systems, 2022(1):7632892, 2022.
+ [5] Qing Yang, Song Fu, Honggang Wang, and Hua Fang. Machine-learning-             [28] Jacob Benesty, Jingdong Chen, Yiteng Huang, and Israel Cohen. Pearson
+     enabled cooperative perception for connected autonomous vehicles:                   Correlation Coefficient, pages 1–4. Springer Berlin Heidelberg, Berlin,
+     Challenges and opportunities. IEEE Network, 35(3):96–101, 2021.                     Heidelberg, 2009.
+ [6] Rishi Bommasani, Drew A Hudson, Ehsan Adeli, Russ Altman, Simran               [29] M. Baak, R. Koopman, H. Snoek, and S. Klous. A new correlation
+     Arora, Sydney von Arx, Michael S Bernstein, Jeannette Bohg, Antoine                 coefficient between categorical, ordinal and interval variables with
+     Bosselut, Emma Brunskill, et al. On the opportunities and risks of                  pearson characteristics, 2019.
+     foundation models. arXiv preprint arXiv:2108.07258, 2021.                      [30] R. Kelley Pace and Ronald Barry. Sparse spatial autoregressions. Statistics
+ [7] Kathleen Creel and Deborah Hellman. The algorithmic leviathan:                      & Probability Letters, 33(3):291–297, 1997.
+     Arbitrariness, fairness, and opportunity in algorithmic decision-making        [31] Alex Krizhevsky. Learning multiple layers of features from tiny images.
+     systems. Canadian Journal of Philosophy, 52(1):26–43, 2022.                         2009.
+ [8] L. Breiman. Bagging predictors. Machine Learning, 24:123–140, 1996.            [32] Patrick Helber, Benjamin Bischke, Andreas Dengel, and Damian Borth.
+ [9] Ludmila I. Kuncheva and Christopher J. Whitaker. Measures of diversity              Eurosat: A novel dataset and deep learning benchmark for land use and
+     in classifier ensembles and their relationship with the ensemble accuracy.          land cover classification. IEEE Journal of Selected Topics in Applied
+     Machine Learning, 51:181–207, 2003.                                                 Earth Observations and Remote Sensing, 12(7):2217–2226, 2019.
+[10] Tin Kam Ho. The random subspace method for constructing decision               [33] Yann LeCun, Corinna Cortes, and CJ Burges.                          Mnist
+     forests. IEEE Transactions on Pattern Analysis and Machine Intelligence,            handwritten digit database.           ATT Labs [Online]. Available:
+     20(8):832–844, 1998.                                                                http://yann.lecun.com/exdb/mnist, 2, 2010.
+[11] Danny Wood, Tingting Mu, Andrew M. Webb, Henry W. J. Reeve, Mikel              [34] Han Xiao, Kashif Rasul, and Roland Vollgraf. Fashion-mnist: a novel
+     Luján, and Gavin Brown. A unified theory of diversity in ensemble                   image dataset for benchmarking machine learning algorithms. CoRR,
+     learning. ArXiv, abs/2301.03962, 2023.                                              abs/1708.07747, 2017.
+[12] Battista Biggio, Igino Corona, Giorgio Fumera, Giorgio Giacinto, and           [35] P. Malo, A. Sinha, P. Korhonen, J. Wallenius, and P. Takala. Good debt
+     Fabio Roli. Bagging classifiers for fighting poisoning attacks in                   or bad debt: Detecting semantic orientations in economic texts. Journal
+     adversarial classification tasks. In Carlo Sansone, Josef Kittler, and              of the Association for Information Science and Technology, 65, 2014.
+     Fabio Roli, editors, Multiple Classifier Systems, pages 350–359, Berlin,       [36] The twitter financial news dataset. https://huggingface.co/modelshttps:
+     Heidelberg, 2011. Springer Berlin Heidelberg.                                       //huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment.
+[13] Tianyu Pang, Kun Xu, Chao Du, Ning Chen, and Jun Zhu. Improving                [37] Elvis Saravia, Hsien-Chi Toby Liu, Yen-Hao Huang, Junlin Wu, and
+     adversarial robustness via promoting ensemble diversity. In International           Yi-Shin Chen. CARER: Contextualized affect representations for emotion
+     Conference on Machine Learning, 2019.                                               recognition. In Proceedings of the 2018 Conference on Empirical Methods
+[14] Samarth Sinha, Homanga Bharadhwaj, Anirudh Goyal, Hugo Larochelle,                  in Natural Language Processing, pages 3687–3697, Brussels, Belgium,
+     Animesh Garg, and Florian Shkurti. Dibs: Diversity inducing information             October-November 2018. Association for Computational Linguistics.
+     bottleneck in model ensembles. In Proceedings of the AAAI Conference
+                                                                                    [38] Xiang Zhang, Junbo Jake Zhao, and Yann LeCun. Character-level
+     on Artificial Intelligence, volume 35, pages 9666–9674, 2021.
+                                                                                         convolutional networks for text classification. In NIPS, 2015.
+[15] Gábor Lugosi Luc Devroye, László Györfi. A Probabilistic Theory of
+     Pattern Recognition. MIT press, 1996.                                          [39] Fabian Pedregosa, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel,
+                                                                                         Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter Prettenhofer,
+[16] Thomas G Dietterich. Approximate statistical tests for comparing
+                                                                                         Ron Weiss, Vincent Dubourg, et al. Scikit-learn: Machine learning in
+     supervised classification learning algorithms. Neural computation,
+                                                                                         python. Journal of machine learning research, 12(Oct):2825–2830, 2011.
+     10(7):1895–1923, 1998.
+[17] Claude Nadeau and Yoshua Bengio. Inference for the generalization              [40] Martín Abadi, Paul Barham, Jianmin Chen, Zhifeng Chen, Andy Davis,
+     error. In S. Solla, T. Leen, and K. Müller, editors, Advances in Neural             Jeffrey Dean, Matthieu Devin, Sanjay Ghemawat, Geoffrey Irving,
+     Information Processing Systems, volume 12. MIT Press, 1999.                         Michael Isard, et al. Tensorflow: A system for large-scale machine
+[18] Yoshua Bengio and Yves Grandvalet. No unbiased estimator of the                     learning. In 12th {USENIX} Symposium on Operating Systems Design
+     variance of k-fold cross-validation. In S. Thrun, L. Saul, and B. Schölkopf,        and Implementation ({OSDI} 16), pages 265–283, 2016.
+     editors, Advances in Neural Information Processing Systems, volume 16.         [41] Hugging face datasets. https://huggingface.co/datasets.
+     MIT Press, 2003.                                                               [42] Hugging face models. https://huggingface.co/models.
+[19] Sudhir Varma and Richard Simon. Bias in error estimation when using            [43] Sourab Mangrulkar, Sylvain Gugger, Lysandre Debut, Younes Belkada,
+     cross-validation for model selection. BMC Bioinformatics, 9, 2006.                  Sayak Paul, and Benjamin Bossan. Peft: State-of-the-art parameter-
+[20] Elia Liitiäinen, Michel Verleysen, Francesco Corona, and Amaury                     efficient fine-tuning methods. https://github.com/huggingface/peft, 2022.
+     Lendasse. Residual variance estimation in machine learning. Neu-               [44] David Freedman. Statistical Models : Theory and Practice. Cambridge
+     rocomputing, 72(16):3692–3703, 2009.                                                University Press, August 2005.
+[45] David R Cox. The regression analysis of binary sequences. Journal of
+     the Royal Statistical Society: Series B (Methodological), 20(2):215–232,
+     1958.
+[46] L. Breiman. Random forests. Machine Learning, 45:5–32, 2001.
+[47] Tianqi Chen and Carlos Guestrin. Xgboost: A scalable tree boosting
+     system. In Proceedings of the 22nd acm sigkdd international conference
+     on knowledge discovery and data mining, pages 785–794, 2016.
+[48] Trevor Hastie and Robert Tibshirani. Generalized Additive Models.
+     Statistical Science, 1(3):297 – 310, 1986.
+[49] David E. Rumelhart, Geoffrey E. Hinton, and Ronald J. Williams.
+     Learning representations by back-propagating errors. Nature, 323:533–
+     536, 1986.
+[50] Yann LeCun, Y. Bengio, and Geoffrey Hinton. Deep learning. Nature,
+     521:436–44, 05 2015.
+[51] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual
+     learning for image recognition. In Proceedings of the IEEE conference
+     on computer vision and pattern recognition, pages 770–778, 2016.
+[52] Karen Simonyan and Andrew Zisserman. Very deep convolutional net-
+     works for large-scale image recognition. arXiv preprint arXiv:1409.1556,
+     2014.
+[53] Gao Huang, Zhuang Liu, Laurens Van Der Maaten, and Kilian Q
+     Weinberger. Densely connected convolutional networks. In Proceedings
+     of the IEEE Conference on Computer Vision and Pattern Recognition,
+     pages 4700–4708, 2017.
+[54] Andrew G Howard, Menglong Zhu, Bo Chen, Dmitry Kalenichenko,
+     Weijun Wang, Tobias Weyand, Marco Andreetto, and Hartwig Adam.
+     Mobilenets: Efficient convolutional neural networks for mobile vision
+     applications. arXiv preprint arXiv:1704.04861, 2017.
+[55] Mark Sandler, Andrew Howard, Menglong Zhu, Andrey Zhmoginov, and
+     Liang-Chieh Chen. Mobilenetv2: Inverted residuals and linear bottlenecks.
+     In Proceedings of the IEEE Conference on Computer Vision and Pattern
+     Recognition, pages 4510–4520, 2018.
+[56] Mistral AI.      Mistral 7b, 2023.       https://huggingface.co/mistralai/
+     Mistral-7B-v0.3.
+[57] Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian,
+     Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy
+     Yang, Angela Fan, et al. The llama 3 herd of models. arXiv preprint
+     arXiv:2407.21783, 2024.
+[58] An Yang, Baosong Yang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang
+     Zhou, Chengpeng Li, Chengyuan Li, Dayiheng Liu, Fei Huang, et al.
+     Qwen2 technical report. arXiv preprint arXiv:2407.10671, 2024.
+[59] Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Alma-
+     hairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal
+     Bhargava, Shruti Bhosale, et al. Llama 2: Open foundation and fine-
+     tuned chat models. arXiv preprint arXiv:2307.09288, 2023.
+[60] Viraat Aryabumi, John Dang, Dwarak Talupuru, Saurabh Dash, David
+     Cairuz, Hangyu Lin, Bharat Venkitesh, Madeline Smith, Kelly Marchisio,
+     Sebastian Ruder, Acyr Locatelli, Julia Kreutzer, Nick Frosst, Phil
+     Blunsom, Marzieh Fadaee, Ahmet Üstün, and Sara Hooker. Aya 23:
+     Open weight releases to further multilingual progress, 2024.
+[61] Guilherme Penedo, Quentin Malartic, Daniel Hesslow, Ruxandra Cojo-
+     caru, Alessandro Cappelli, Hamza Alobeidli, Baptiste Pannier, Ebtesam
+     Almazrouei, and Julien Launay. The RefinedWeb dataset for Falcon
+     LLM: outperforming curated corpora with web data, and web data only.
+     arXiv preprint arXiv:2306.01116, 2023.
+[62] BigScience. Bloom-7b1, 2023. https://huggingface.co/bigscience/
+     bloom-7b1.
+[63] Mojan Javaheripi, Sébastien Bubeck, Marah Abdin, Jyoti Aneja, Sebastien
+     Bubeck, Caio César Teodoro Mendes, Weizhu Chen, Allie Del Giorno,
+     Ronen Eldan, Sivakanth Gopi, et al. Phi-2: The surprising power of
+     small language models. Microsoft Research Blog, 1(3):3, 2023.
+[64] Patrick Schober, Christa Boer, and Lothar Schwarte. Correlation
+     coefficients: Appropriate use and interpretation. Anesthesia & Analgesia,
+     126:1, 02 2018.
+
