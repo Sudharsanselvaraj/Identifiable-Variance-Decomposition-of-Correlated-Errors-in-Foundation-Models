@@ -41,6 +41,8 @@ Tables and most figures need only the committed results. Six figures are drawn f
 
 ```bash
 make -C paper tables figures
+make figures        # single driver for the current figures (needs the frozen inputs; docs/figure-pipeline.md)
+make source-zip    # release source ZIP of HEAD, checked against the release boundary
 ```
 
 The manuscript, supplement and submission package are not part of this repository while the release scope is under review. `make paper`, `make submission` and the figure/text tests need the manuscript source and stop with a message when it is absent.
@@ -78,7 +80,7 @@ A dated analysis plan in this repository fixed the outcome, the pair model, the 
 
 ## Data availability and license
 
-- **Code.** No license has been selected yet; see [`docs/release/LICENSING_NOTES.md`](docs/release/LICENSING_NOTES.md).
+- **Code and documentation.** Apache License 2.0 (`LICENSE`), chosen on 2026-10-27 at the submitting author's instruction. It covers the authors' original code and documents only; third-party material keeps its own terms (`THIRD_PARTY.md`, `docs/release/LICENSING_NOTES.md`).
 - **Leaderboard data.** The per-item details and metadata declare no license, so the derived answer files and three copied metadata fields are not redistributed. The scripts rebuild them from the public source and verify them against the recorded hashes.
 - **Included.** Frozen model lists, Hugging Face metadata caches, validation reports and all analysis outputs.
 

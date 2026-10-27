@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+# NOTE for the authors: the split of each name into given and family names follows the form used in the README citation; confirm it, and add ORCID iDs, a version and a DOI when they exist.
+title: "Lineage and Release Timing in Correlated Errors of Open-Weight Language Models: A Pair-Level Study (code and results)"
+type: software
+authors:
+  - given-names: "Sudharsan"
+    family-names: "S"
+    affiliation: "Department of Computer Science and Engineering, SRM Institute of Science and Technology, Tiruchirappalli, India"
+  - given-names: "S."
+    family-names: "Kanaga Suba Raja"
+    affiliation: "Department of Computer Science and Engineering, SRM Institute of Science and Technology, Tiruchirappalli, India; Research Institute of IoT Cybersecurity, National Kaohsiung University of Science and Technology, Kaohsiung, Taiwan"
+    email: "kanagass@srmist.edu.in"
+  - given-names: "Shree Harish"
+    family-names: "V"
+    affiliation: "Department of Computer Science and Engineering, SRM Institute of Science and Technology, Tiruchirappalli, India"
+  - given-names: "Chin-Shiuh"
+    family-names: "Shieh"
+    affiliation: "Research Institute of IoT Cybersecurity, National Kaohsiung University of Science and Technology, Kaohsiung, Taiwan"
+  - given-names: "Mong-Fong"
+    family-names: "Horng"
+    affiliation: "Research Institute of IoT Cybersecurity, National Kaohsiung University of Science and Technology, Kaohsiung, Taiwan"
+  - given-names: "Lavanya"
+    family-names: "R"
+    affiliation: "Department of Computer Science and Engineering, SRM Institute of Science and Technology, Tiruchirappalli, India"
+repository-code: "https://github.com/Sudharsanselvaraj/Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models"
+license: Apache-2.0

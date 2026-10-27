@@ -9,7 +9,7 @@ Status of each document group. The manuscript, supplement and submission package
 | [`REPRODUCIBILITY_CHECKLIST.md`](REPRODUCIBILITY_CHECKLIST.md) | Environment, seeds, runbook, chronology |
 | [`TERMINOLOGY_NOTE.md`](TERMINOLOGY_NOTE.md) | Why "pre-specified" and not "pre-registered" |
 | [`08_Reviews/`](08_Reviews) | Revision log, errata and review responses |
-| [`release/LICENSING_NOTES.md`](release/LICENSING_NOTES.md) | License decision register (no license in effect; `LICENSE-MIT.draft` is a draft) |
+| [`release/LICENSING_NOTES.md`](release/LICENSING_NOTES.md) | License decision register (Apache-2.0 selected 2026-10-27; open items listed there) |
 | [`figure-engineering/`](figure-engineering) | Figure design plans and validation reports, by round |
 | [`workflow/`](workflow) | Workflow state and the chronology anchor (OpenTimestamps proof of the key commit hashes, 27 Oct 2026) |
 
