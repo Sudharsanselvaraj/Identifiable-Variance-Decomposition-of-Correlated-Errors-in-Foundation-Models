@@ -1,5 +1,8 @@
 # Layout optimisation report (27 Oct 2026)
 
+> **Note (27 Oct 2026, release boundary):** the files named below that contained the manuscript text (full copies of the source, per-page text of the manuscript, rewritten paragraphs, and sentence excerpts) were removed from this repository because the manuscript is not part of it while the release scope is under review. They exist in the authors' local working copy and in earlier git history. The counts and conclusions in this record are unchanged.
+Removed: `baseline/` (copy of the manuscript source and PDF at the baseline layout). `audit_floats.py` and the two float-audit CSVs remain.
+
 Baseline: `baseline/ieee_access_manuscript.baseline.{tex,pdf}` (20 pages). Nothing committed or pushed. No figure, caption, result, reference or text was changed; the only source change is two `\includegraphics` widths.
 
 ## 1. Page counts

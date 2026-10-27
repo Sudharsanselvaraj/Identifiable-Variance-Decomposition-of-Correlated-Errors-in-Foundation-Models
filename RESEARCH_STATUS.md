@@ -12,8 +12,7 @@ that associated with shared declared lineage and with release timing?
 
 | What | Where |
 |---|---|
-| Manuscript (IEEE Access) | `paper/src/ieee_access_manuscript.tex` → `paper/build/ieee_access_manuscript.pdf` |
-| Supplement | `paper/src/supplement.tex` → `paper/build/supplement.pdf` |
+| Manuscript and supplement (IEEE Access) | not included in this repository while the release scope is under review (decision of 2026-10-27; see `audit/repository-cleanup/release_scope_and_rights_review.md`) |
 | Analysis plan and three amendments | `docs/05_Experiments/Exp04_Leaderboard_Lineage_Era.md` (chronology: `docs/REPRODUCIBILITY_CHECKLIST.md` §5) |
 | Reproduction runbook | `docs/REPRODUCIBILITY_CHECKLIST.md` |
 | Analysis code | `src/lineage_era/ollb/` and `scripts/*exp04*`, `scripts/validation_report.py`, `scripts/download_ollb_v1.py` |
@@ -54,7 +53,7 @@ dated August 2026, `docs/CLAIM_AUDIT.md`, `docs/EVIDENCE_MATRIX.md`,
 `docs/FINAL_EVIDENCE_MATRIX.md`, `docs/EMPIRICAL_EVALUATION_VALIDITY_AUDIT.md`,
 `docs/PEER_REVIEW*.md`. The earlier manuscript copies (`docs/07_Paper/`,
 `paper/src/archive/`, `master/`) were removed from the working tree on
-2026-10-27; they remain in git history and in the tag `manuscript-v1-16model`. The code paths
+2026-10-27, and the older manuscript, supplement and submission package were removed from the tree the same day; all remain in git history, and the withdrawn version in the tag `manuscript-v1-16model`. The code paths
 `src/lineage_era/analysis/` and `src/lineage_era/phase2_*` belong to it too;
 their tests document the extraction bug and the identifiability analysis.
 

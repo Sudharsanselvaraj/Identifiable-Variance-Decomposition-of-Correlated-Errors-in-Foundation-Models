@@ -34,3 +34,6 @@ Author instruction: "cleanup the repo as per instruction". Scope: the reversible
 | Inventory | `file_release_classification.csv` and `release_manifest.json` regenerated | |
 
 Figure and text tests: 64 pass. No manuscript, supplement, figure, result or data file was changed.
+
+## 27 Oct 2026: release boundary enforced (author instruction)
+Removed from the tree on branch `chore/enforce-release-boundary`: `paper/src/` (manuscript, supplement, archived 16-model version), `paper/build/` (PDFs), `submission/` (upload PDFs, flattened source, checks, metadata, checklists), and audit files that hold the manuscript text (listed in `audit/repository-cleanup/apply_release_boundary_audit_copies.py`). Kept: `paper/figures`, `paper/tables`, `paper/support` (rights still open) and `paper/Makefile`. CI keeps the test job; the paper-build job was removed; the Makefile stops with a message for manuscript targets. History is not rewritten.

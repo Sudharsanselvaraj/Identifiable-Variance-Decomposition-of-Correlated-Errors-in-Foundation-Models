@@ -1,5 +1,8 @@
 # Paperpal language-suggestion review (27 Oct 2026)
 
+> **Note (27 Oct 2026, release boundary):** the files named below that contained the manuscript text (full copies of the source, per-page text of the manuscript, rewritten paragraphs, and sentence excerpts) were removed from this repository because the manuscript is not part of it while the release scope is under review. They exist in the authors' local working copy and in earlier git history. The counts and conclusions in this record are unchanged.
+Removed: `pages.json`, `edits.json`, `word_ops*.json`, `paperpal_suggestions_classified.csv`. The extraction scripts (`extract_edits.py`, `word_diff.py`, `classify.py`) remain and regenerate them from the Paperpal report PDF.
+
 Report: the Paperpal report PDF (`ieee_access_manuscript (Paperpal Edit).pdf`, kept outside the repository) (54 pages; Paperpal states 617 issues: 615 language suggestions, 2 technical errors).
 
 ## Part 1: the two technical issues (verified on the rebuilt PDF)

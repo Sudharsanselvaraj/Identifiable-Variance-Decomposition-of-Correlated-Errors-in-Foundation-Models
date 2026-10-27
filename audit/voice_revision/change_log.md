@@ -1,5 +1,8 @@
 # Voice revision: change log (27 Oct 2026)
 
+> **Note (27 Oct 2026, release boundary):** the files named below that contained the manuscript text (full copies of the source, per-page text of the manuscript, rewritten paragraphs, and sentence excerpts) were removed from this repository because the manuscript is not part of it while the release scope is under review. They exist in the authors' local working copy and in earlier git history. The counts and conclusions in this record are unchanged.
+Removed: `pre_round4.tex`, `pre_round5.tex` (manuscript backups), `apply_round1.py` to `apply_round6.py` (they embed the rewritten text).
+
 Rules applied: American English, authors' voice ("we"), finding first, each caveat stated once, no bold run-in headers, concrete statements, consistent terms. Author choices: keep the phi, accuracy-matched and S2 results in the abstract (abstract 194 words); state each caveat once but keep all of them; no voice samples supplied (rules only). Hard constraints kept: the Introduction's AI sentence, the seven section footnotes, the Acknowledgment, reference [4] and the supplement statement are unchanged. Backup of the source before this revision: `audit/ai_disclosure/pre_voice_revision.tex`. Scripts: `apply_round1.py` (Abstract, Introduction, Discussion, Conclusion), `apply_round2.py` (Related Work), `apply_round3.py` (Study Design, Results, Limitations, spelling). Nothing committed.
 
 ## Style diagnosis (patterns found, one example each)

@@ -16,8 +16,7 @@ When two open-weight language models are both wrong on a question, how often do 
 
 | Path | Contents |
 |---|---|
-| `paper/` | Manuscript and supplement LaTeX source, figures, generated tables, IEEE class files, build output |
-| `submission/` | Files prepared for the journal upload, with checks and metadata |
+| `paper/` | Figure and table assets, the `make tables figures` targets and IEEE support files (see `paper/README.md`); the manuscript source is not included |
 | `src/lineage_era/ollb/` | Leaderboard pipeline: Hub metadata, lineage resolution, extraction and validation, simulation check, analysis |
 | `src/lineage_era/analysis/` | Per-model precision analysis used in the withdrawn study and in supplement S1 |
 | `analysis/figures/` | Reproducible figure pipeline and the tests that tie figures and text to the result files |
@@ -42,10 +41,9 @@ Tables and most figures need only the committed results. Six figures are drawn f
 
 ```bash
 make -C paper tables figures
-make -C paper                       # builds paper/build/ieee_access_manuscript.pdf and supplement.pdf
 ```
 
-Delete `paper/build/*.aux` (or run `make -C paper clean`) before a final build so stale cross-references cannot hide an unresolved label.
+The manuscript, supplement and submission package are not part of this repository while the release scope is under review. `make paper`, `make submission` and the figure/text tests need the manuscript source and stop with a message when it is absent.
 
 ## Full reproduction from the public source
 
@@ -69,7 +67,7 @@ python scripts/run_exp04_matched_followup.py  # accuracy-matched pairs
 python scripts/run_exp04_audit_followup.py    # largest-root influence, same-uploader control
 python -m analysis.figures.unified_bootstrap  # saved bootstrap draws (seed 20261010, 999 draws)
 python -m analysis.figures.jackknife_outcomes # jackknife intervals for the WLS and phi outcomes
-make -C paper tables figures && make -C paper
+make -C paper tables figures
 ```
 
 See [`docs/REPRODUCIBILITY_CHECKLIST.md`](docs/REPRODUCIBILITY_CHECKLIST.md) for the environment and seeds.
