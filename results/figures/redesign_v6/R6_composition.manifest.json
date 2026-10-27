@@ -1,0 +1,22 @@
+{
+  "figure_id": "R6_composition",
+  "script": "analysis/figures/redesign/rd6_composition.py",
+  "status": "round 6 (reference style); review pending",
+  "inputs": [
+    {
+      "path": "results/exp04_final/model_flow.csv",
+      "sha256": "4ab1a88b6185655ee483cfb3365a22c1b16cdc075fd8478ae0683bbbde07b362"
+    }
+  ],
+  "git_commit": "e8c4e5d",
+  "summary": {
+    "rho": 0.4094365439335332,
+    "ci": [
+      0.34074439732238754,
+      0.47645294967710844
+    ],
+    "n_roots_heatmap": 28,
+    "cophenetic": 0.8184961482264681
+  },
+  "note": "descriptive; same statistics as RD_O"
+}

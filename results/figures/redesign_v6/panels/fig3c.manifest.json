@@ -1,0 +1,25 @@
+{
+  "panel": "fig3c",
+  "script": "analysis/figures/redesign/rd6_agreement.py",
+  "width_in": 3.370465972222222,
+  "height_in": 3.4,
+  "column": "single",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/exp04_final/outcome_audit.csv",
+      "sha256": "447f97d63df3b41e155584cf5207876be7e256c25f3996faf03c8bb76eb58e07"
+    }
+  ],
+  "outputs": [
+    "paper/figures/fig3c.pdf",
+    "paper/figures/fig3c.png",
+    "paper/figures/fig3c.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

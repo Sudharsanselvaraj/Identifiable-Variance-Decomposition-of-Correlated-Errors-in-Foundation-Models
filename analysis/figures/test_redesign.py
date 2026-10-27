@@ -176,3 +176,232 @@ def test_rd_i_estimands_match_sources():
     assert round(re_.estimate * 100, 1) == 16.6 and int(re_.roots) == 16
     fe2 = json.loads((style.OUT / "FE2_inference.manifest.json").read_text())["summary"]["primary"]
     assert fe2["b"] == pytest.approx(0.132929, abs=1e-6)
+
+
+R5 = style.OUT / "redesign_v5"
+
+
+def test_round5_pilots_manifests_fonts_width():
+    for f in ("RD_J_agreement_landscape", "RD_K_heterogeneity", "RD_L_gap_patterns", "RD_M_timing_identification"):
+        man = json.loads((R5 / f"{f}.manifest.json").read_text())
+        for inp in man["inputs"]:
+            assert style.sha256(style.ROOT / inp["path"]) == inp["sha256"], (f, inp["path"])
+        assert "Type 3" not in subprocess.run(["pdffonts", str(R5 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        info = subprocess.run(["pdfinfo", str(R5 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        assert float(next(l for l in info.splitlines() if l.startswith("Page size")).split()[2]) / 72 <= 7.3
+
+
+def test_rd_j_matrix_is_complete_and_scale_unclipped():
+    man = json.loads((R5 / "RD_J_agreement_landscape.manifest.json").read_text())["summary"]
+    d = data.pairs("primary")
+    y = d["y"].astype(np.float64)
+    assert man["n_models"] == 590 and len(y) == 590 * 589 // 2          # every pair defined, no cell hidden
+    assert man["vmin"] == pytest.approx(y.min(), abs=1e-6) and man["vmax"] == pytest.approx(y.max(), abs=1e-6)   # full data range
+    assert 0.5 < man["cophenetic"] <= 1
+
+
+def test_rd_k_cells_masked_consistently():
+    man = json.loads((R5 / "RD_K_heterogeneity.manifest.json").read_text())["summary"]
+    a = pd.read_csv(D3 / "rd_a_cells.csv")
+    masked = sum(int(((a[f"n_{g}"] < 20) | a[f"est_{g}"].isna()).sum()) for g in range(8))
+    assert man["n_masked"] == masked == 12 and man["n_cells"] == 456
+
+
+def test_rd_m_values_come_from_sources_and_support_counts_reconcile():
+    import subprocess as sp
+    txt = sp.run(["pdftotext", str(R5 / "RD_M_timing_identification.pdf"), "-"], capture_output=True, text=True).stdout.replace(",", "")
+    for v in ("+1.80", "-1.54", "+0.32", "+3.27", "-3.00", "-0.08", "27623", "173755"[:0] or "15620"):
+        assert v in txt, v
+    specs = pd.read_csv(style.DATA_OUT / "fe5_gap0_specs.csv")
+    inf = data.csv("exp04_final/inference_audit.csv")
+    r = specs[(specs["sample"] == "primary") & specs.spec.str.startswith("pre-specified (linear")].iloc[0]
+    ref = inf[(inf.population == "primary") & (inf.term == "gap0") & inf.inference.str.contains("jackknife")].iloc[0]
+    assert abs(r.estimate_pts - ref.estimate * 100) < 1e-6
+    assert "1.80" not in (style.ROOT / "analysis/figures/redesign/rd_m_timing_identification.py").read_text()
+
+
+def test_rd_l_matches_pair_data():
+    import subprocess as sp
+    txt = sp.run(["pdftotext", str(R5 / "RD_L_gap_patterns.pdf"), "-"], capture_output=True, text=True).stdout.replace(",", "")
+    for v in ("171735", "2020", "14909", "45044", "27622", "711", "1004", "259"):
+        assert v in txt, v
+    d = data.pairs("primary"); y = d["y"].astype(np.float64); X = d["X"]; nm = d["names"]
+    same = X[:, nm.index("same_root")] == 1
+    assert (~same).sum() == 171735 and same.sum() == 2020
+
+
+def test_round5_batch2_manifests_fonts_width():
+    for f in ("RD_N_study_design", "RD_O_composition", "RD_P_definition"):
+        man = json.loads((R5 / f"{f}.manifest.json").read_text())
+        for inp in man["inputs"]:
+            assert style.sha256(style.ROOT / inp["path"]) == inp["sha256"], (f, inp["path"])
+        assert "Type 3" not in subprocess.run(["pdffonts", str(R5 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        info = subprocess.run(["pdfinfo", str(R5 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        assert float(next(l for l in info.splitlines() if l.startswith("Page size")).split()[2]) / 72 <= 7.3
+
+
+def test_rd_n_counts_and_labels_match_sources():
+    txt = subprocess.run(["pdftotext", str(R5 / "RD_N_study_design.pdf"), "-"], capture_output=True, text=True).stdout.replace(",", "")
+    flow = data.csv("exp04_final/model_flow.csv")
+    for v in ("6896", "721", "1295", "613", "967", "590", "928", "173755", "2020", "13.3 points"):
+        assert v in txt, v
+    assert int(flow.loc[4, "primary"]) == 590 and int(flow.loc[4, "expanded"]) == 928
+    assert "reconstruct" in json.loads((R5 / "RD_N_study_design.manifest.json").read_text())["note"]
+
+
+def test_rd_o_statistics_match_data():
+    txt = subprocess.run(["pdftotext", str(R5 / "RD_O_composition.pdf"), "-"], capture_output=True, text=True).stdout
+    assert "0.41" in txt and "0.34-0.48" in txt and "351 roots" in txt and "28 roots with >= 3 models (232 of 590" in txt
+    pop = data.pairs("primary")["pop"]; c = pop.groupby("root").size()
+    assert (c >= 3).sum() == 28 and c[c >= 3].sum() == 232 and int((c == 1).sum()) == 288
+
+
+def test_rd_p_toy_arithmetic_and_hypothetical_label():
+    from analysis.figures.redesign import rd_p_definition as p
+    st = p.pair_stats("A1", "A2")
+    assert (len(st["same"]), len(st["joint"])) == (5, 6) and st["s"] == 1
+    assert p.pair_stats("A1", "C1")["bin"] == 4 and p.pair_stats("A1", "C1")["gap"] == 14   # reference bin occurs in the toy
+    txt = subprocess.run(["pdftotext", str(R5 / "RD_P_definition.pdf"), "-"], capture_output=True, text=True).stdout
+    assert "Hypothetical example" in txt
+
+
+def _txt(name):
+    return subprocess.run(["pdftotext", str(R5 / f"{name}.pdf"), "-"], capture_output=True, text=True).stdout.replace(",", "")
+
+
+def test_round5_batch3_manifests_fonts_width():
+    for f in ("RD_Q_spec_landscape", "RD_R_inference", "RD_S_dose", "RD_T_influence"):
+        man = json.loads((R5 / f"{f}.manifest.json").read_text())
+        for inp in man["inputs"]:
+            assert style.sha256(style.ROOT / inp["path"]) == inp["sha256"], (f, inp["path"])
+        assert "Type 3" not in subprocess.run(["pdffonts", str(R5 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        info = subprocess.run(["pdfinfo", str(R5 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        assert float(next(l for l in info.splitlines() if l.startswith("Page size")).split()[2]) / 72 <= 7.3
+
+
+def test_rd_q_spec_landscape_values():
+    d = pd.read_csv(style.DATA_OUT / "fe7_specs.csv")
+    assert len(d) == 52 and (d.sr_lo > 0).all()
+    pre = data.csv("exp04_final/prereg_12.csv").query("analysis=='primary' and term=='same_root'").iloc[0]
+    assert ((d.sr - pre.estimate).abs() < 1e-9).any()
+    assert "52 intervals exclude 0" in _txt("RD_Q_spec_landscape") or "all 52" in _txt("RD_Q_spec_landscape")
+
+
+def test_rd_r_effective_clusters_and_estimands():
+    from analysis.figures.redesign import rd_r_inference as r
+    d, eff, full = r.jackknife_shares()
+    assert abs(eff - 2.1) < 0.1 and d.share.iloc[0] > 0.68 and len(d) == 351
+    txt = _txt("RD_R_inference")
+    for v in ("16.6 [12.5 20.8]", "25.3 [21.1 29.5]", "13.3 [10.8 15.8]"):
+        assert v in txt, v
+    r8 = data.csv("exp04_revision3/R8.csv")
+    assert "63 roots" in txt and int(r8[r8.analysis.str.contains("unweighted")].shape[0]) == 1
+
+
+def test_rd_s_dose_values_from_sources():
+    txt = _txt("RD_S_dose"); r2 = data.csv("exp04_revision2/revision2.csv")
+    d1 = r2[(r2.term == "distance 1") & (r2.population == "primary")].iloc[0]
+    assert f"{100 * d1.estimate:.1f} [{100 * d1.ci95_low:.1f} {100 * d1.ci95_high:.1f}]" in txt
+    man = json.loads((R5 / "RD_S_dose.manifest.json").read_text())
+    assert man["n_roots_gradient"] == 5 and man["min_pairs_per_class"] == 10
+
+
+def test_rd_t_check_rows_match_sources():
+    txt = _txt("RD_T_influence"); fu = data.csv("exp04_audit_followup/followup.csv")
+    r = fu[(fu["sample"] == "primary") & (fu.check == "without the two largest roots") & (fu.term == "same_root")].iloc[0]
+    assert f"{100 * r.estimate:.1f} [{100 * r.ci_lo:.1f} {100 * r.ci_hi:.1f}]" in txt
+    d = data.csv("exp04_heterogeneity/delete_one_root.csv")
+    assert len(d) == 351 and f"{100 * d.same_root.min():.2f} to {100 * d.same_root.max():.2f}" in txt.replace("\n", " ")
+
+
+R6 = style.OUT / "redesign_v6"
+R6_FIGS = ("R6_study_design", "R6_composition", "R6_agreement_landscape", "R6_gap_patterns", "R6_timing_identification", "R6_inference")
+
+
+def _txt6(name):
+    return subprocess.run(["pdftotext", str(R6 / f"{name}.pdf"), "-"], capture_output=True, text=True).stdout.replace(",", "")
+
+
+def test_round6_manifests_fonts_width_and_paper_copies():
+    for f in R6_FIGS:
+        man = json.loads((R6 / f"{f}.manifest.json").read_text())
+        for inp in man["inputs"]:
+            assert style.sha256(style.ROOT / inp["path"]) == inp["sha256"], (f, inp["path"])
+        assert "Type 3" not in subprocess.run(["pdffonts", str(R6 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        info = subprocess.run(["pdfinfo", str(R6 / f"{f}.pdf")], capture_output=True, text=True).stdout
+        assert float(next(l for l in info.splitlines() if l.startswith("Page size")).split()[2]) / 72 <= 7.3
+        assert style.sha256(style.ROOT / "paper" / "figures" / f"{f}.pdf") == style.sha256(R6 / f"{f}.pdf"), f   # paper uses this exact file
+
+
+def test_round6_values_match_round5_and_sources():
+    txt = _txt6("R6_study_design")
+    for v in ("6896", "721", "1295", "613", "967", "590", "928", "173755", "171735", "2020", "13.3 points"):
+        assert v in txt, v
+    txt = _txt6("R6_composition")
+    assert "0.41" in txt and "0.34 to 0.48" in txt and "351 roots; 288 with one model" in txt and "28 roots with >= 3 models (232 of 590" in txt
+    man = json.loads((R6 / "R6_agreement_landscape.manifest.json").read_text())["summary"]
+    man5 = json.loads((R5 / "RD_J_agreement_landscape.manifest.json").read_text())["summary"]
+    for k in ("cophenetic", "n_models", "n_models_scatter", "n_above_identity", "vmin", "vmax"):
+        assert man[k] == pytest.approx(man5[k]), k
+    txt = _txt6("R6_gap_patterns")
+    for v in ("171735", "2020", "14909", "45044", "27622", "711", "1004", "259"):
+        assert v in txt, v
+    txt = _txt6("R6_timing_identification")
+    for v in ("+1.80", "-1.54", "+0.32", "+3.27", "-3.00", "-0.08", "27623", "15620"):
+        assert v in txt, v
+    assert "1.80" not in (style.ROOT / "analysis/figures/redesign/rd6_timing.py").read_text()
+    txt = _txt6("R6_inference")
+    for v in ("16.6 [12.5 20.8]", "25.3 [21.1 29.5]", "13.3 [10.8 15.8]", "2.1 of 351 roots", "63 roots"):
+        assert v in txt, v
+
+
+def test_fig1_pipeline_regenerates_byte_identical_and_counts_match(tmp_path):
+    """Fig. 1 is scripts/make_exp04_figures.py::fig_dataflow; its counts come from results/."""
+    import importlib.util
+    import sys
+    np.seterr(all="ignore")
+    code = ("import sys, importlib.util, numpy as np; from pathlib import Path; np.seterr(all='ignore'); "
+            "spec = importlib.util.spec_from_file_location('mf', 'scripts/make_exp04_figures.py'); mf = importlib.util.module_from_spec(spec); "
+            "spec.loader.exec_module(mf); mf.FIG = Path(sys.argv[1]); mf.fig_dataflow()")
+    subprocess.run([sys.executable, "-c", code, str(tmp_path)], cwd=style.ROOT, check=True)   # fresh process: no rcParams from other tests
+    spec = importlib.util.spec_from_file_location("mf", style.ROOT / "scripts" / "make_exp04_figures.py")
+    mf = importlib.util.module_from_spec(spec); spec.loader.exec_module(mf)
+    assert style.sha256(tmp_path / "fig_pipeline.pdf") == style.sha256(style.ROOT / "paper" / "figures" / "fig_pipeline.pdf")
+    assert "{fig_pipeline.pdf}" in (style.ROOT / "paper" / "src" / "ieee_access_manuscript.tex").read_text()
+    txt = subprocess.run(["pdftotext", str(tmp_path / "fig_pipeline.pdf"), "-"], capture_output=True, text=True).stdout.replace(",", "")
+    d = mf.flow()
+    for k in ("total", "elig_p", "elig_x", "frozen_p", "frozen_x", "val_p", "val_x", "union", "pairs_p", "pairs_x"):
+        assert str(int(d[k])) in txt, k
+    v = pd.read_csv(style.ROOT / "results" / "exp04_validation" / "per_model.csv"); acc = v[v.category == "validated"]
+    assert len(acc) == 977 and int((acc.in_primary_sample & acc.in_expanded_sample).sum()) == 541 and len(v) - len(acc) == 41
+    assert "977 models" in txt and "541 in both" in txt and "41 excluded" in txt
+
+
+PANELS = ["2a", "2b", "2c", "3a", "3b", "3c", "3d", "3e", "4a", "4b", "4c", "4d", "4e", "5a", "5b", "5c", "5d", "5e", "5f", "6a", "6b", "6c", "6d"]
+
+
+def test_split_panels_size_fonts_and_placement():
+    """Standalone panels: exact class widths (placed at 100%), every artist on the canvas, smallest text >= 6.5 pt,
+    PDF/PNG/TIFF present, one float per panel in the manuscript, whole-figure labels kept."""
+    tex = (style.ROOT / "paper" / "src" / "ieee_access_manuscript.tex").read_text()
+    for p in PANELS:
+        man = json.loads((R6 / "panels" / f"fig{p}.manifest.json").read_text())
+        for inp in man["inputs"]:
+            assert style.sha256(style.ROOT / inp["path"]) == inp["sha256"], (p, inp["path"])
+        assert man["all_artists_inside_canvas"] and man["min_font_pt"] >= 6.5, p
+        info = subprocess.run(["pdfinfo", str(style.ROOT / "paper" / "figures" / f"fig{p}.pdf")], capture_output=True, text=True).stdout
+        w_pt = float(next(l for l in info.splitlines() if l.startswith("Page size")).split()[2])
+        assert abs(w_pt - (505.12177 if man["column"] == "double" else 242.67355)) < 0.05, (p, w_pt)
+        assert "Type 3" not in subprocess.run(["pdffonts", str(style.ROOT / "paper" / "figures" / f"fig{p}.pdf")], capture_output=True, text=True).stdout
+        for ext in ("png", "tiff"):
+            assert (style.ROOT / "paper" / "figures" / f"fig{p}.{ext}").stat().st_size > 0
+    tex = (style.ROOT / "paper" / "src" / "ieee_access_manuscript.tex").read_text()
+    in_tex = [p for p in PANELS if f"{{fig{p}.pdf}}" in tex]          # round 7 replaced 4c-4e, 5b, 5d, 5f and 6a-6d (test_round7.py)
+    assert set(in_tex) == {"2a", "2b", "2c", "3a", "3b", "3c", "3d", "3e", "4a", "4b", "5a", "5c"}
+    for p in in_tex:
+        env = "figure*" if json.loads((R6 / "panels" / f"fig{p}.manifest.json").read_text())["column"] == "double" else "figure"
+        assert tex.count(f"{{fig{p}.pdf}}") == 1 and f"\\label{{fig:{p}}}" in tex, p
+        assert f"\\begin{{{env}}}" in tex[tex.index(f"{{fig{p}.pdf}}") - 80: tex.index(f"{{fig{p}.pdf}}")], (p, env)
+    for n, lab in (("2", "composition"), ("3", "agreement"), ("4", "gap"), ("5", "timing"), ("6", "inference")):
+        assert tex.count(f"\\numberlabel{{fig:{lab}}}{{{n}}}") == 1
+    assert "R6_composition.pdf" not in tex and "[H]" not in tex

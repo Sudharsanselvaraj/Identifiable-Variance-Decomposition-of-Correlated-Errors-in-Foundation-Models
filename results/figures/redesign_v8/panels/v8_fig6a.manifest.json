@@ -1,0 +1,362 @@
+{
+  "panel": "v8_fig6a",
+  "script": "analysis/figures/redesign/rd8_lineage_forest.py",
+  "width_in": 7.01558013888889,
+  "height_in": 4.35,
+  "column": "double",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [
+    [
+      "primary",
+      "primary, strict"
+    ],
+    [
+      "primary, strict",
+      "primary, S1"
+    ],
+    [
+      "primary, S1",
+      "primary, S2"
+    ],
+    [
+      "primary, S2",
+      "primary, S1 + S2"
+    ],
+    [
+      "primary, S1 + S2",
+      "primary, strict + S1 + S2"
+    ],
+    [
+      "primary, strict + S1 + S2",
+      "expanded"
+    ],
+    [
+      "expanded",
+      "expanded, strict"
+    ],
+    [
+      "expanded, strict",
+      "expanded, S1"
+    ],
+    [
+      "expanded, S1",
+      "expanded, S2"
+    ],
+    [
+      "expanded, S2",
+      "expanded, S1 + S2"
+    ],
+    [
+      "expanded, S1 + S2",
+      "expanded, strict + S1 + S2"
+    ],
+    [
+      "omit the two largest roots",
+      "control for same uploader"
+    ],
+    [
+      "control for same uploader",
+      "exclude same-uploader pairs"
+    ],
+    [
+      "flagged items removed",
+      "annotated correct only (5,329)"
+    ],
+    [
+      "annotated correct only (5,329)",
+      "all re-annotated items (5,700)"
+    ],
+    [
+      "quadratic accuracy surface",
+      "accuracy cells: deciles (55 ce"
+    ],
+    [
+      "accuracy cells: deciles (55 ce",
+      "accuracy cells: 20 bins (210 c"
+    ],
+    [
+      "accuracy cells: 20 bins (210 c",
+      "matched pairs (|accuracy diff."
+    ],
+    [
+      "pair x item model, item fixed ",
+      "item-difficulty null N1a"
+    ],
+    [
+      "item-difficulty null N1a",
+      "item-difficulty null N1b"
+    ],
+    [
+      "root release month as timing",
+      "degenerate removed, clusters m"
+    ],
+    [
+      "degenerate removed, clusters m",
+      "config-consistent models only"
+    ],
+    [
+      "+0.0",
+      "+0.1"
+    ],
+    [
+      "+0.1",
+      "-0.0"
+    ],
+    [
+      "-0.0",
+      "-1.3"
+    ],
+    [
+      "-1.3",
+      "-1.6"
+    ],
+    [
+      "-1.6",
+      "-1.5"
+    ],
+    [
+      "-1.5",
+      "-0.5"
+    ],
+    [
+      "-0.5",
+      "-0.2"
+    ],
+    [
+      "-0.2",
+      "-0.7"
+    ],
+    [
+      "-0.7",
+      "-1.1"
+    ],
+    [
+      "-1.1",
+      "-1.3"
+    ],
+    [
+      "-1.3",
+      "-0.8"
+    ],
+    [
+      "+2.7",
+      "-0.4"
+    ],
+    [
+      "-0.4",
+      "-1.0"
+    ],
+    [
+      "+0.2",
+      "+0.1"
+    ],
+    [
+      "+0.1",
+      "-0.4"
+    ],
+    [
+      "-0.9",
+      "-0.6"
+    ],
+    [
+      "-0.6",
+      "-1.4"
+    ],
+    [
+      "-1.4",
+      "+1.5"
+    ],
+    [
+      "+0.9",
+      "+0.0"
+    ],
+    [
+      "+0.0",
+      "+0.0"
+    ],
+    [
+      "-0.2",
+      "-0.5"
+    ],
+    [
+      "-0.5",
+      "+0.2"
+    ],
+    [
+      "1.0",
+      "1.0"
+    ],
+    [
+      "1.0",
+      "1.0"
+    ],
+    [
+      "1.0",
+      "1.0"
+    ],
+    [
+      "1.0",
+      "0.9"
+    ],
+    [
+      "0.9",
+      "1.0"
+    ],
+    [
+      "0.8",
+      "0.8"
+    ],
+    [
+      "0.8",
+      "0.7"
+    ],
+    [
+      "0.7",
+      "0.7"
+    ],
+    [
+      "0.7",
+      "0.7"
+    ],
+    [
+      "1.7",
+      "1.7"
+    ],
+    [
+      "1.7",
+      "1.6"
+    ],
+    [
+      "1.5",
+      "1.4"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "P",
+      "P"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ],
+    [
+      "H",
+      "H"
+    ]
+  ],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/exp04_final/prereg_12.csv",
+      "sha256": "8134545ba9177fbb9114def72f290ccf3996f2bcfa684c68f268193a36024ba0"
+    },
+    {
+      "path": "results/exp04_final/inference_audit.csv",
+      "sha256": "3180b1004ca49edb7d14d7bd51515406e3427e8a999e987db03e3fdb2c5b3ab8"
+    },
+    {
+      "path": "results/exp04_revision3/R7.csv",
+      "sha256": "f2f6798749f12750efe4300508d42542e2b8416d03c2a603b5c943f30e8e580b"
+    },
+    {
+      "path": "results/exp04_revision3/R9.csv",
+      "sha256": "85d1f85bd412cbd80dfeeac2f087e8b10e2dd1aa5c07fadf32de4dd1f17af168"
+    },
+    {
+      "path": "results/exp04_item_null/item_null.csv",
+      "sha256": "efc1d4a2abd3761db0b15a05e8500062d19efab00582b97928eb81deec9b1de6"
+    },
+    {
+      "path": "results/exp04_revision2/revision2.csv",
+      "sha256": "15f29270fc167170b6964094a06c2c296f7af7e728b67032e059b00d82b974a6"
+    },
+    {
+      "path": "results/figures/data/fe8_checks.csv",
+      "sha256": "d72ed337fea4a8209843a7be7242ec2f46df48740c363c33591c7d16f3ee6100"
+    }
+  ],
+  "outputs": [
+    "paper/figures/v8_fig6a.pdf",
+    "paper/figures/v8_fig6a.png",
+    "paper/figures/v8_fig6a.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

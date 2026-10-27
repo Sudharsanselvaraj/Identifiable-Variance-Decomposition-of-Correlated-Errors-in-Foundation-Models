@@ -1,0 +1,11 @@
+# Commit manifest anchored with OpenTimestamps on 2026-10-27T07:58Z
+# Records that these hashes existed no later than the anchor date; it does NOT prove they existed on 9 Oct 2026.
+898c22380fc48f0ed42d8a7710661fc91d29f779 2026-10-09T11:27:33+05:30 exp04: Option B plan and outcome-independent leaderboard roster builder
+6ef5daabd10230f0775ce2968c75a8b5f3f91068 2026-10-09T13:09:52+05:30 exp04 amendment 2: per-root cap 40 and real item count, chosen by the pair gate (pre-outcome)
+e233fc5f1cbb658443aa7df4f3b8a946eb0b8da1 2026-10-09T14:44:47+05:30 exp04 analysis: S1 position-bias covariate and S2 above-chance subset (amendment 3), before any pair outcome
+679c5b7c6731aa6a1587be1463255dba02a12605 2026-10-09T15:55:50+05:30 exp04 results: 12 pre-registered analyses (primary/expanded/strict x S1/S2) and exploratory E1 (root-clustered SEs) / E2 (size and architecture controls)
+a0089206a38051abef0a3c4279db630baa3be722 2026-10-09T16:00:59+05:30 exp04: full reproduction + audits (hashes, 12 pre-registered analyses reproduce to 1e-16, E1/E2 exact); inference audit (model-dyadic, root-dyadic, delete-one-root jackknife); outcome audit (denominators, WLS, phi, position-chance); manuscript figures
+639d885283b0ebf346ecf469d3f3e1ff6710ddc1 2026-10-09T17:16:55+05:30 exp04 (post hoc, after review): item-difficulty-aware nulls (item distractor null, root-balanced variant, Rasch co-failure null) and high-replication gate-audit script
+3d3226021df579df0708e8e0dd2c4395b6c5fc70 2026-10-09T17:35:27+05:30 update recorded commit hashes after removing the unlicensed metadata file from branch history
+de7b6fb682eebbe748e53eea478a9b60a10f6ddb 2026-10-09T17:34:25+05:30 manuscript: post-hoc 500-replicate gate audit (Wilson CIs) reported against the original criteria, including the narrowly unmet leakage criterion and SE calibration; disclosed in abstract and limitations
+# plan blob:

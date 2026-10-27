@@ -1,0 +1,20 @@
+{
+  "figure_id": "RD_J_agreement_landscape",
+  "script": "analysis/figures/redesign/rd_j_flagship_agreement.py",
+  "status": "pilot; review pending",
+  "inputs": [
+    {
+      "path": "results/exp04_final/outcome_audit.csv",
+      "sha256": "447f97d63df3b41e155584cf5207876be7e256c25f3996faf03c8bb76eb58e07"
+    }
+  ],
+  "git_commit": "e8c4e5d",
+  "summary": {
+    "cophenetic": 0.8700573636071711,
+    "n_models": 590,
+    "n_models_scatter": 302,
+    "n_above_identity": 297,
+    "vmin": 0.0002793686289805919,
+    "vmax": 1.0
+  }
+}

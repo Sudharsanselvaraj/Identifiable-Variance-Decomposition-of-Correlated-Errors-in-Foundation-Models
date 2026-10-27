@@ -1,0 +1,17 @@
+{
+  "figure_id": "R6_gap_patterns",
+  "script": "analysis/figures/redesign/rd6_gap_patterns.py",
+  "status": "round 6 (reference style); review pending",
+  "inputs": [
+    {
+      "path": "results/figures/redesign_v3/data/rd_d_cells.csv",
+      "sha256": "b218fa5bd0fa50e2a6bab1d8f01f920a2dbe9371ac1b863994d18f7bc519e81a"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_d_cuts.json",
+      "sha256": "6372c3d109d7a94e7e7db228405c9416999378bf83963ec46b20ad701e670397"
+    }
+  ],
+  "git_commit": "e8c4e5d",
+  "note": "descriptive, post hoc; panel e replaces the ECDF wall of RD_L"
+}

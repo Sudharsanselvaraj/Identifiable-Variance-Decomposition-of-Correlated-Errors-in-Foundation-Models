@@ -1,0 +1,13 @@
+{
+  "figure_id": "RD_O_composition",
+  "script": "analysis/figures/redesign/rd_o_composition.py",
+  "status": "pilot; review pending",
+  "inputs": [
+    {
+      "path": "results/exp04_final/model_flow.csv",
+      "sha256": "4ab1a88b6185655ee483cfb3365a22c1b16cdc075fd8478ae0683bbbde07b362"
+    }
+  ],
+  "git_commit": "e8c4e5d",
+  "note": "descriptive"
+}

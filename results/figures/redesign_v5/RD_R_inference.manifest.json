@@ -1,0 +1,29 @@
+{
+  "figure_id": "RD_R_inference",
+  "script": "analysis/figures/redesign/rd_r_inference.py",
+  "status": "pilot; review pending",
+  "inputs": [
+    {
+      "path": "results/exp04_final/inference_audit.csv",
+      "sha256": "3180b1004ca49edb7d14d7bd51515406e3427e8a999e987db03e3fdb2c5b3ab8"
+    },
+    {
+      "path": "results/exp04_revision3/R8.csv",
+      "sha256": "eae3225357162d6082a4d3f0ba9037d1a15938be304b10c34ef11e4abd77a0ac"
+    },
+    {
+      "path": "results/exp04_heterogeneity/delete_one_root.csv",
+      "sha256": "b6c7d40337308586df813efb796c5ef9907c75861871a95dd6858e465d06765f"
+    },
+    {
+      "path": "results/figures/data/fe2_bootstrap_primary.csv",
+      "sha256": "44e6182566d080c726b39aa577734a0162094b998c7e76602030f6e04804f094"
+    },
+    {
+      "path": "results/figures/data/fe2_bootstrap_expanded.csv",
+      "sha256": "f38a7c5bca76fec0a7b83c38f3dfa6565fee70cd9c3f4077d223a767bd3761cb"
+    }
+  ],
+  "git_commit": "e8c4e5d",
+  "note": "model-level interval pre-specified; others post hoc"
+}

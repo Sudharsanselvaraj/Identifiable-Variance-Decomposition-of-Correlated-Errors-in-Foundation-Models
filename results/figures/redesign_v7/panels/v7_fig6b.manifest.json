@@ -1,0 +1,78 @@
+{
+  "panel": "v7_fig6b",
+  "script": "analysis/figures/redesign/rd7_lineage.py",
+  "width_in": 3.370465972222222,
+  "height_in": 2.9,
+  "column": "single",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [
+    [
+      "b",
+      "70"
+    ]
+  ],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/exp04_final/prereg_12.csv",
+      "sha256": "8134545ba9177fbb9114def72f290ccf3996f2bcfa684c68f268193a36024ba0"
+    },
+    {
+      "path": "results/exp04_final/inference_audit.csv",
+      "sha256": "3180b1004ca49edb7d14d7bd51515406e3427e8a999e987db03e3fdb2c5b3ab8"
+    },
+    {
+      "path": "results/exp04_revision3/R7.csv",
+      "sha256": "f2f6798749f12750efe4300508d42542e2b8416d03c2a603b5c943f30e8e580b"
+    },
+    {
+      "path": "results/exp04_revision3/R8.csv",
+      "sha256": "eae3225357162d6082a4d3f0ba9037d1a15938be304b10c34ef11e4abd77a0ac"
+    },
+    {
+      "path": "results/exp04_revision3/R9.csv",
+      "sha256": "85d1f85bd412cbd80dfeeac2f087e8b10e2dd1aa5c07fadf32de4dd1f17af168"
+    },
+    {
+      "path": "results/exp04_revision3/R10.csv",
+      "sha256": "0b55586fded64c4c7100e2debe326bda70ba61d7b0d6e454d86a513c88906e36"
+    },
+    {
+      "path": "results/exp04_item_null/item_null.csv",
+      "sha256": "efc1d4a2abd3761db0b15a05e8500062d19efab00582b97928eb81deec9b1de6"
+    },
+    {
+      "path": "results/exp04_revision2/revision2.csv",
+      "sha256": "15f29270fc167170b6964094a06c2c296f7af7e728b67032e059b00d82b974a6"
+    },
+    {
+      "path": "results/exp04_heterogeneity/per_subject.csv",
+      "sha256": "1663ebafb92a5186f58e2e6d00d12bd64cbabe4fb17381fe03e55618389dc4b4"
+    },
+    {
+      "path": "results/exp04_heterogeneity/delete_one_root.csv",
+      "sha256": "b6c7d40337308586df813efb796c5ef9907c75861871a95dd6858e465d06765f"
+    },
+    {
+      "path": "results/figures/data/fe8_checks.csv",
+      "sha256": "d72ed337fea4a8209843a7be7242ec2f46df48740c363c33591c7d16f3ee6100"
+    },
+    {
+      "path": "results/figures/data/fe6_per_root.csv",
+      "sha256": "ecc2d0d723253510a870604504c1cfea1b26e1c2b5f77e376a2bd9c7b54ad039"
+    },
+    {
+      "path": "results/figures/data/fe2_leave_k.csv",
+      "sha256": "32143f10597ef70171766729c1989a58b84f74c559117ef70f47a70e137c9451"
+    }
+  ],
+  "outputs": [
+    "paper/figures/v7_fig6b.pdf",
+    "paper/figures/v7_fig6b.png",
+    "paper/figures/v7_fig6b.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

@@ -1,0 +1,24 @@
+Issue ID,Severity,Manuscript location,Evidence,Why it matters,Required action,Dependencies,Verification test
+A-01,CRITICAL,"Abstract; Robustness; Figs. 5e, 6f",D-01: bootstrap upper bound 18.2 vs 19.6 vs 18.8; captions cite the wrong seed; Fig. 6f mixes sources,The central interval and its instability are the first thing a statistical reviewer checks,"Choose one bootstrap, save its draws, report percentile intervals with Monte Carlo error and the seed; regenerate Fig. 6f from the same draws",approval to re-run R10 with saved draws,percentile in the text equals the plotted box and violin; test added to analysis/figures
+A-02,CRITICAL,Abstract; Conclusion; Fig. 5,D-03: pre-specified phi same-month +0.0184 (correlation scale; 0.0097-0.0272); WLS +1.17; accuracy-matched +3.3,The timing claim is incomplete without them,State them in the abstract and conclusion; add rows to Fig. 5d,none,abstract and Fig. 5d rows equal outcome_audit.csv and R13.csv
+A-03,CRITICAL,Study Design (Analysis Plan); Table III,D-06: chronology rests on git author dates; project notes record an earlier history rewrite,Pre-specification is a headline integrity claim,"Confirm whether the 9 Oct commits are original; disclose any rewrite; add an independent timestamp (signed tag, archive snapshot, DOI)",author knowledge,an externally dated artefact exists and matches the commit hashes cited
+A-04,MAJOR,Study Design (Secondary outcomes); Release Timing,D-04: 'equivalence bound' is a post hoc 90% interval maximum; S2 interval excludes zero,readers may take it as an equivalence test,"Rename, add the TOST reference, or justify a margin",citations (08),text no longer uses 'equivalence' without a margin
+A-05,MAJOR,Introduction; Contributions,hypotheses absent; estimand spread over four subsections,IEEE reviewers expect stated hypotheses,Add two hypotheses with refutation conditions and a one-box estimand statement,none,hypotheses map to RQ1/RQ2 and Table III
+A-06,MAJOR,Introduction; Related Work; Table I,04: closest prior work (Kim et al.) includes shared architecture and a generation covariate,novelty positioning,Re-state the gap; add a Kim comparison row; systematic search for 2026 preprints,literature search,Table I rows match sources; search log kept
+A-07,MAJOR,References,08: 18 unverified; 19 abstract-level only; two wording issues,citation accuracy is a reject criterion,"Verify the 17 standard sources and claude2026; fix 'only' (Kim D.), 'mixture-of-agents' (Chen), 'base models' (Hossain); add few-cluster and TOST references",web access,citation matrix has no UNVERIFIED
+A-08,MAJOR,Figures 2-6,06: min text 3.9-4.9 pt; redundant panels,legibility,"Merge or remove redundant panels (F-05, F-06, F-08, F-02); place at >= 0.85 width",A-12,minimum placed text >= 6 pt in the compiled PDF
+A-09,MAJOR,Length,20 pages versus 'under 20' recommendation,editorial triage,"Aim for 18-19 pages by consolidating figures, captions and Discussion",A-08,compiled page count <= 19
+A-10,MAJOR,Supplement,not read here; built before the latest edits; 25 references from the main text,evidence outside the page limit must exist and match,Rebuild; audit each referenced section,none,all 'Supplementary Section S*' references resolve to existing content
+A-11,MAJOR,Data Availability; repository,no LICENSE; MIT pending,reuse and review,Add LICENSE after co-author and institutional approval,authors,LICENSE present; README and checklist updated
+A-12,MAJOR,Fig. 6a,dense: 29 rows x 6 columns,reader burden,Simplify annotation columns (F-01),none,figure test rows still equal sources
+A-13,MINOR,Abstract; Conclusion,'stable' and 'holds across' wording,reader may read variants as independent,Align with Limitations,A-01,text review
+A-14,MINOR,Discussion,repeats Results and Related Work,length,Cut by about one third,none,word count
+A-15,MINOR,Introduction,withdrawn-study digression,focus,Move to a context note,none,text review
+A-16,MINOR,Table V; Table IV,duplicate Fig. 6a rows,space,Move duplicated rows to the supplement,A-08,table rows unique
+A-17,MINOR,exploratory_E1_E2.csv,D-02 labels,traceability,Label columns with 'includes S1',none,header text
+A-18,MINOR,R13.csv,D-05 degenerate CI,hygiene,Drop or fix the row,none,no CI width above 1
+A-19,MINOR,Biographies,two lack degrees (MA-06),IEEE requirement,Author input,authors,bios complete
+A-20,MINOR,claude2026,no version string,IEEE AI-disclosure,"Add version, access dates",none,entry complete
+A-21,MINOR,Tests,figure tests outside default pytest path; no test compares text to CSV,regression guard,Add text-to-CSV tests for the abstract numbers,none,tests fail when an abstract number changes
+A-22,OPTIONAL,Related Work,"alternative explanations (fine-tuning data, tokenizer)",depth,one paragraph,none,text review
+A-23,OPTIONAL,Fig. 3e,repeats 3b,space,remove or move,author decision,-

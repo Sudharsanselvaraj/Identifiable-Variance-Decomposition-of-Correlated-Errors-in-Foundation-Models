@@ -1,0 +1,74 @@
+{
+  "panel": "v8_fig5d",
+  "script": "analysis/figures/redesign/rd8_coefplots.py",
+  "width_in": 7.01558013888889,
+  "height_in": 3.1,
+  "column": "double",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [
+    [
+      "pre-specified (linear accuracy",
+      "accuracy-cell fixed effects"
+    ],
+    [
+      "pre-specified (linear accuracy",
+      "\u221210"
+    ],
+    [
+      "accuracy-cell fixed effects",
+      "reference-group accuracy range"
+    ],
+    [
+      "reference-group accuracy range",
+      "reference = 6-11 months"
+    ],
+    [
+      "overlap weighting",
+      "+ same-uploader indicator"
+    ],
+    [
+      "+ same-uploader indicator",
+      "different-root pairs only"
+    ],
+    [
+      "different-root pairs only",
+      "accuracy-matched pairs"
+    ],
+    [
+      "accuracy-matched pairs",
+      "root release month instead"
+    ],
+    [
+      "root release month instead",
+      "joint model: upload month"
+    ],
+    [
+      "joint model: upload month",
+      "joint model: root release mont"
+    ]
+  ],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/figures/data/fe5_gap0_specs.csv",
+      "sha256": "5035ea75be311549a2cf2003fb2f25b8b60b55010d42ecb2e1007ca75a30aace"
+    },
+    {
+      "path": "results/exp04_revision3/R13.csv",
+      "sha256": "bbced18deffdbc4b28df78874cf642ec47969dae1484b2defce0c0d1572e46b6"
+    },
+    {
+      "path": "results/exp04_revision2/revision2.csv",
+      "sha256": "15f29270fc167170b6964094a06c2c296f7af7e728b67032e059b00d82b974a6"
+    }
+  ],
+  "outputs": [
+    "paper/figures/v8_fig5d.pdf",
+    "paper/figures/v8_fig5d.png",
+    "paper/figures/v8_fig5d.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

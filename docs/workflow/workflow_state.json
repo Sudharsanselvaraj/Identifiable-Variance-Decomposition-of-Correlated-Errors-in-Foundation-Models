@@ -80,6 +80,21 @@
       "stage": "S08",
       "status": "open",
       "text": "Figure pipeline built on branch feat/figure-engineering (uncommitted). Skill ieee-figure-engineering added at project level; discoverability in a fresh session not yet verified. Manuscript is 20 pages with the new figures (recommended: under 20)."
+    },
+    {
+      "stage": "S08",
+      "status": "open",
+      "text": "Round 6 (26 Oct 2026): Figs. 2-6 were redrawn in the author's reference style (R6_*.pdf; Fig. 1 is the original pipeline diagram fig_pipeline.pdf at the author's request; docs/figure-engineering/round6-reference-style.md); supplementary figures keep the earlier style; round-6 work is uncommitted on feat/figure-engineering."
+    },
+    {
+      "stage": "S08",
+      "status": "open",
+      "text": "26 Oct 2026: Figs. 2-6 split into 23 panel floats at the author's request; manuscript now 33 pages (IEEE Access recommends under 20) with 12 float-only pages caused by the section float barriers; the text still cites 'Fig. 1c' although Fig. 1 has no panels (author decision needed). See docs/figure-engineering/round6-reference-style.md."
+    },
+    {
+      "stage": "S08",
+      "status": "open",
+      "text": "27 Oct 2026: manuscript trimmed (~410 words of repeated or secondary wording) and panels placed at 0.75 width to reach 20 pages; smallest panel text about 4.9 pt at placed size; text edits are listed in docs/figure-engineering/round6-reference-style.md and the pre-trim source is not tracked (author to review the wording changes)."
     }
   ]
 }
