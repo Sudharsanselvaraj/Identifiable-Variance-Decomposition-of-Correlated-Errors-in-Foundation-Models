@@ -1,6 +1,6 @@
 # Repository inventory (Stage A)
 
-Recorded 2026-10-26. Path `/Users/sudharsan/Downloads/sudharsan2ndpaper`. Working branch `fix/manuscript-full-repair` (from `feat/scholar-research-workflow` at 9c57d98 plus uncommitted work; nothing committed). Pre-existing uncommitted changes (modified PDFs and figures, untracked v2 figures) were preserved.
+Recorded 2026-10-26. Working copy: the repository root. Working branch `fix/manuscript-full-repair` (from `feat/scholar-research-workflow` at 9c57d98 plus uncommitted work; nothing committed). Pre-existing uncommitted changes (modified PDFs and figures, untracked v2 figures) were preserved.
 
 | Area | Location | Notes |
 |---|---|---|

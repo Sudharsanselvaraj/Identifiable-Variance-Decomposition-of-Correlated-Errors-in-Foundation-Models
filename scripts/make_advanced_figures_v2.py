@@ -361,7 +361,7 @@ def fig_v2_spec_curve():
                       bbox=dict(fc="white", ec=NAVY, lw=0.7, boxstyle="round,pad=0.25"),
                       arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.8))
 
-    ax_top_G.set_ylabel("Same-month coefficient $b_{\mathrm{gap0}}$ (pp)", fontsize=7.6)
+    ax_top_G.set_ylabel("Same-month coefficient $b_{\\mathrm{gap0}}$ (pp)", fontsize=7.6)
     ax_top_G.set_title("Same-month proximity coefficient (crosses zero)", fontsize=8.2, pad=6)
     ax_top_G.set_ylim(-3.5, 3.5)
     ax_top_G.tick_params(labelbottom=False)
@@ -655,7 +655,7 @@ def fig_v2_agreement_surface():
     # Overlay same-root scatter
     ax1.scatter(acc_sum[same_root], y[same_root], s=6, color=ORANGE, alpha=0.45, label=f"Same root (n={same_root.sum():,})", zorder=3)
     ax1.axhline(0.333, color=CRIMSON, ls="--", lw=0.8, label="1/3 chance")
-    ax1.set_xlabel("Capability sum ($\mathrm{acc}_i + \mathrm{acc}_j$)", fontsize=7.6)
+    ax1.set_xlabel("Capability sum ($\\mathrm{acc}_i + \\mathrm{acc}_j$)", fontsize=7.6)
     ax1.set_ylabel("Pairwise wrong-answer agreement $a_{ij}$", fontsize=7.6)
     ax1.set_title("Agreement surface vs. model capability sum", fontsize=8.2, pad=5)
     ax1.set_ylim(0.10, 1.02)
@@ -666,7 +666,7 @@ def fig_v2_agreement_surface():
     hb2 = ax2.hexbin(acc_diff, y, gridsize=35, cmap="Blues", bins="log", mincnt=1, edgecolors="none")
     ax2.scatter(acc_diff[same_root], y[same_root], s=6, color=ORANGE, alpha=0.45, label=f"Same root (n={same_root.sum():,})", zorder=3)
     ax2.axhline(0.333, color=CRIMSON, ls="--", lw=0.8)
-    ax2.set_xlabel("Capability gap ($|\mathrm{acc}_i - \mathrm{acc}_j|$)", fontsize=7.6)
+    ax2.set_xlabel("Capability gap ($|\\mathrm{acc}_i - \\mathrm{acc}_j|$)", fontsize=7.6)
     plt.setp(ax2.get_yticklabels(), visible=False)
     ax2.set_title("Agreement decay vs. capability difference", fontsize=8.2, pad=5)
     ax2.set_xlim(-0.02, 0.60)
@@ -849,7 +849,7 @@ def fig_v2_influence_inference():
     ax_inf.set_ylim(12.4, 15.2)
     ax_inf.set_xlabel(f"Lineage root omitted (rank order, n = {len(d1r)})", fontsize=7.5)
     ax_inf.set_ylabel("Refit $b_L$ (pp)", fontsize=7.5)
-    ax_inf.set_title("Leave-one-root-out estimate stability (bubble $\propto$ pairs)", fontsize=8.0, pad=5)
+    ax_inf.set_title("Leave-one-root-out estimate stability (bubble $\\propto$ pairs)", fontsize=8.0, pad=5)
 
     # Panel b: Stacked Inference Intervals
     methods = [
@@ -867,14 +867,14 @@ def fig_v2_influence_inference():
         ax_forest.errorbar(est, y_m[idx], xerr=[[est - low], [high - est]],
                            fmt=mk, ms=4.5, color=col, mfc="white" if m_code != "delete-one-root jackknife" else col,
                            lw=1.2, capsize=3.0, zorder=3)
-        ax_forest.text(20.6, y_m[idx], f"$\Delta = {w:.1f}$ pp", va="center", ha="left", fontsize=6.6, color=col, weight="bold")
+        ax_forest.text(20.6, y_m[idx], f"$\\Delta = {w:.1f}$ pp", va="center", ha="left", fontsize=6.6, color=col, weight="bold")
 
     # Bootstrap interval from R10
     b_row = r10[(r10["sample"] == "primary") & (r10.analysis.str.contains("bootstrap")) & (r10.term == "same_root")].iloc[0]
     b_est, b_low, b_high = b_row.estimate * 100, b_row.ci95_low * 100, b_row.ci95_high * 100
     ax_forest.errorbar(b_est, -1.0, xerr=[[b_est - b_low], [b_high - b_est]],
                        fmt="D", ms=4.2, color=NAVY, mfc="white", lw=1.2, capsize=3.0, zorder=3)
-    ax_forest.text(20.6, -1.0, f"$\Delta = {b_high - b_low:.1f}$ pp", va="center", ha="left", fontsize=6.6, color=NAVY, weight="bold")
+    ax_forest.text(20.6, -1.0, f"$\\Delta = {b_high - b_low:.1f}$ pp", va="center", ha="left", fontsize=6.6, color=NAVY, weight="bold")
 
     ax_forest.set_yticks([2.0, 1.0, 0.0, -1.0],
                          ["Model dyadic", "Root dyadic", "Root jackknife", "Root bootstrap"], fontsize=6.8)
@@ -933,7 +933,7 @@ def fig_v2_sample_flow():
     stage_names = [
         "1. Hub Leaderboard\n(De-duplicated)",
         "2. Lineage Eligible\n(Declared Root)",
-        "3. Frozen Sample\n(Cap $\leq 40$ / root)",
+        "3. Frozen Sample\n(Cap $\\leq 40$ / root)",
         "4. Validated Cohort\n(14,042 items)",
         "5. Strict Subset\n(Pretrained Base)",
     ]
@@ -1147,7 +1147,7 @@ def fig_v2_lineage_time_tree():
     # Legend for diamond marker
     leg_handles = [
         Line2D([], [], marker="D", color="w", markerfacecolor="w", markeredgecolor=CRIMSON, markeredgewidth=1.2, markersize=6, label="Base checkpoint"),
-        Line2D([], [], marker="o", color="w", markerfacecolor=BLUE, markeredgecolor=NAVY, markersize=6, label="Fine-tune (size $\propto$ acc)"),
+        Line2D([], [], marker="o", color="w", markerfacecolor=BLUE, markeredgecolor=NAVY, markersize=6, label="Fine-tune (size $\\propto$ acc)"),
     ]
     ax.legend(handles=leg_handles, loc="lower left", frameon=True, fancybox=True, edgecolor="#cbd5e1", facecolor="white", fontsize=6.5)
 
@@ -1184,7 +1184,7 @@ def fig_v2_item_null():
 
     pops = [
         ("primary", "Primary (590 models)", NAVY, "o", -0.22),
-        ("primary_S2", "Strict S2 (acc $\geq 0.30$)", BLUE, "s", 0.0),
+        ("primary_S2", "Strict S2 (acc $\\geq 0.30$)", BLUE, "s", 0.0),
         ("expanded", "Expanded (928 models)", TEAL, "^", 0.22),
     ]
 
@@ -1226,13 +1226,13 @@ def fig_v2_item_null():
     ax_G.set_yticks(y_bases, [])
     ax_G.set_xlim(-3.5, 2.0)
     ax_G.set_ylim(-0.5, len(outcomes) * 1.0 - 0.5)
-    ax_G.set_xlabel("Same-month coefficient $b_{\mathrm{gap0}}$ (pp)", fontsize=7.4)
+    ax_G.set_xlabel("Same-month coefficient $b_{\\mathrm{gap0}}$ (pp)", fontsize=7.4)
     ax_G.set_title("Timing effect under item-level null specifications", fontsize=8.0, pad=5)
 
     # Legend
     leg_handles = [
         Line2D([], [], marker="o", color=NAVY, markerfacecolor=NAVY, markersize=5, lw=1.1, label="Primary (590 models, 174k pairs)"),
-        Line2D([], [], marker="s", color=BLUE, markerfacecolor="white", markersize=5, lw=1.1, label="Strict S2 (acc $\geq 0.30$, 343 models)"),
+        Line2D([], [], marker="s", color=BLUE, markerfacecolor="white", markersize=5, lw=1.1, label="Strict S2 (acc $\\geq 0.30$, 343 models)"),
         Line2D([], [], marker="^", color=TEAL, markerfacecolor="white", markersize=5, lw=1.1, label="Expanded (928 models, 430k pairs)"),
     ]
     ax_L.legend(handles=leg_handles, loc="lower right", frameon=True, fancybox=True, edgecolor="#cbd5e1", facecolor="white", fontsize=6.2)

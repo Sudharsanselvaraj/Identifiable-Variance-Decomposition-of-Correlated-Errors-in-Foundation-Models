@@ -2,7 +2,7 @@
 
 The figures from round 2 (`results/figures/FE*.pdf`) were reviewed against the new brief and judged still too sparse in places: FE5 and FE8 are single-purpose forest plots, FE3 and FE4 show means with few cells, none shows a matrix or distribution view of how effects vary across roots x subjects or across the accuracy support of the timing contrast. This plan keeps the round-2 pipeline and tests, adds two denser redesigns, and does not touch the manuscript until they are reviewed.
 
-Reference folder re-read: `/Users/sudharsan/Downloads/reference figures ` (26 images, unchanged since the first analysis; no new pages found). Techniques adopted: row/column grids with shared scales (R03, R07), annotated matrices with tracks and margins (R01, R06, R15c), confidence-curve and distribution views (R22, R25, R26), density-coloured scatter with reference lines (R18-R21). Not adopted: radar, 3-D, rainbow maps, networks, UI screenshots.
+Reference folder re-read: the author's reference-figure folder (kept outside the repository; 26 images, unchanged since the first analysis; no new pages found). Techniques adopted: row/column grids with shared scales (R03, R07), annotated matrices with tracks and margins (R01, R06, R15c), confidence-curve and distribution views (R22, R25, R26), density-coloured scatter with reference lines (R18-R21). Not adopted: radar, 3-D, rainbow maps, networks, UI screenshots.
 
 ## Inventory: each manuscript figure -> question, source, estimand, uncertainty, encoding, justified extra analysis, redesign
 

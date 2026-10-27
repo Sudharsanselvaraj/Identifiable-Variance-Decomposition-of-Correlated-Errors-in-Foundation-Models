@@ -1,0 +1,36 @@
+{
+ "tracked_files": 1403,
+ "markdown": 260,
+ "total_bytes": 294320312,
+ "by_release_class": {
+  "needs-rights-check": 315,
+  "public-after-license": 665,
+  "internal-only": 125,
+  "exclude-by-default": 75,
+  "public-ok": 2,
+  "generated": 221
+ },
+ "by_family": {
+  "tooling": 152,
+  "root": 5,
+  "template-assets": 47,
+  "other": 2,
+  "code": 214,
+  "audit": 136,
+  "datasets": 103,
+  "docs": 92,
+  "paper": 32,
+  "paper-figures": 177,
+  "results": 142,
+  "results-figures": 210,
+  "submission": 91
+ },
+ "duplicate_groups": 150,
+ "duplicate_extra_files": 181,
+ "figure_assets_stored": 177,
+ "figure_assets_referenced": 47,
+ "figure_assets_unreferenced": 124,
+ "figure_assets_missing": [],
+ "main_tables_referenced": 3,
+ "supplement_tables_referenced": 20
+}
