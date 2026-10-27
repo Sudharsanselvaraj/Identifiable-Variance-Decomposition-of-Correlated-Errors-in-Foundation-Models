@@ -40,3 +40,6 @@ Removed from the tree on branch `chore/enforce-release-boundary`: `paper/src/` (
 
 ## 27 Oct 2026: structural cleanup (author: "complete all that now")
 Branch `chore/structural-cleanup` from `origin/main`: 15 unused figure files moved to `paper/figures/_archive/`; `docs/figure-pipeline.md` added; gitleaks history scan and legacy-code dependency review recorded in `audit/repository-cleanup/secret_scan_and_legacy_review.md`. Not done and why: figure-script consolidation and legacy-code moves (not safely verifiable without the manuscript and frozen inputs; the legacy `analysis/` package is used by current scripts); license, dataset scope, IEEE support-file rights, `CITATION.cff`, source ZIP and release tag (author decisions). History not rewritten.
+
+## 27 Oct 2026: data scope (author approved)
+Branch `chore/remove-withdrawn-and-third-party-data` from `origin/main`: removed the data files of `datasets/eval_samples/` (17 files, about 153 MB; `INVALID_DO_NOT_USE.md` kept), `datasets/eval_samples.sim/` (47 files), `datasets/kim/` (5 files) and `paper/figures/author1-3.png`. `datasets/DATA_SOURCES.csv` kept and updated. Three legacy CI tests that need `datasets/kim` now skip with a reason when it is absent; `scripts/make_exp04_tables.py` skips the withdrawn-study RunPod tables when the per-question files are absent (committed tables kept). History not rewritten.

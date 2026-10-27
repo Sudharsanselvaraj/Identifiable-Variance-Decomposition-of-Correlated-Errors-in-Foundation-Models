@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lineage_era.analysis import artifact_audit  # noqa: E402
@@ -24,18 +25,26 @@ from lineage_era.analysis import population  # noqa: E402
 from lineage_era.phase2_eval import EVAL_MANIFEST  # noqa: E402
 
 
+needs_kim = pytest.mark.skipif(
+    not (Path(__file__).resolve().parents[2] / "datasets" / "kim").exists(),
+    reason="datasets/kim (third-party data of Kim et al.) was removed from the repository on 2026-10-27; restore it from the original source to run this legacy audit",
+)
+
+
 def _audit() -> pd.DataFrame:
     df = artifact_audit.build_audit()
     assert len(df) == 47
     return df
 
 
+@needs_kim
 def test_audit_full_coverage() -> None:
     df = _audit()
     assert set(df["full_name"]) == set(EVAL_MANIFEST)
     assert df["needs_inference"].all()
 
 
+@needs_kim
 def test_audit_reuse_verdict_counts() -> None:
     df = _audit()
     assert int((df["reuse_verdict"] == "cross-check-only").sum()) == 18
@@ -54,6 +63,7 @@ def test_audit_reuse_verdict_counts() -> None:
     assert len(none_names) == 29
 
 
+@needs_kim
 def test_audit_agrees_with_population() -> None:
     """Cross-check: the 18 aggregate accuracies match the coverage gate source."""
     df = _audit()
