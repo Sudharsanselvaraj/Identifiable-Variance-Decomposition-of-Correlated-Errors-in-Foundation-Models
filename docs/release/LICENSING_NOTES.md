@@ -39,4 +39,5 @@ dates, are kept outside version control in `private/exp04_input_snapshot/`.
   They are computed statistics rather than copied records, but come from data with
   no declared licence; decide before publishing.
 - The manuscript's own licence is set by the publisher's copyright form.
+- **Data removed (27 Oct 2026).** `datasets/eval_samples/`, `datasets/eval_samples.sim/`, `datasets/kim/` and the template placeholder photos `paper/figures/author*.png` were removed from the tree (rights unresolved); they stay in git history. `datasets/DATA_SOURCES.csv` records each.
 - **Release boundary (27 Oct 2026).** The manuscript, supplement and submission package were removed from the tree; they are not part of any release until the authors approve. No licence is selected: the MIT draft is not in effect, and the IEEE support files in `paper/support/`, the root `IEEEtran.cls` and the dataset scope remain open (`audit/repository-cleanup/release_scope_and_rights_review.md`).

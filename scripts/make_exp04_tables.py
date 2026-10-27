@@ -492,6 +492,9 @@ def tab_runpod():
     leaderboard accuracy of the same repository).
     """
     import json
+    if not list((ROOT / "datasets/eval_samples").glob("*.jsonl")):
+        print("tab_runpod skipped: datasets/eval_samples/ was removed from the repository (2026-10-27); the committed paper/tables/tab_runpod*.tex are kept")
+        return
     plan = pd.read_csv(ROOT / "datasets/coverage/trait_definition.csv")
     run = pd.read_csv(ROOT / "datasets/phase2_eval_results.csv").set_index("full_name")
     lb = pd.read_csv(R / "exp04_validation/per_model.csv")
