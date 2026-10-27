@@ -1,0 +1,178 @@
+asset,in_main_tex,in_supplement_tex,generator_script_from_manifest,status
+FE1_overview.pdf,False,False,analysis/figures/fe1_overview.py,UNREFERENCED: trace dependencies before moving
+FE2_inference.pdf,False,False,analysis/figures/fe2_inference.py,UNREFERENCED: trace dependencies before moving
+FE3_distributions.pdf,False,False,analysis/figures/fe3_distributions.py,UNREFERENCED: trace dependencies before moving
+FE4_accuracy.pdf,False,True,analysis/figures/fe4_accuracy.py,referenced
+FE5_timing.pdf,False,False,analysis/figures/fe5_timing.py,UNREFERENCED: trace dependencies before moving
+FE6_heterogeneity.pdf,False,False,analysis/figures/fe6_heterogeneity.py,UNREFERENCED: trace dependencies before moving
+FE7_spec_curve.pdf,False,False,analysis/figures/fe7_spec_curve.py,UNREFERENCED: trace dependencies before moving
+FE8_influence.pdf,False,False,analysis/figures/fe8_influence.py,UNREFERENCED: trace dependencies before moving
+R6_agreement_landscape.pdf,False,False,analysis/figures/redesign/rd6_agreement.py,UNREFERENCED: trace dependencies before moving
+R6_agreement_landscape.pdf,False,False,analysis/figures/redesign/rd6_agreement.py,UNREFERENCED: trace dependencies before moving
+R6_composition.pdf,False,False,analysis/figures/redesign/rd6_composition.py,UNREFERENCED: trace dependencies before moving
+R6_composition.pdf,False,False,analysis/figures/redesign/rd6_composition.py,UNREFERENCED: trace dependencies before moving
+R6_gap_patterns.pdf,False,False,analysis/figures/redesign/rd6_gap_patterns.py,UNREFERENCED: trace dependencies before moving
+R6_gap_patterns.pdf,False,False,analysis/figures/redesign/rd6_gap_patterns.py,UNREFERENCED: trace dependencies before moving
+R6_inference.pdf,False,False,analysis/figures/redesign/rd6_inference.py,UNREFERENCED: trace dependencies before moving
+R6_inference.pdf,False,False,analysis/figures/redesign/rd6_inference.py,UNREFERENCED: trace dependencies before moving
+R6_study_design.pdf,False,False,analysis/figures/redesign/rd6_study_design.py,UNREFERENCED: trace dependencies before moving
+R6_timing_identification.pdf,False,False,analysis/figures/redesign/rd6_timing.py,UNREFERENCED: trace dependencies before moving
+R6_timing_identification.pdf,False,False,analysis/figures/redesign/rd6_timing.py,UNREFERENCED: trace dependencies before moving
+RD_A_heterogeneity_matrix.pdf,False,False,analysis/figures/redesign/rd_a_matrix.py,UNREFERENCED: trace dependencies before moving
+RD_B_timing_identification.pdf,False,False,analysis/figures/redesign/rd_b_timing.py,UNREFERENCED: trace dependencies before moving
+RD_C_agreement_landscape.pdf,False,False,analysis/figures/redesign/rd_c_landscape.py,UNREFERENCED: trace dependencies before moving
+RD_D_gap_by_accuracy.pdf,False,False,analysis/figures/redesign/rd_d_gap_by_accuracy.py,UNREFERENCED: trace dependencies before moving
+RD_E_lineage_distance.pdf,False,False,analysis/figures/redesign/rd_e_dose.py,UNREFERENCED: trace dependencies before moving
+RD_F_study_design.pdf,False,False,analysis/figures/redesign/rd_f_design.py,UNREFERENCED: trace dependencies before moving
+RD_G_dataset_composition.pdf,False,False,analysis/figures/redesign/rd_g_composition.py,UNREFERENCED: trace dependencies before moving
+RD_H_outcome_definition.pdf,False,False,analysis/figures/redesign/rd_h_definition.py,UNREFERENCED: trace dependencies before moving
+RD_I_dependence_uncertainty.pdf,False,False,analysis/figures/redesign/rd_i_inference.py,UNREFERENCED: trace dependencies before moving
+RD_J_agreement_landscape.pdf,False,False,analysis/figures/redesign/rd_j_flagship_agreement.py,UNREFERENCED: trace dependencies before moving
+RD_K_heterogeneity.pdf,False,True,analysis/figures/redesign/rd_k_heterogeneity.py,referenced
+RD_L_gap_patterns.pdf,False,False,analysis/figures/redesign/rd_l_gap_patterns.py,UNREFERENCED: trace dependencies before moving
+RD_M_timing_identification.pdf,False,False,analysis/figures/redesign/rd_m_timing_identification.py,UNREFERENCED: trace dependencies before moving
+RD_N_study_design.pdf,False,False,analysis/figures/redesign/rd_n_study_design.py,UNREFERENCED: trace dependencies before moving
+RD_O_composition.pdf,False,False,analysis/figures/redesign/rd_o_composition.py,UNREFERENCED: trace dependencies before moving
+RD_P_definition.pdf,False,True,analysis/figures/redesign/rd_p_definition.py,referenced
+RD_Q_spec_landscape.pdf,False,True,analysis/figures/redesign/rd_q_spec_landscape.py,referenced
+RD_R_inference.pdf,False,False,analysis/figures/redesign/rd_r_inference.py,UNREFERENCED: trace dependencies before moving
+RD_S_dose.pdf,False,True,analysis/figures/redesign/rd_s_dose.py,referenced
+RD_T_influence.pdf,False,True,analysis/figures/redesign/rd_t_influence.py,referenced
+author1.png,False,False,,UNREFERENCED: trace dependencies before moving
+author2.png,False,False,,UNREFERENCED: trace dependencies before moving
+author3.png,False,False,,UNREFERENCED: trace dependencies before moving
+bullet.png,False,False,,UNREFERENCED: trace dependencies before moving
+exp04_agreement_by_gap.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+exp04_forest.pdf,False,True,,referenced
+fig10_d4_stress_test.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig11_leave_one_out_clean.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig12_era_resolution_fixed.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig1_workflow_diagram.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig2_simulation_recovery_fixed.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig2a.pdf,True,False,analysis/figures/redesign/rd6_composition.py,referenced
+fig2a.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig2a_d1_bias.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig2b.pdf,True,False,analysis/figures/redesign/rd6_composition.py,referenced
+fig2b.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig2b_d2_bias.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig2c.pdf,True,False,analysis/figures/redesign/rd6_composition.py,referenced
+fig2c.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig2c_coverage.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig3_d3_detection_fixed.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig3a.pdf,True,False,analysis/figures/redesign/rd6_agreement.py,referenced
+fig3a.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig3b.pdf,True,False,analysis/figures/redesign/rd6_agreement.py,referenced
+fig3b.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig3c.pdf,True,False,analysis/figures/redesign/rd6_agreement.py,referenced
+fig3c.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig3d.pdf,True,False,analysis/figures/redesign/rd6_agreement.py,referenced
+fig3d.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig3e.pdf,True,False,analysis/figures/redesign/rd6_agreement.py,referenced
+fig3e.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig4_occupancy_heatmap.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig4a.pdf,True,False,analysis/figures/redesign/rd6_gap_patterns.py,referenced
+fig4a.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig4b.pdf,True,False,analysis/figures/redesign/rd6_gap_patterns.py,referenced
+fig4b.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig4c.pdf,False,False,analysis/figures/redesign/rd6_gap_patterns.py,UNREFERENCED: trace dependencies before moving
+fig4c.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig4d.pdf,False,False,analysis/figures/redesign/rd6_gap_patterns.py,UNREFERENCED: trace dependencies before moving
+fig4d.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig4e.pdf,False,False,analysis/figures/redesign/rd6_gap_patterns.py,UNREFERENCED: trace dependencies before moving
+fig4e.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig5a.pdf,True,False,analysis/figures/redesign/rd6_timing.py,referenced
+fig5a.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig5a_gate_audit.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig5b.pdf,False,False,analysis/figures/redesign/rd6_timing.py,UNREFERENCED: trace dependencies before moving
+fig5b.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig5b_rank_vs_population.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig5b_rank_vs_population.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig5c.pdf,True,False,analysis/figures/redesign/rd6_timing.py,referenced
+fig5c.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig5c_conditioning_vs_population.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig5c_conditioning_vs_population.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig5d.pdf,False,False,analysis/figures/redesign/rd6_timing.py,UNREFERENCED: trace dependencies before moving
+fig5d.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig5e.pdf,False,False,analysis/figures/redesign/rd6_timing.py,UNREFERENCED: trace dependencies before moving
+fig5e.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig5f.pdf,False,False,analysis/figures/redesign/rd6_timing.py,UNREFERENCED: trace dependencies before moving
+fig5f.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig6_condition_number_scatter.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig6a.pdf,False,False,analysis/figures/redesign/rd6_inference.py,UNREFERENCED: trace dependencies before moving
+fig6a.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig6b.pdf,False,False,analysis/figures/redesign/rd6_inference.py,UNREFERENCED: trace dependencies before moving
+fig6b.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig6c.pdf,False,False,analysis/figures/redesign/rd6_inference.py,UNREFERENCED: trace dependencies before moving
+fig6c.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig6d.pdf,False,False,analysis/figures/redesign/rd6_inference.py,UNREFERENCED: trace dependencies before moving
+fig6d.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig7_pass_fail_heatmap_fixed.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig8_diagnostic_estimate.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig9_accuracy_distribution.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_accuracy.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_agreement.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_controls.pdf,False,True,,referenced
+fig_dataflow.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_dataset_composition.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_dependence.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_dependence.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig_detection.pdf,False,True,,referenced
+fig_dose.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_forest_flagship.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_gate_audit.pdf,False,True,,referenced
+fig_heterogeneity.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_heterogeneity.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig_heterogeneity_v2.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_heterogeneity_v2.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig_inference.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_inference.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig_item_null.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_item_null_main.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_lineage_month_map.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_outcomes.pdf,False,True,,referenced
+fig_pipeline.pdf,True,False,,referenced
+fig_pipeline.pdf,True,False,,referenced
+fig_raw_adjusted.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_robustness_influence.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_schematic.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_spec_curve.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_spec_curve.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig_timing.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_timing.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig_timing_v2.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_timing_v2.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig_v2_agreement_surface.pdf,False,True,,referenced
+fig_v2_clustered_agreement.pdf,False,True,,referenced
+fig_v2_influence_inference.pdf,False,True,,referenced
+fig_v2_item_null.pdf,False,True,,referenced
+fig_v2_lineage_time_tree.pdf,False,True,,referenced
+fig_v2_ridgeline_gap.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_v2_sample_flow.pdf,False,True,,referenced
+fig_v2_spec_curve.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+fig_v2_spec_curve.png,False,False,,UNREFERENCED: trace dependencies before moving
+fig_v2_subject_root_heatmap.pdf,False,True,,referenced
+fig_workflow.pdf,False,False,,UNREFERENCED: trace dependencies before moving
+logo.png,False,False,,UNREFERENCED: trace dependencies before moving
+notaglinelogo.png,False,False,,UNREFERENCED: trace dependencies before moving
+precision_scaling.pdf,False,True,,referenced
+runpod_design.pdf,False,True,,referenced
+runpod_flow.pdf,False,True,,referenced
+runpod_integrity.pdf,False,True,,referenced
+v7_fig4c.pdf,True,False,analysis/figures/redesign/rd7_descriptive.py,referenced
+v7_fig4d.pdf,True,False,analysis/figures/redesign/rd7_descriptive.py,referenced
+v7_fig5b.pdf,True,False,analysis/figures/redesign/rd7_timing.py,referenced
+v7_fig5d.pdf,False,False,analysis/figures/redesign/rd7_timing.py,UNREFERENCED: trace dependencies before moving
+v7_fig6a.pdf,False,False,analysis/figures/redesign/rd7_lineage.py,UNREFERENCED: trace dependencies before moving
+v7_fig6b.pdf,True,False,analysis/figures/redesign/rd7_lineage.py,referenced
+v7_fig6c.pdf,True,False,analysis/figures/redesign/rd7_lineage.py,referenced
+v7_fig6d.pdf,True,False,analysis/figures/redesign/rd7_lineage.py,referenced
+v7_fig6e.pdf,True,False,analysis/figures/redesign/rd7_lineage.py,referenced
+v7_fig6f.pdf,False,False,analysis/figures/redesign/rd7_lineage.py,UNREFERENCED: trace dependencies before moving
+v7_fig6g.pdf,True,False,analysis/figures/redesign/rd7_lineage.py,referenced
+v8_fig5d.pdf,False,False,analysis/figures/redesign/rd8_coefplots.py,UNREFERENCED: trace dependencies before moving
+v8_fig5e.pdf,False,False,analysis/figures/redesign/rd8_resampling.py,UNREFERENCED: trace dependencies before moving
+v8_fig6a.pdf,True,False,analysis/figures/redesign/rd8_lineage_forest.py,referenced
+v8_fig6f.pdf,False,False,analysis/figures/redesign/rd8_coefplots.py,UNREFERENCED: trace dependencies before moving
+v9_fig5d.pdf,True,False,analysis/figures/redesign/rd9_remediation.py,referenced
+v9_fig5e.pdf,True,False,analysis/figures/redesign/rd9_remediation.py,referenced
+v9_fig6f.pdf,True,False,analysis/figures/redesign/rd9_remediation.py,referenced

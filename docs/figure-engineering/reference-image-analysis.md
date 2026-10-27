@@ -1,6 +1,6 @@
 # Reference image analysis
 
-Folder inspected: `/Users/sudharsan/Downloads/reference figures ` (the folder name ends with a space). It holds **26** images, not 20; all 26 were opened and are listed below under the short IDs R01-R26 (alphabetical file order). The images are inspiration for layout and technique only. No value was read from them, and none is used as data. Most come from published papers in other fields (genomics, microbiome, tabular ML, remote sensing, pharmacology); their copyright stays with the original publishers, so none is reproduced in this repository.
+Folder inspected: the author's reference-figure folder (kept outside the repository; its name ends with a space). It holds **26** images, not 20; all 26 were opened and are listed below under the short IDs R01-R26 (alphabetical file order). The images are inspiration for layout and technique only. No value was read from them, and none is used as data. Most come from published papers in other fields (genomics, microbiome, tabular ML, remote sensing, pharmacology); their copyright stays with the original publishers, so none is reproduced in this repository.
 
 ## 1. Inventory
 

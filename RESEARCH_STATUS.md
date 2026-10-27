@@ -1,6 +1,6 @@
 # Research status
 
-Last updated 2026-10-10. This page says which files in the repository are the
+Last updated 2026-10-27 (previous update 2026-10-10). This page says which files in the repository are the
 current study and which are history.
 
 ## Current study
@@ -14,7 +14,6 @@ that associated with shared declared lineage and with release timing?
 |---|---|
 | Manuscript (IEEE Access) | `paper/src/ieee_access_manuscript.tex` → `paper/build/ieee_access_manuscript.pdf` |
 | Supplement | `paper/src/supplement.tex` → `paper/build/supplement.pdf` |
-| Single-column version (other journals) | generated from the IEEE source: `master/` |
 | Analysis plan and three amendments | `docs/05_Experiments/Exp04_Leaderboard_Lineage_Era.md` (chronology: `docs/REPRODUCIBILITY_CHECKLIST.md` §5) |
 | Reproduction runbook | `docs/REPRODUCIBILITY_CHECKLIST.md` |
 | Analysis code | `src/lineage_era/ollb/` and `scripts/*exp04*`, `scripts/validation_report.py`, `scripts/download_ollb_v1.py` |
@@ -27,13 +26,15 @@ specification-dependent associations. Observational; no ensemble was tested.
 
 ## Evidence status of the results directories
 
+The full table, with the script that produces each directory, is in [`results/README.md`](results/README.md); the documentation index is [`docs/README.md`](docs/README.md).
+
 | Directory | Status |
 |---|---|
 | `results/exp04_rosters/`, `results/exp04_validation/` | sample freeze (SHA-256) and the validation manifest the analysis reads |
 | `results/pair_gate/` | simulation check run before any pair outcome (chose the per-root cap) |
 | `results/exp04_analysis/` | the 12 analyses fixed before any pair outcome was computed |
 | `results/exp04_final/` | the 12 analyses reproduced and diffed (`prereg/`), plus inference and outcome audits added after the first results |
-| `results/exp04_item_null/`, `results/pair_gate_audit/`, `results/exp04_revision2/`, `results/exp04_heterogeneity/`, `results/exp04_revision3/` (R7–R13) | post hoc (review rounds); labelled as such in the manuscript |
+| `results/exp04_item_null/`, `results/pair_gate_audit/`, `results/exp04_revision2/`, `results/exp04_heterogeneity/`, `results/exp04_revision3/` (R7–R13), `results/exp04_audit_followup/`, `results/exp04_bootstrap_unified/` | post hoc (review rounds); labelled as such in the manuscript |
 | `results/precision_gate/` | per-model precision analysis that motivates the pair-level design (Supplementary S1) |
 | `results/phase2_empirical/`, `results/design_space/` | earlier study (below); not evidence for the current one |
 
@@ -51,8 +52,9 @@ Files of the earlier study are kept as research history and carry a
 "Superseded" notice: the documents under `docs/00_Project/` to `docs/10_Population/`
 dated August 2026, `docs/CLAIM_AUDIT.md`, `docs/EVIDENCE_MATRIX.md`,
 `docs/FINAL_EVIDENCE_MATRIX.md`, `docs/EMPIRICAL_EVALUATION_VALIDITY_AUDIT.md`,
-`docs/PEER_REVIEW*.md`, the old paper in `docs/07_Paper/` and
-`paper/src/archive/`, and `master/archive/`. The code paths
+`docs/PEER_REVIEW*.md`. The earlier manuscript copies (`docs/07_Paper/`,
+`paper/src/archive/`, `master/`) were removed from the working tree on
+2026-10-27; they remain in git history and in the tag `manuscript-v1-16model`. The code paths
 `src/lineage_era/analysis/` and `src/lineage_era/phase2_*` belong to it too;
 their tests document the extraction bug and the identifiability analysis.
 

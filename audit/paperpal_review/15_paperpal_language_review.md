@@ -1,6 +1,6 @@
 # Paperpal language-suggestion review (27 Oct 2026)
 
-Report: `~/Downloads/ieee_access_manuscript (Paperpal Edit).pdf` (54 pages; Paperpal states 617 issues: 615 language suggestions, 2 technical errors).
+Report: the Paperpal report PDF (`ieee_access_manuscript (Paperpal Edit).pdf`, kept outside the repository) (54 pages; Paperpal states 617 issues: 615 language suggestions, 2 technical errors).
 
 ## Part 1: the two technical issues (verified on the rebuilt PDF)
 - Commit `988cbeb` verified (`paper/src/ieee_access_manuscript.tex`, 18 lines; submission copy and `SHA256SUMS.txt` updated).

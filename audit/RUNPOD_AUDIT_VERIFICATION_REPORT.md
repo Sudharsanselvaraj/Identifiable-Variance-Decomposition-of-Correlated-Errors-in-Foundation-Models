@@ -44,7 +44,7 @@ Scripts: `scripts/make_runpod_audit.py`. Curated inputs: `datasets/coverage/runp
 ## 6. Open items
 Author statements still without a document: why the 4 models were not run (funding), why Mistral-Small-4 used the 119B repo. Old table `tab_runpod.tex` is still generated but no longer included in S7 (its content is in the ledger).
 
-## 7. Addendum: provider audit log (`~/Downloads/audit-logs-2026-10-17.json`)
+## 7. Addendum: provider audit log (the provider audit-log export of 2026-10-17, kept outside the repository)
 Read in full and reduced by `scripts/extract_runpod_audit_log.py` to `datasets/coverage/runpod_pod_lifecycle.csv` (no e-mail, user id, API-key id or pod id kept; the raw export is not in the repo).
 - 5 pods on 4 host machines, 16 Aug 15:15 to 18 Aug 09:45 UTC. P1-P2 are set-up pods with no result commit; the 18 result commits all fall inside P3 (1), P4 (14) and P5 (3). P4 and P5 were created by migrations to different hosts, so **the earlier "one pod" wording was wrong**; the paper now says one pod at a time across three pods.
 - Network volumes 300 GB (15:15) and 321 GB (16:45), both **deleted by the provider on 1 Sep 2026**. Raw lm-eval output kept only on them is gone, which supports "not recoverable".
