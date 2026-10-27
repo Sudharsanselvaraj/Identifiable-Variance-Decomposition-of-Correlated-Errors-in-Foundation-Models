@@ -1,0 +1,30 @@
+{
+  "figure_id": "FE5_timing",
+  "script": "analysis/figures/fe5_timing.py",
+  "method": "OLS Eq.2 variants (scripts/audit_stage_e_timing.py); delete-one-root jackknife",
+  "seed": null,
+  "inputs": [
+    {
+      "path": "results/exp04_final/prereg_12.csv",
+      "sha256": "8134545ba9177fbb9114def72f290ccf3996f2bcfa684c68f268193a36024ba0"
+    },
+    {
+      "path": "results/figures/data/fe5_gap_support.csv",
+      "sha256": "f4da5f8af7b137849120b3822fea1708c34a2a88d42dece102fe89b4700842bd"
+    },
+    {
+      "path": "results/figures/data/fe5_gap0_specs.csv",
+      "sha256": "5035ea75be311549a2cf2003fb2f25b8b60b55010d42ecb2e1007ca75a30aace"
+    }
+  ],
+  "outputs": [
+    "results/figures/FE5_timing.pdf",
+    "results/figures/FE5_timing.png"
+  ],
+  "output_sha256": {
+    "pdf": "0c53442ff9c2b28c214955dac7e2cdfb734fabf00deb2c44aab7fde48d659016"
+  },
+  "git_commit": "9c57d98",
+  "created_utc": "2026-10-26T06:46:20+00:00",
+  "validation_status": "generated; not yet validated"
+}

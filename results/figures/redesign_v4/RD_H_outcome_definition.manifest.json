@@ -1,0 +1,14 @@
+{
+  "figure_id": "RD_H_outcome_definition",
+  "script": "analysis/figures/redesign/rd_h_definition.py",
+  "status": "generated; review pending",
+  "inputs": [],
+  "git_commit": "4b2887d",
+  "toy_key": "BADCABCD",
+  "toy_models": {
+    "A1": "BCBCDACA",
+    "A2": "BCBADACB",
+    "A3": "ACBCDACD",
+    "B2": "CDBCCACD"
+  }
+}

@@ -1,0 +1,41 @@
+ref,key,cited_as,source_checked,metadata_result,claim_in_manuscript_checked,status,required_correction
+1,kim2025,"Kim, Garg, Peng, Garg; ICML 2025 PMLR 267:30038-30066",proceedings.mlr.press/v267/kim25e.html; arXiv 2506.07962v1 full text,matches,"Mean agreement 0.423 (HF), 0.6 (HELM); same company +0.066, same architecture +0.076; generation covariate 0.003; newer models converging; 349 HF + 71 HELM models; no described dependence correction in v1",verified,Sentence misattributing regressions reordered; negative claim narrowed to 'arXiv v1 reports standard errors without describing a correction'
+2,dietterich2000,"LNCS 1857, 2000, pp.1-15",Crossref 10.1007/3-540-45014-9_1,"title, year, pages match; LNCS volume not shown by Crossref",general claim (agreement informative only if errors not shared): not checked against text,verified_metadata,none; volume number unchecked
+3,kuncheva2003,Mach. Learn. 51(2):181-207,Crossref 10.1023/A:1022859003006,matches,not checked against text,verified_metadata,none
+4,claude2026,"Anthropic Claude Opus 5/5.5, Sonnet 5.5 via Claude Code",URL returns HTTP 200,tool/version history is the authors' own record,n/a,not_independently_verifiable,Confirm model list against session logs (MA-05)
+5,li2025corr,"Li, Sarna, Lin; arXiv:2502.03937",arXiv abs + full text,matches (v1 6 Feb 2025),Fine-tuned image and text foundation models on classification datasets; models from same foundation model correlated: consistent,verified,none
+6,bradley2024,Bradley; arXiv:2411.01539,arXiv abs + full text,matches (3 Nov 2024),"37 LLMs, MMLU-Pro, dendrogram splits proprietary/open, Llama clusters: consistent",verified,none
+7,chen2026,Chen; arXiv:2606.27288,arXiv abs,matches (25 Jun 2026),Gain capped by all-fail rate across 67 models: consistent with abstract,verified_abstract,full text not read
+8,kuai2026,Kuai et al.; arXiv:2604.07650v2,arXiv abs + full text,"matches (v1 8 Apr 2026, v2 9 Aug 2026; 11 authors)",18 LLMs from six families; entanglement audit and verifier reweighting: consistent,verified,none
+9,goel2025,Goel et al.; ICML 2025 PMLR 267:19621-19678,proceedings.mlr.press/v267/goel25b.html (search result),matches,CAPA; mistakes more similar with capability: consistent with abstract,verified_abstract,full text not read
+10,kimd2026,D. Kim; arXiv:2607.20768,arXiv abs,matches (22 Jul 2026),'only stable predictor' stronger than abstract's 'modest residual pairwise co-failure association',verified_abstract,Wording softened in manuscript
+11,bugaud2026,Bugaud; arXiv:2603.17111,arXiv abs,matches (17 Mar 2026),VLM family correlation and family-aware aggregation: consistent,verified_abstract,none
+12,lihai2026,Li and Hai; arXiv:2607.23931,arXiv abs + full text,matches (27 Jul 2026),20 open-weight models from 10 families + 8 API; same-family association CI includes zero after capability and domain adjustment: confirmed in text,verified,none
+13,hossain2026,Hossain et al.; arXiv:2606.20959,arXiv abs + full text (v3),matches (v1 18 Jun 2026; cited without version),"Four models, three families; PTC agreement tied more to pretraining recency than lineage, 'suggestive rather than conclusive': confirmed",verified,Consider citing v3
+14,tieman2026,Tieman and Markou; arXiv:2609.03422,arXiv abs,matches (3 Sep 2026),Claim checked at title/abstract-fragment level only,verified_title,Read abstract/results to confirm 'predicts lower correlated failure'
+15,jo2026,"Jo, Garg, Raghavan; arXiv:2602.24086",arXiv abs + full text,matches (27 Feb 2026),Conclusions depend on null (with/without item difficulty) and population: confirmed,verified,Check whether a venue version exists
+16,paquin2026,Paquin and Jain; arXiv:2609.09372,arXiv abs + full text,matches (8 Sep 2026),"1,000 open-weight models, 14,042 items, redundancy 1,000 -> 869 distinct checkpoints, STEM/non-STEM structure: confirmed",verified,none
+17,laufer2025,"Laufer, Oderinwale, Kleinberg; arXiv:2508.06811",arXiv abs,matches (9 Aug 2025),"About 1.86M models, family trees: consistent",verified_abstract,none
+18,horwitz2025,"Horwitz, Shul, Hoshen; ICLR 2025",iclr.cc/virtual/2025/poster/29687; arXiv 2405.18432v2,matches,Recovers model trees from weights: consistent,verified_abstract,none
+19,wu2026dna,Wu et al.; ICLR 2026,iclr.cc/virtual/2026 (oral); arXiv 2509.24496,matches,Compact behavioural representation to infer relationships: consistent,verified_abstract,none
+20,tamura2025,Tamura et al.; arXiv:2504.19811,arXiv abs,matches (28 Apr 2025),Lineage-regularised matrix factorisation improves performance prediction: consistent,verified_abstract,Check for a published venue
+21,choi2026,Choi et al.; ICML 2026 PMLR 306:20021-20044,proceedings.mlr.press/v306/choi26e.html (search result); arXiv 2606.15821,title and venue match; page range not confirmed,Truth-score correlation from base LLMs to descendants: consistent with abstract,verified_partial,Confirm page range
+22,nikolic2025,"Nikolic, Baluta, Saxena; NeurIPS 2025",papers.nips.cc 2025; arXiv 2502.00706,matches,Black-box output similarity tests derivation: consistent,verified_abstract,none
+23,phylolm2024,"Yax, Oudeyer, Palminteri; ICLR 2025",proceedings.iclr.cc 2025,"matches; bib key says 2024, venue year 2025 (as cited)",Phylogeny from output similarity: consistent,verified_abstract,none
+24,li2026roots,Li et al.; ACL 2026 pp.9606-9625,Crossref 10.18653/v1/2026.acl-long.435,matches,Claim 'trace lineage of post-training datasets' checked at title level only,verified_metadata,Read abstract to confirm claim
+25,patterson1971,Biometrika 58(3):545-554,Crossref 10.1093/biomet/58.3.545,matches,n/a,verified_metadata,none
+26,harville1977,JASA 72(358):320-338,Crossref 10.1080/01621459.1977.10480998 (article); 10.2307/2286798 is the Rejoinder (p.339),matches the article,n/a,verified_metadata,none
+27,searle1992,"Variance Components, Wiley 1992","Crossref: Technometrics 1993 review of the book (Ghosh; Searle, Casella, McCulloch)",existence supported; publisher not independently checked,n/a,verified_partial,Check publisher/place
+28,brennan2001,"Generalizability Theory, Springer 2001",Crossref chapter DOI 10.1007/978-1-4757-3456-0_5,matches,n/a,verified_metadata,none
+29,messing2026,Messing; arXiv:2604.11581,arXiv abs,matches (13 Apr 2026),Error bars too narrow from judge/temperature/prompt variability: consistent,verified_abstract,none
+30,fafchamps2007,J. Develop. Econ. 83(2):326-350,Crossref 10.1016/j.jdeveco.2006.05.005,matches,n/a,verified_metadata,none
+31,cameron2011,J. Bus. Econ. Statist. 29(2):238-249,Crossref 10.1198/jbes.2010.07136,matches,n/a,verified_metadata,none
+32,aronow2015,Political Anal. 23(4):564-577,Crossref 10.1093/pan/mpv018,matches,n/a,verified_metadata,none
+33,efron1982,"The Jackknife, the Bootstrap and Other Resampling Plans, SIAM 1982",Crossref chapter 10.1137/1.9781611970319.ch7,matches,n/a,verified_metadata,none
+34,breiman2001,Mach. Learn. 45(1):5-32,Crossref 10.1023/A:1010933404324,matches,Used for 'ensemble gains depend on error diversity': indirect source,verified_metadata,Consider Krogh-Vedelsby or Kuncheva-Whitaker (already ref 3)
+35,kleinberg2021,"PNAS 118(22), 2021",Crossref 10.1073/pnas.2018340118,matches,n/a,verified_metadata,none
+36,bommasani2022,"NeurIPS vol 35, 2022",proceedings.neurips.cc 2022,matches,Correlated error as a risk: consistent with abstract,verified_abstract,none
+37,beeching2023,"Open LLM Leaderboard (2023-2024), HF",URL returns HTTP 200,authorship/date of the listing not independently checked,n/a,verified_partial,Cite exact snapshot/dataset revision used
+38,hendrycks2021,ICLR 2021,iclr.cc/virtual/2021/poster/2962; arXiv 2009.03300,matches,n/a,verified_metadata,none
+39,gao2021,"Gao et al., Zenodo 10.5281/zenodo.5371628",DataCite record,"DOI resolves, but record title is 'EleutherAI/lm-evaluation-harness: v0.4.13' (2026), authors Sutawika, Schoelkopf, Gao, Abbasi et al.; cited title/author list differ",Harness version actually used by the leaderboard not verified,metadata_mismatch,Author decision: cite the version/commit the leaderboard used and match the record's title and authors
+40,gema2025,NAACL 2025 pp.5069-5096,Crossref 10.18653/v1/2025.naacl-long.262,matches,n/a,verified_metadata,none

@@ -1,0 +1,37 @@
+{
+  "panel": "fig5a",
+  "script": "analysis/figures/redesign/rd6_timing.py",
+  "width_in": 3.370465972222222,
+  "height_in": 4.4,
+  "column": "single",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/figures/data/fe5_gap0_specs.csv",
+      "sha256": "5035ea75be311549a2cf2003fb2f25b8b60b55010d42ecb2e1007ca75a30aace"
+    },
+    {
+      "path": "results/exp04_revision2/revision2.csv",
+      "sha256": "15f29270fc167170b6964094a06c2c296f7af7e728b67032e059b00d82b974a6"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_b_bootstrap_primary.csv",
+      "sha256": "ca696f749cc9b12e39c201dfdc32d07361b16c156157640d46e24541ba50316c"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_b_bootstrap_primary_S2.csv",
+      "sha256": "d9a5308f759035e09206f09b7dab65c447b933fc820797c297bcc9c9248c67f2"
+    }
+  ],
+  "outputs": [
+    "paper/figures/fig5a.pdf",
+    "paper/figures/fig5a.png",
+    "paper/figures/fig5a.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

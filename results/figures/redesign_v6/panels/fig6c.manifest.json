@@ -1,0 +1,102 @@
+{
+  "panel": "fig6c",
+  "script": "analysis/figures/redesign/rd6_inference.py",
+  "width_in": 3.370465972222222,
+  "height_in": 3.0,
+  "column": "single",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [
+    [
+      "Mistral-7B-v0.1",
+      "Meta-Llama-3-8B"
+    ],
+    [
+      "Meta-Llama-3-8B",
+      "Mistral-7B-v0.2"
+    ],
+    [
+      "Meta-Llama-3-8B",
+      "Meta-Llama-3-70B"
+    ],
+    [
+      "Mistral-7B-v0.2",
+      "Meta-Llama-3-70B"
+    ],
+    [
+      "Meta-Llama-3-70B",
+      "gemma-7b"
+    ],
+    [
+      "gemma-7b",
+      "open_llama_3b"
+    ],
+    [
+      "open_llama_3b",
+      "Llama-2-7b-hf"
+    ],
+    [
+      "Llama-2-7b-hf",
+      "yayi2-30b-llama"
+    ],
+    [
+      "yayi2-30b-llama",
+      "gemma-2b"
+    ],
+    [
+      "yayi2-30b-llama",
+      "Minueza-32M-Base"
+    ],
+    [
+      "gemma-2b",
+      "Minueza-32M-Base"
+    ],
+    [
+      "gemma-2b",
+      "open_llama_3b_v2"
+    ],
+    [
+      "Minueza-32M-Base",
+      "open_llama_3b_v2"
+    ],
+    [
+      "Minueza-32M-Base",
+      "smol_llama-220M-GQA"
+    ],
+    [
+      "open_llama_3b_v2",
+      "smol_llama-220M-GQA"
+    ]
+  ],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/exp04_final/inference_audit.csv",
+      "sha256": "3180b1004ca49edb7d14d7bd51515406e3427e8a999e987db03e3fdb2c5b3ab8"
+    },
+    {
+      "path": "results/exp04_revision3/R8.csv",
+      "sha256": "eae3225357162d6082a4d3f0ba9037d1a15938be304b10c34ef11e4abd77a0ac"
+    },
+    {
+      "path": "results/exp04_heterogeneity/delete_one_root.csv",
+      "sha256": "b6c7d40337308586df813efb796c5ef9907c75861871a95dd6858e465d06765f"
+    },
+    {
+      "path": "results/figures/data/fe2_bootstrap_primary.csv",
+      "sha256": "44e6182566d080c726b39aa577734a0162094b998c7e76602030f6e04804f094"
+    },
+    {
+      "path": "results/figures/data/fe2_bootstrap_expanded.csv",
+      "sha256": "f38a7c5bca76fec0a7b83c38f3dfa6565fee70cd9c3f4077d223a767bd3761cb"
+    }
+  ],
+  "outputs": [
+    "paper/figures/fig6c.pdf",
+    "paper/figures/fig6c.png",
+    "paper/figures/fig6c.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

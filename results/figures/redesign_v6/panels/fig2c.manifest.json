@@ -1,0 +1,25 @@
+{
+  "panel": "fig2c",
+  "script": "analysis/figures/redesign/rd6_composition.py",
+  "width_in": 3.370465972222222,
+  "height_in": 2.8,
+  "column": "single",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/exp04_final/model_flow.csv",
+      "sha256": "4ab1a88b6185655ee483cfb3365a22c1b16cdc075fd8478ae0683bbbde07b362"
+    }
+  ],
+  "outputs": [
+    "paper/figures/fig2c.pdf",
+    "paper/figures/fig2c.png",
+    "paper/figures/fig2c.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

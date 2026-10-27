@@ -1,0 +1,870 @@
+                                                            What Does MMLU Actually Measure?
+                                              A Psychometric Audit of Difficulty Structure in Aggregate Benchmark
+                                                                             Scores
+
+                                                              Dana Paquin                               Riddhiman Jain
+                                                           Stanford University                   riddhimanjain15@gmail.com
+                                                        dpaquin@stanford.edu
+
+
+                                                                Abstract                         multiple-choice items across 57 subjects and re-
+                                                                                                 ports a single aggregate accuracy score, which
+                                               Although MMLU is widely adopted as a              practitioners widely read as a unified measure of
+
+
+
+
+arXiv:2609.09372v1 [math.NT] 8 Sep 2026
+                                               benchmark for calibrating general AI capa-        general capability. Whether one score psychomet-
+                                               bilities, we psychometrically demonstrate
+                                                                                                 rically captures a coherent construct is an old ques-
+                                               that its aggregate score primarily evaluates
+                                               a model’s factual retrieval capacity rather       tion: the coherence of a single ability score has
+                                               than its reasoning ability. By calibrating item   been contested since Spearman (1904) introduced
+                                               difficulty for 1,000 open-weights language        a general intelligence factor g, which Thurstone
+                                               models over 14,042 MMLU test items us-            (1938) and Carroll (1993) showed dissolves into
+                                               ing Item Response Theory, we show that            separable primary abilities under factor analysis.
+                                               evaluating both abilities via a single test       ACT-R draws the distinction that matters here, sep-
+                                               is inherently flawed. Difficulty is then re-
+                                                                                                 arating declarative knowledge, the retrieval of facts,
+                                               gressed on a deterministic, text-extractable
+                                               framework of structural complexity. Apply-
+                                                                                                 from procedural knowledge, the execution of multi-
+                                               ing a joint Wald test with subject-clustered      step logical operations (Anderson, 1983; Tulving,
+                                               covariances demonstrates that the MMLU            1972), and we operationalize it directly: Zipf Rarity
+                                               conflates fundamentally separable constructs.     and Entity Density capture a prompt’s declarative
+                                               The mapping from structural complexity to         retrieval demands, while the Weighted Symbolic
+                                               difficulty is not invariant across the bench-     Complexity Graph (WSCG) captures its sequential
+                                               mark’s STEM and non-STEM partitions.              inferential load. If MMLU items draw unequally
+                                               This finding has practical consequences. Ag-
+                                                                                                 on these processes, aggregating them into a single
+                                               gregate leaderboard ranks track non-STEM
+                                               accuracy more closely than STEM accu-             metric risks conflating separable abilities.
+                                               racy, so selecting a Top-50 model on the             There is also empirical reason to expect MMLU
+                                               aggregate for a reasoning-intensive deploy-       in particular to be retrieval-weighted. Wang et al.
+                                               ment displaces roughly 22% of the STEM-           (2024) documented that Chain-of-Thought prompt-
+                                               appropriate choices. Furthermore, when            ing fails to improve, and sometimes degrades,
+                                               controlling for the multiple-choice guessing      MMLU accuracy while yielding large gains on their
+                                               floor natively inside the response model, we
+                                                                                                 successor MMLU-Pro, concluding that MMLU is
+                                               find that higher-ability models continue to
+                                               degrade more steeply under increased reason-
+                                                                                                 “mostly knowledge-driven without requiring too
+                                               ing depth. The MMLU aggregate therefore           much reasoning.” That diagnosis was reached
+                                               weights retrieval capacity and reasoning sta-     heuristically, though. MMLU-Pro filtered on item
+                                               bility unequally, inadvertently favoring mod-     difficulty (bi ), not discrimination (ai ), which nar-
+                                               els optimized for retrieval. We release our       rows the measurement range but does not target
+                                               deterministic framework as a reproducible         items that fail to separate models, and no psycho-
+                                               auditing instrument and recommend disag-          metric test was applied to tell a “knowledge-driven”
+                                               gregated reporting.
+                                                                                                 item from a “reasoning-driven” one.
+                                                                                                    To investigate exactly what MMLU psychomet-
+                                          1    Introduction                                      rically measures, we conduct an explanatory item-
+                                                                                                 response audit of its difficulty structure. Building
+                                          The Massive Multitask Language Understanding
+                                                                                                 on the foundational application of Item Response
+                                          (MMLU) benchmark (Hendrycks et al., 2021a)
+                                                                                                 Theory (IRT) to NLP (Lalor et al., 2019), we cali-
+                                          evaluates large language models (LLMs) on 14,042
+                                                                                                 brate item difficulty and model ability with a Two-
+Parameter Logistic (2PL) model fitted to roughly         been catalogued beside near-random performance
+14 million responses from 1,000 open-weights mod-        on reasoning probes (Rogers et al., 2020). The
+els on the Open LLM Leaderboard (Beeching et al.,        strongest statement is Bowman and Dahl’s (2021),
+2023), and regress the estimated difficulties on a       that benchmarks framed as measures of general
+deterministic, text-extractable framework of five di-    ability rarely possess the construct validity such
+mensions and nine indicators. We then test whether       framing presupposes (see also Raji et al., 2021).
+that mapping is structurally invariant across do-        We present psychometric evidence corroborating
+mains. The partition we test it on comes from the        those critiques. Lalor et al. (2019) pioneered IRT
+benchmark designers’ a priori taxonomy, fixed in-        for NLP benchmarks, Rodriguez et al. (2021) built
+dependently of anything we find, and not a bound-        leaderboards on that observation and Polo et al.
+ary we drew ourselves after looking at the data, on      (2024) extended the line with tinyBenchmarks, but
+the working hypothesis that STEM items generally         all three assume unidimensionality, i.e. a single la-
+demand higher procedural reasoning while non-            tent ability θj per model, and hence cannot detect
+STEM items rely more heavily on factual retrieval.       whether that dimension conflates separable con-
+The dichotomy is imperfect, since College Biology        structs contributing non-uniformly across domains.
+(STEM) requires substantial recall whereas Formal        Exploratory multidimensional IRT (Reckase, 2009)
+Logic (non-STEM) requires inferential chaining,          recovers its factors from the response matrix and
+but it is a predefined, unbiased boundary against        interprets them post hoc, which makes the dimen-
+which homogeneity can fail.                              sions a product of the analysis rather than a hypoth-
+   MMLU’s two designer-defined partitions turn           esis the data can reject, so we fit a confirmatory
+out not to measure a single interchangeable abil-        model whose loading pattern is fixed by MMLU’s
+ity. A confirmatory two-dimensional IRT model,           own designers (Appendix C).
+in which each item loads only on the dimension its          What we are and are not testing. Our pro-
+designer-assigned subject specifies, puts the latent     cedure is a multi-group test of an explanatory
+correlation between STEM and non-STEM ability            item-difficulty model, i.e. a Linear Logistic Test
+at ρ = 0.965, strictly below unity and with no pos-      Model (Fischer, 1973) extended with an error term
+terior mass above 0.99, predicts held-out responses      and estimated separately in two groups of items
+better than the unidimensional model, and is cor-        (De Boeck and Wilson, 2004). It is the item-
+roborated by a disattenuated subscale correlation        side analogue of measurement invariance, not in-
+of 0.977 at matched test length. The mapping from        variance itself (Meredith, 1993; Vandenberg and
+text structure to item difficulty is also not the same   Lance, 2000): the respondent population is fixed,
+function in the two partitions. Only one contrast,       the groups are groups of items, and the null holds
+Entity Density, survives subject-clustered covari-       constant a regression of item parameters on item
+ances, a wild cluster bootstrap and Holm correction      covariates. The respondent-side test is separately
+over the family of nine, acting as an active con-        available to us with model families in place of ex-
+straint inside a STEM item and as a retrieval cue        aminee groups, and Appendix D reports Mantel–
+outside one. Downstream, aggregate rank tracks           Haenszel differential item functioning across archi-
+non-STEM accuracy more closely than STEM ac-             tecture families (Holland and Thayer, 1988; Dorans
+curacy, even after the partitions are equalized for      and Holland, 1993). The relevant validity is con-
+test length. We release the framework, the features      struct representation rather than nomothetic span
+and the IRT estimates so this audit can be repeated      (Embretson, 1983).
+on any benchmark whose items are text.                      Predicting item difficulty from text has precedent
+                                                         in educational measurement (Embretson and Wet-
+2   Related Work                                         zel, 1987) and in NLP (Vania et al., 2021), while
+Aggregate benchmark scores masking construct             domain-targeted evaluations such as ARC (Clark
+conflation is well documented. Bender et al. (2021)      et al., 2018) and AGIEval (Zhong et al., 2024)
+argue that knowledge-retrieval performance is no         instead construct item pools isolating particular
+evidence of inferential capacity, McCoy et al.           reasoning types. Our syntactic indicators rest on
+(2019) showed BERT-family models relying on              Dependency Locality Theory (Gibson, 1998; Dem-
+surface heuristics rather than logical inference on      berg and Keller, 2008), operationalized as Mean
+NLI benchmarks, and high GLUE scores have                Dependency Distance (Liu, 2008): since written
+English minimizes dependency length wherever           ability distribution instead. Calibrated difficulty
+grammatically possible (Temperley, 2007; Gildea        spans bi ∈ [−5.00, 7.12] (σ = 2.24) and ability
+and Jaeger, 2015), unusually long dependencies         spans θj ∈ [−2.02, 3.14] (σ = 1.03). Calibrating
+mark a departure from the baseline (cf. Levy, 2008).   two independent random cohorts of 500 models
+Finally, MMLU rankings are sensitive to semanti-       separately, the two difficulty vectors correlate at
+cally invariant perturbations such as prompt tem-      rhh = 0.9921 across all 14,042 items, a full-test re-
+plates and option ordering (Alzahrani et al., 2024;    liability of approximately 0.9960 under Spearman–
+Pezeshkpour and Hruschka, 2024; Zheng et al.,          Brown. The estimates are therefore mostly free
+2024; Mizrahi et al., 2024), so Section 5.2 mea-       of incidental measurement error from model sam-
+sures a noise floor inside our own population, and     pling, and downstream disattenuation corrections
+Appendix D refits the structural model against         are not needed.
+the 6.49% label error rate of Gema et al. (2025)
+and the contamination documented by Sainz et al.       3.2   A Priori Domain Grouping
+(2023), Golchin and Surdeanu (2024) and Deng           To prevent post hoc selection bias on observed re-
+et al. (2024).                                         sponse patterns or text features, we fix the sub-
+                                                       ject partition before any path model is estimated,
+3     Measurement Framework and                        adopting the official taxonomy of MMLU’s de-
+      Methodology                                      signers (Hendrycks et al., 2021a), which gives
+3.1    Data and Latent Parameter Calibration           ISTEM = 3,153 items across 19 subjects against
+                                                       Inon-STEM = 10,889 items across 38 subjects. It is
+We use the complete MMLU test set (I = 14,042          well established in educational psychology (New-
+items across 57 subjects) and a model population       combe et al., 2009) that mathematics and science
+of J = 1,000 open-weights models from the Hug-         learning recruit partly distinct cognitive processes
+ging Face Open LLM Leaderboard (Beeching et al.,       from verbal and social reasoning. That partition
+2023), spanning the Deepseek, Falcon, Llama,           is a union of whole subjects, and because MMLU
+Mistral, Pythia, Qwen, Solar, Yi and Mixture-          items were written in subject blocks, items within
+of-Experts families, with parameter counts from        a subject share topic, source, authoring and format,
+3.2 million to over 180 billion, so that the binary    so they are not independent observations. The ef-
+response matrix Y ∈ {0, 1}J×I yields approxi-          fective sample size is closer to 57 than to 14,042,
+mately 14 million observations. That population        and Section 4.3 accordingly treats the subject, not
+is a leaderboard rather than a designed sample and     the item, as the unit of clustering and of resampling.
+is substantially redundant, reducing to 869 distinct
+checkpoints and 50 base-family-and-size combi-         3.3   The Five-Dimension, Nine-Indicator
+nations, which is harmless for item parameters es-           Framework
+timated from a thousand models but inflates any        We operationalize item complexity as five sepa-
+quantity counted over models, so every model-level     rable dimensions extracted deterministically from
+statistic below is reported on the deduplicated pop-   the prompt text, because two items can share iden-
+ulation as well.                                       tical word counts and syntactic structures while
+   Item difficulty is estimated using the Two-         differing in logical nesting, lexical abstractness or
+Parameter Logistic model (Birnbaum, 1968; Lord         factual obscurity. Table 1 gives each indicator’s
+and Novick, 1968), P (Yji = 1 | θj , ai , bi ) =       definition and its cognitive or linguistic grounding.
+[1 + exp(−ai (θj − bi ))]−1 , where bi is the dif-     Two construction details do not reduce to a table
+ficulty of item i and ai > 0 its discrimination,       entry.
+with priors θj ∼ N (0, 1), bi ∼ N (0, 1) and ai ∼         The Weighted Symbolic Complexity Graph.
+HalfNormal(1.0). With 1,000 models per item            Dimension 1 measures how much sequential multi-
+the likelihood dominates the prior. We estimate        step reasoning an item requires, since retrieving
+by Stochastic Variational Inference in NumPyro         two facts is a different computational demand from
+and JAX, not Joint Maximum Likelihood, which           chaining them through a nested conditional and
+suffers from the incidental parameters problem         no length or readability measure separates the two.
+(Neyman and Scott, 1948): the nuisance param-          For each prompt we construct a node-weighted
+eters {θj } grow with J, and item estimates stay       directed acyclic graph Gw = (V, E, w) over the
+inconsistent as a result. SVI marginalizes over the    Stanza parse, restricting V to operational tokens
+ Indicator                           Definition
+ Dimension 1: topological reasoning load. Procedural knowledge in ACT-R
+                                                                    P (Anderson, 1983)
+ WSCG Depth (Wscg )                 Weighted longest path maxp∈P v∈p w(v) through the symbolic complexity DAG
+ WSCG Nodes (Nscg )                 Operational nodes in that DAG, i.e. distinct reasoning operations or leaves
+ Dimension 2: syntactic complexity. Dependency
+                                           Pni Locality Theory (Gibson, 1998)
+                                       1
+ Syntactic MDD (Dmdd )               ni −1   t=2 |t − h(t)| over the Stanza parse, with h(t) the head index of token t (Liu, 2008)
+ Syntactic Depth (Hsyn )            Longest leaf-to-root path in the dependency tree
+ Dimension 3: epistemological specificity. Declarative knowledge in ACT-R (Anderson, 1983)
+ Entity Density (Dner )             |EnerP |/Ntokens , named-entity tokens from SpaCy NER as a fraction of all tokens
+                                       1
+ Zipf Rarity (Rzipf )                |V |
+                                       z     w∈Vz (8.0 − Z(w)) over content words, Z the wordfreq Zipf frequency (Speer, 2022)
+
+ Dimension 4: semantic complexity. Syntax/semantics double dissociation (Berndt et al., 1996)
+ Concreteness (Cbry )              Mean of the Brysbaert et al. (2014) 1–5 norms over covered content words, higher denoting more
+                                   concrete
+ AMR Depth (Damr )                 Longest path through the BART-AMR semantic DAG (Banarescu et al., 2013), i.e. nesting with surface
+                                   syntax stripped
+ Dimension 5: adversarial logic structure. Non-monotonic inference under negation
+ Adversarial Negation (S
+                       eneg )        OLS residual, on token count, of raw negation scope counted over the dependency scope of a 59-term
+                                     trigger lexicon
+
+Table 1: Five dimensions and nine deterministic indicators of structural complexity, computed from the prompt
+stem.
+
+identified through a cognitive lexicon of 13 lexical                   fits (W (9) = 134.79), as does clamping the base-
+categories plus a symbolic-operator class. Each                        line 0.5 tier to zero. Separately, all nine indica-
+vertex carries an intrinsic weight w(v) ∈ [0.0, 5.0]                   tors compute complexity from the question stem
+on eight active tiers matching its theoretical infer-                  alone. Eight option-set covariates yield comple-
+ential friction: boolean conjunctions take w = 1.0,                    mentary predictive power without eliminating the
+causative conditionals w = 4.0 and LATEX integrals                     cross-domain contrast (Appendix B), and we re-
+w = 5.0. Edges are projected from grammatical de-                      strict the primary analysis to the stem because its
+pendency arcs and supplemented by state-tracking                       dimensions isolate theoretically grounded cogni-
+edges whenever an entity referenced in sentence                        tive demand.
+i reappears in sentence j > i. Because standard
+DAG path algorithms evaluate edge weights rather                       4     Results
+than node weights, WSCG Depth maps each tar-                           4.1     Global Path Analysis and Baselines
+get node’s weight onto its incoming edge before
+                                                                       We begin with a pooled OLS regression across all
+solving for the longest path. The weight assign-
+                                                                       14,042 items, regressing IRT difficulty
+                                                                                                          P on the nine-
+ments are heuristically motivated, a vulnerability
+                                                                       indicator framework as bi = β0 + 9k=1 βk Xki +ϵi ,
+we test directly: perturbing the tiers by ±1.0 over
+                                                                       with HC3 heteroskedasticity-consistent standard er-
+100 Monte Carlo draws, one tier at a time, leaves
+                                                                       rors (MacKinnon and White, 1985). Section 4.3 re-
+all three primary conclusions intact across all 123
+                                                                       places these with subject-clustered covariances for
+schemes tested (Appendix A). The highest tier
+                                                                       inferences that carry weight. Eight predictors reach
+(w = 5.0, for integral and nabla operators) is in-
+                                                                       significance and the omnibus test is extreme, yet
+ert here, because MMLU mathematical content is
+                                                                       the model explains only 3.57% of global variance.
+overwhelmingly ASCII. That leaves Dimension 1
+                                                                       That is not a multicollinearity artifact: variance in-
+blind to one component of STEM difficulty, a scope
+                                                                       flation factors stay in the 1.025–2.379 range. A fig-
+condition we return to in Section 6.2.
+                                                                       ure this size is nonetheless what should be expected
+   Sensitivity to prompt length and to the an-
+                                                                       here, not a sign the framework has failed. Educa-
+swer options. Because nouns occupy the low-
+                                                                       tional measurement obtains R2 in the 0.10–0.30
+est active weight tier, one might object that topo-
+                                                                       band from cognitive text features only on homoge-
+logical reasoning load is merely correlated with
+                                                                       neous item pools (Embretson and Wetzel, 1987),
+prompt length. This holds for WSCG Nodes, which
+                                                                       and MMLU is 57 of them stacked together. The
+correlates with token count at r = 0.985, but
+                                                                       framework also isolates only the structural com-
+fails for WSCG Depth (r = 0.580), and replac-
+                                                                       ponent of difficulty. Everything content-specific is
+ing both Dimension 1 indicators with their OLS
+                                                                       left on the table by design. And because 77.55%
+residuals on token count preserves the stratified
+      Predictor set           Global   STEM n-STEM        R2 gaps of this size (p = 0.08, Appendix A). Our
+      Word count             0.0059 0.0123       0.0133   structural claim therefore rests on slope contrasts,
+      + Flesch–Kincaid       0.0086 0.0289       0.0143   not on fit magnitude. We checked this: standardiz-
+      Nine indicators       0.0331 0.0732       0.0361
+      Indicators + surface 0.0383 0.0844         0.0360   ing within partitions leaves the identical five con-
+      Option-set indicators 0.0684 0.0825        0.0559   trasts surviving Holm correction.
+      Indicators + options 0.0808 0.1196         0.0713
+                                                             Entity Density (Dner ) shows the most robust di-
+      Subject identity only   0.1354   0.1246   0.1197    vergence, surviving all corrections (tCR2 = 3.41,
+      Encoder ceiling         0.1269   0.1330   0.1113
+      + subject identity      0.1596   0.1584   0.1431    pHolm = 0.011, wild cluster bootstrap p = 0.014).
+                                                          In STEM, named entities act as operational con-
+Table 2: Cross-validated R2 (5-fold mean). The ceiling    straints compounding the reasoning chain (β =
+is a ridge regression on a frozen MiniLM encoder (stem    0.140). Outside STEM the coefficient is indistin-
++ options).                                               guishable from zero (b = 0.0002), because enti-
+of items are non-STEM, the pooled coefficients are        ties there mostly supply associative context that
+dominated by that majority regime, which dilutes a        facilitates recall instead of adding computational
+signal concentrated in STEM to near-invisibility.         load. Over their shared range the STEM relation-
+   The relevant question is what that figure should       ship rises monotonically while the non-STEM fit
+be compared against, and Table 2 answers it in two        traces a non-monotone curve (Appendix B). Syn-
+ways. Sheer length predicts difficulty weakly and         tactic MDD (Dmdd ) shows a similar split: a strong
+a readability index adds a little more, chiefly in        positive coefficient in STEM (b = 0.3694), near-
+STEM. Against that baseline the framework cap-            zero outside it (b = 0.0146), clearing clustered
+tures 3.8× the cross-validated variance globally          inference (tCR2 = 2.68, bootstrap p = 0.015)
+and 2.5× in STEM, significantly in every partition        though not Holm correction. Dependency Local-
+(globally F (9, 14029) = 51.15, p = 6.4 × 10−92 ).        ity Theory’s processing-cost predictions hold for
+The second comparison is a dense sentence encoder         procedural computation, in other words, but not
+reading the whole item, which estimates the ceil-         for factual recall. Lexical Concreteness (Cbry ) re-
+ing on text-predictable difficulty. That ceiling is       verses sign across the boundary (ZHC3 = −4.94),
+itself low, at 0.1269 pooled and 0.1330 in STEM:          but that reversal does not survive subject cluster-
+most MMLU item difficulty simply is not recov-            ing (tCR2 = −1.93), and a restricted cubic spline
+erable from item text, by any method. Measured            shows the non-STEM relationship to be signifi-
+against it, the nine indicators recover 56.5% of text-    cantly non-linear (Appendix B). Four indicators do
+predictable difficulty in STEM and 32.6% outside          not differ under any estimator. Across the full set,
+it, and the option-set indicators take the STEM           five contrasts clear Holm correction under HC3,
+figure to 89.9%. Subject identity alone reaches           two under CR1, one under the bootstrap: the bifur-
+0.1354 pooled. A good deal of what an encoder             cation is specific, not global.
+knows about an item, in other words, is really just          Individual subject-level fits are descriptive only,
+which subject it came from, whereas the nine indi-        since nine predictors on 100-item pools give an
+cators carry no subject label at all. The framework       11:1 observation-to-parameter ratio and severe in-
+against the ceiling is therefore the comparison that      sample optimism, and partition-level effect sizes
+matters.                                                  are small (Cohen’s q = 0.0918, CI [0.052, 0.136],
+                                                          Cohen, 1988). The supportable claim is therefore
+4.2   Domain-Stratified Bifurcation                       not that domains differ in how much variance struc-
+To recover the signal suppressed by pooling, we           ture explains, but in which structural features do
+estimate separate OLS regressions on each par-            the explaining.
+tition (Table 3). Structural complexity explains          4.3   Testing Structural Homogeneity
+roughly twice the cross-validated difficulty vari-
+ance in STEM (0.0732) as outside it (0.0361), a           We now test whether the coefficient differences in
+ratio robust to the outcome’s scale, since in logit-      Table 3 constitute a significant violation of struc-
+squared units the indicators account for 2.46×            tural homogeneity, regressing difficulty on the nine
+more variance in STEM (bootstrap CI [1.80, 3.36]).        indicators, a STEM dummy and their interactions,
+However, because MMLU is clustered by subject,            where homogeneity is the null that all nine in-
+arbitrary 19-subject groupings routinely produce          teraction terms are zero. Assuming item inde-
+                                         Pooled       STEM            non-STEM              Contrast
+          Complexity Indicator                b        b        β        b       β   ZHC3     tCR2     pboot
+          WSCG Depth (Wscg )             0.0696∗∗∗  0.0602  0.073  0.0620  0.115 −0.08 −0.05    1.00
+          WSCG Nodes (Nscg )             −0.0023∗   0.0189  0.088 −0.0007 −0.010  2.93  1.76    0.46
+          Syntactic MDD (Dmdd )          0.1654∗∗∗  0.3694  0.102  0.0146  0.004  4.05  2.68    0.12
+          Syntactic Depth (Hsyn )           0.0027 −0.0584 −0.037  0.0130  0.012 −1.81 −1.28    0.84
+          Zipf Rarity (Rzipf )             0.0971∗  0.2523  0.047 −0.0521 −0.010  2.90  1.85    0.46
+          Entity Density (Dner )         0.0108∗∗∗  0.0356  0.140  0.0002  0.001  7.03  3.41 0.014†
+          Concreteness (Cbry )           0.4127∗∗∗ −0.1642 −0.021  0.5883  0.078 −4.94 −1.93    0.46
+          AMR Depth (Damr )              0.0516∗∗∗  0.0523  0.035  0.0608  0.055 −0.28 −0.14    1.00
+          Adversarial Negation (Seneg ) −0.0232∗∗∗ −0.0343 −0.033 −0.0177 −0.038 −0.84 −0.82    1.00
+
+Table 3: OLS path coefficients for item difficulty (b: unstandardized; β: within-partition standardized). Contrasts
+test cross-domain homogeneity under progressively stricter assumptions: independent items (ZHC3 ), 57-subject
+cluster-robust covariances (tCR2 ), and a 9,999-replicate wild cluster bootstrap with Holm correction (pboot , with †
+marking the sole survivor). ∗∗∗ p < 0.001, ∗ p < 0.05.
+
+pendence, the HC3 Wald test decisively rejects               likelihood-ratio statistic still clears its block null
+it (W (9) = 138.36, p = 2.3 × 10−25 ). We ex-                (p = 0.049). Whether structural complexity pre-
+clude the intercept interaction (W (10) = 375.76),           dicts difficulty better in STEM is therefore sen-
+which reflects a baseline difficulty shift rather than       sitive to cluster structure, but whether it predicts
+a mapping difference.                                        difficulty differently is robust. Independent of these
+   Because MMLU items are clustered within 57                standard errors, the confirmatory two-dimensional
+subjects, HC3 covariances underestimate stan-                IRT model (Appendix C) yields a latent correlation
+dard errors (Liang and Zeger, 1986). The Bell–               of ρ = 0.965 with no posterior mass above 0.99,
+McCaffrey CR2 correction (Bell and McCaffrey,                improves held-out prediction by +243.6 nats on
+2002) inflates slope standard errors by a median fac-        5% masked response cells (paired z = 8.2), and is
+tor of 1.65, reducing the joint statistic to W (9) =         corroborated by a model-free matched-length sub-
+28.21 (p = 8.8 × 10−4 , and W (9) = 33.13,                   scale correlation of 0.977 over 200 random splits
+p = 1.3 × 10−4 under CR1), which still rejects               ([0.974, 0.980]), with no replicate reaching unity.
+against χ29 . Because 57 is a small number of clus-             Structural homogeneity is therefore rejected:
+ters we further apply a wild cluster bootstrap with          the mapping from text-level complexity to IRT-
+the null imposed (Cameron et al., 2008), which               estimated difficulty is not constant across parti-
+yields an anti-conservative reference distribution           tions, an item-side analogue to measurement non-
+(95th percentile 34.7 against nominal 16.9) and              equivalence (Meredith, 1993). This licenses claims
+renders the joint test marginal (p = 0.060). Since a         about which structural properties carry difficulty in
+9-degree-of-freedom test dilutes power across con-           each domain, not that one domain affords more pre-
+trasts already shown to be null, bootstrapping one           dictable difficulty overall. The conclusion survives
+contrast at a time proves decisive for Entity Den-           a Rasch refit (Appendix A), holds on each predic-
+sity (pHolm = 0.014) and suggestive for Syntactic            tor’s common support controlling for option-set in-
+MDD (p = 0.015 uncorrected). We report the                   dicators (Appendix B), and subsists after removing
+nested likelihood ratio test (Λ(11) = 454.86) for            every item flagged as erroneous by MMLU-Redux
+comparability with the invariance literature (Kline,         (Appendix D).
+2016; Wilks, 1938) but rely on the resampling tests,
+since the residuals exhibit significant skew (1.37)          5 Consequences for Leaderboard Validity
+and heteroskedasticity (Breusch–Pagan 130.70).               If the complexity-to-difficulty mapping differs
+   Permutation tests confirm the necessity of                structurally across domains, the interpretation of
+cluster-aware inference. An item-level permuta-              the aggregate as a unified ability measure is un-
+tion of the STEM label yields a maximum R2 gap               dermined. Because 77.55% of the items are non-
+of 0.0315, below the observed 0.0412 (p < 10−4 ),            STEM, the aggregate is arithmetically weighted to-
+but that null ignores between-subject heterogene-            ward non-STEM performance to begin with. What
+ity: permuting whole 19-subject blocks widens                turns that weighting from a counting artifact into
+it by a factor of 3.2 and renders the gap non-               a measurement asymmetry is the non-invariance
+significant (p = 0.08), while the slope-sensitive            established in Section 4.3. The next two subsec-
+tions work through what that asymmetry costs in          5.2    Consequences for Downstream Model
+practice.                                                       Selection
+
+5.1   Reasoning Stability                                In construct validity terms (Cronbach and Meehl,
+                                                         1955; Messick, 1989), the MMLU aggregate con-
+A Reasoning Sensitivity Coefficient (βsj ) can be es-    flates Retrieval Capacity and Reasoning Stability,
+timated per model by logistic regression of binary       weighting the former more heavily, and practi-
+accuracy on WSCG Depth. Restricted to STEM               cally this affects rank stability. Weighted Kendall’s
+and fitted in log-odds space, βsj correlates with        τ (Shieh, 1998; Vigna, 2015), which prioritizes
+latent ability at r = −0.772 across all 1,000 mod-       frontier rank agreement, is higher for non-STEM
+els, and at −0.512 and −0.397 once the bottom            (τw = 0.9887) than for STEM (0.9634). Sub-
+quartile and bottom half are excluded, suggesting        sampling non-STEM to STEM’s 3,153 items over
+that higher-ability models degrade more steeply          200 draws halves the gap to a matched 0.9756 (CI
+as reasoning depth increases. That two-stage esti-       [0.9633, 0.9827]), and the STEM value sits below
+mate turns out to be severely confounded, though.        194 of these 200 draws (p = 0.035), confirming a
+Success probability is bounded at c = 0.25, so           real, though reduced, one-sided asymmetry.
+empirical log-odds are mechanically compressed              The asymmetry manifests directly in model se-
+for weaker models, and their slopes flatten rela-        lection. Of the Top 50 aggregate models, 92%
+tive to stronger models’ even if no true ability-by-     retain their status on non-STEM but only 78% do
+complexity interaction exists at all. Simulating         so on STEM, and for the Top 10 retention is 100%
+response matrices from a 3PL model (c = 0.25)            against 80%, so relying on the aggregate leader-
+fitted to the STEM submatrix and passing them            board for a STEM-focused application carries a
+through the identical procedure isolates that geo-       22% displacement rate (bootstrap CI [16%, 28%]).
+metric artifact: the generative null yields correla-     This displacement is largely driven by the smaller
+tions of −0.899, −0.355 and −0.119 across the            STEM item sample, since a size-matched random-
+three samples, accounting for 116%, 69% and 30%          item null yields 14.4% (p = 0.086) and a subject-
+of the observed values while preserving construct        block matched null 22.4% (p = 0.61). Deduplicat-
+consistency (Figure 1), its abilities and difficulties   ing to the 869 base models raises it to 28.8%. We
+correlating at 0.907 and 0.892 with the 2PL base-        treat the 22% figure as a quantified cost to practi-
+line.                                                    tioners, not as independent evidence for construct
+    To handle the guessing floor natively and avoid      separation on its own. For an empirical noise floor
+interpreting two-stage residuals, we replace this        (Alzahrani et al., 2024): seven duplicate checkpoint
+procedure by estimating the interaction directly         pairs agreeing within 0.1% aggregate accuracy still
+inside the response model,                               disagree by a median of 1 aggregate and 3 STEM
+                                                         ranks (maxima 11 and 23), which puts shifts be-
+       ηji = ai (θj − bi ) + (γ0 + γ1 θj )Wi ,
+                                                         low roughly ten places in the range of ordinary
+with P (Yji = 1) = c + (1 − c)σ(ηji ), c = 0.25          noise. That noise is not one-directional, at least.
+and Wi standardized, so that γ1 captures the inter-      Standardizing both abilities of the two-dimensional
+action as a native parameter. Structural complexity      model, the θSTEM − θnon-STEM gap has a standard
+depresses success at mean ability (γ0 = −0.300,          deviation of 0.19, and while 83.5% of models sit
+CI [−0.326, −0.272]), and the interaction remains        within 0.25σ of the identity line, the positive tail is
+negative but highly modest, at γ1 = −0.086 logits        systematic and belongs to reasoning-tuned models
+per standard deviation of WSCG Depth per unit            such as Qwen2-72B (+0.88). The aggregate sum-
+of ability (CI [−0.093, −0.079]). Higher-ability         marizes the general population adequately while
+models do degrade more steeply under increased           being unrepresentative of a minority optimized for
+reasoning depth. The true effect, though, is much        procedural reasoning.
+smaller than the naive correlation implies. Read
+                                                         6     Discussion
+the sign and magnitude of the point estimate as
+the takeaway rather than the interval itself, since      6.1    Implications for Benchmark Design
+mean-field posteriors understate spread. The effect,     The heuristic reforms of MMLU-Pro (Wang et al.,
+also, is estimated strictly on the STEM partition.       2024) are useful but theoretically insufficient, since
+                                                         filtering by difficulty or discrimination removes
+                                          (a) All 1,000 models                                    (b) Above the ability median, θj ¸ -0.072
+                                     5                           Mixtral Soup
+                                                                                                   Observed r = -0.397                     Observed
+                                                                                                   Null r = -0.120                         3PL null   0.8
+
+
+
+
+                                                                                                                                                            Empirical MMLU Overall Accuracy
+                                                                                                   Residual -0.276
+                                                                                                   N = 500
+
+
+
+
+      Reasoning Sensitivity Slope
+                                                                   OpenBuddy Mixtral
+                                                                                                                                                      0.7
+                                     0
+
+                                                                                                                                                      0.6
+                                                                     SOLAR-10.7B
+                                     -5
+                                                                                                                                                      0.5
+
+
+
+             (βsj, ×10¡2)
+                                                                                Qwen2-72B
+
+
+
+                                                                                                                                                      0.4
+                                    -10
+                                           Observed r = -0.772
+                                           Null r = -0.899                                                                                            0.3
+                                           Residual +0.127
+                                    -15    N = 1,000
+                                                                                                                                                      0.2
+                                             -3.0         -1.5        0.0          1.5      3.0    0.0       0.6         1.2   1.8   2.4       3.0
+
+                                                                            Model Latent Ability (θj, standardised)
+
+
+Figure 1: Reasoning sensitivity slopes (βsj ) against latent ability (θj ): (a) all 1,000 models, (b) the upper-ability
+half. Filled/solid: observed. Open/dashed: 3PL nulls without ability-by-complexity interaction.
+
+uninformative items and leaves the non-invariance                                                    Statistical and methodological bounds. Sev-
+of the mapping untouched, whereas our determin-                                                   eral findings are marginal against their strictest
+istic framework supplies the missing structural                                                   respective controls: the between-domain R2 gap
+audit without the stochastic variance and API-                                                    against a subject-block permutation (p = 0.08), the
+dependence of LLM-as-annotator methods (Gilardi                                                   Top-50 displacement rate against a size-matched
+et al., 2023). We recommend that future bench-                                                    control (p = 0.09), and the joint homogeneity test
+marks report distinct retrieval and reasoning ca-                                                 under a wild cluster bootstrap (p = 0.060). We
+pacity indices alongside aggregate scores. Unlike                                                 adjust for effective sample size by modeling 57
+category subscores, these are computable a priori                                                 subject clusters, not 14,042 items, and 50 base-
+from item text before any model is evaluated, are                                                 model families, not 1,000 checkpoints. Individual
+explanatory in distinguishing whether a domain is                                                 subject-level inferences end up underpowered as a
+difficult because it demands deep inference or be-                                                result. The confounds we control explicitly, namely
+cause it presupposes rare facts, and are independent                                              prompt length, answer-option structure, label er-
+of designer taxonomies, which routinely misalign                                                  ror and pretraining contamination (Appendices B
+with structural reality: MMLU’s Business Ethics                                                   and D), are bounded by this, not eliminated. The
+and High School Macroeconomics are highly struc-                                                  ideal specification would be a fully explanatory IRT
+turally sensitive, yet labeled non-STEM. Applying                                                 model propagating difficulty uncertainty into the
+the framework to MMLU-Pro will test whether its                                                   domain contrast while natively absorbing subject
+construction resolves structural heterogeneity or                                                 clustering. We were unable to make that model
+merely displaces it upward.                                                                       identify, and Appendix C documents the attempt as
+                                                                                                  a formal negative result.
+6.2   Limitations                                                                                    Construct invariance limits. The rejection of
+Variance explained and scope. As the dense en-                                                    structural homogeneity is an item-side phenomenon
+coder ceiling establishes (Section 4.1), structural                                               and does not formally license person-side measure-
+complexity is a significant but not dominant de-                                                  ment non-equivalence (Meredith, 1993). Our de-
+terminant of difficulty. Our instrument reads text                                                sign does not strictly prove a single latent θ incom-
+only. Because MMLU’s mathematical content is                                                      parable across models. Mantel–Haenszel tests do
+overwhelmingly ASCII, the top symbolic weight                                                     reveal differential item functioning (Appendix D),
+tier stays inert, and Zipf rarity falls back to the pop-                                          but that is a supplementary finding rather than a
+ulation mean for items with no scorable content                                                   corollary of the structural mapping shift.
+words. That leaves the instrument weakest exactly
+where the abstract STEM signal is strongest. This                                                 7      Conclusion
+evaluation also targets open-weights models, and                                                  IRT calibration, multi-group analysis and confir-
+whether these sensitivities extend to closed frontier                                             matory two-dimensional IRT applied to 14 million
+models remains open.                                                                              response observations from 1,000 language mod-
+els demonstrate that MMLU’s partitions do not              Knight, Philipp Koehn, Martha Palmer, and
+measure a single interchangeable ability: the la-          Nathan Schneider. 2013. Abstract meaning rep-
+tent correlation between STEM and non-STEM                 resentation for sembanking. In Proceedings of
+ability is strictly below unity at ρ = 0.965, the          the 7th Linguistic Annotation Workshop and In-
+disattenuated subscale correlation at matched test         teroperability with Discourse, pages 178–186.
+length is 0.977, and the two-dimensional model im-
+proves held-out prediction. Crucially, the mapping       Edward Beeching, Clémentine Fourrier, Nathan
+from text structure to item difficulty is structurally     Habib, Sheon Han, Nathan Lambert, Nazneen
+non-invariant across partitions, a rejection holding       Rajani, Omar Sanseviero, Lewis Tunstall, and
+under item-level inference (W (9) = 138.36) and            Thomas Wolf. 2023. Open LLM leaderboard.
+subject-clustered covariances (W (9) = 28.21 un-           Hugging Face.
+der CR2), and the divergence is most absolute for        Robert M. Bell and Daniel F. McCaffrey. 2002.
+named entity density, which acts as an operational         Bias reduction in standard errors for linear
+constraint compounding computational load in               regression with multi-stage samples. Survey
+STEM items but as an associative retrieval cue else-       Methodology, 28(2):169–181.
+where. The heterogeneity carries downstream con-
+sequences: Top-50 aggregate selection displaces          Emily M. Bender, Timnit Gebru, Angelina
+22% of STEM-appropriate choices, and once the             McMillan-Major, and Shmargaret Shmitchell.
+guessing floor is controlled natively, higher-ability     2021. On the dangers of stochastic parrots: Can
+models degrade more steeply under procedural rea-         language models be too big? In Proceedings of
+soning depth (γ1 = −0.086). Because the MMLU              the 2021 ACM Conference on Fairness, Account-
+aggregate weights declarative retrieval capacity          ability, and Transparency (FAccT ’21), pages
+over procedural reasoning stability, it inherently        610–623, New York, NY, USA. Association for
+favors models optimized for retrieval. We release         Computing Machinery.
+the framework so that future benchmarks can be
+structurally audited before they are adopted as uni-     Rita Sloan Berndt, Charlotte C. Mitchum, and
+fied capability measures.                                  Anne N. Haendiges. 1996. Comprehension of
+                                                           reversible sentences in “agrammatism”: A meta-
+                                                           analysis. Cognition, 58(3):289–308.
+References
+                                                         Allan Birnbaum. 1968. Some latent trait models
+Norah Alzahrani, Hisham Abdullah Alyahya,                  and their use in inferring an examinee’s ability.
+ Yazeed Alnumay, Sultan AlRashed, Shaykhah                 In Frederic M. Lord and Melvin R. Novick, edi-
+ Alsubaie, Yousef Almushayqih, Faisal Mirza,               tors, Statistical Theories of Mental Test Scores,
+  Nouf Alotaibi, Nora Al-Twairesh, Areeb Alow-             pages 397–479. Addison-Wesley, Reading, MA.
+  isheq, M. Saiful Bari, and Haidar Khan. 2024.
+ When benchmarks are targets: Revealing the              Samuel R. Bowman and George Dahl. 2021. What
+  sensitivity of large language model leaderboards.        will it take to fix benchmarking in natural lan-
+  In Proceedings of the 62nd Annual Meeting of             guage understanding? In Proceedings of the
+  the Association for Computational Linguistics            2021 Conference of the North American Chap-
+ (Volume 1: Long Papers), pages 13787–13805.               ter of the Association for Computational Lin-
+                                                           guistics: Human Language Technologies, pages
+John R. Anderson. 1983. The Architecture of Cog-           4843–4855.
+  nition. Harvard University Press, Cambridge,
+  MA.                                                    Trevor S. Breusch and Adrian R. Pagan. 1979. A
+                                                           simple test for heteroscedasticity and random
+Michael A. Babyak. 2004. What you see may not              coefficient variation. Econometrica, 47(5):1287–
+ be what you get: A brief, nontechnical intro-             1294.
+ duction to overfitting in regression-type models.
+ Psychosomatic Medicine, 66(3):411–421.                  Marc Brysbaert, Amy Beth Warriner, and Victor
+                                                          Kuperman. 2014. Concreteness ratings for 40
+Laura Banarescu, Claire Bonial, Shu Cai, Madalina         thousand generally known English word lemmas.
+  Georgescu, Kira Griffitt, Ulf Hermjakob, Kevin          Behavior Research Methods, 46(3):904–911.
+A. Colin Cameron, Jonah B. Gelbach, and Dou-           Susan E. Embretson. 1983. Construct validity:
+  glas L. Miller. 2008. Bootstrap-based improve-         Construct representation versus nomothetic span.
+  ments for inference with clustered errors. The         Psychological Bulletin, 93(1):179–197.
+  Review of Economics and Statistics, 90(3):414–
+                                                       Susan E. Embretson and C. Douglas Wetzel. 1987.
+  427.
+                                                         Component latent trait models for paragraph
+John B. Carroll. 1993. Human Cognitive Abilities:        comprehension tests. Applied Psychological
+  A Survey of Factor-Analytic Studies. Cambridge         Measurement, 11(2):175–193.
+  University Press, Cambridge, UK.
+                                                       Gerhard H. Fischer. 1973. The linear logistic test
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar          model as an instrument in educational research.
+  Khot, Ashish Sabharwal, Carissa Schoenick, and        Acta Psychologica, 37(6):359–374.
+  Oyvind Tafjord. 2018. Think you have solved
+                                                       Aryo Pradipta Gema, Joshua Ong Jun Leang, Gi-
+  question answering? try ARC, the AI2 reasoning
+                                                         won Hong, Alessio Devoto, Alberto Carlo Maria
+  challenge. ArXiv:1803.05457.
+                                                         Mancino, Rohit Saxena, Xuanli He, Yu Zhao, Xi-
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavar-             aotang Du, Mohammad Reza Ghasemi Madani,
+  ian, Mark Chen, Heewoo Jun, Lukasz Kaiser,             Claire Barale, Robert McHardy, Joshua Harris,
+  Matthias Plappert, Jerry Tworek, Jacob Hilton,         Jean Kaddour, Emile van Krieken, and Pasquale
+  Reiichiro Nakano, Christopher Hesse, and               Minervini. 2025. Are we done with MMLU?
+  John Schulman. 2021. Training verifiers to             In Proceedings of the 2025 Conference of the
+  solve math word problems. arXiv preprint               Nations of the Americas Chapter of the Associa-
+  arXiv:2110.14168.                                      tion for Computational Linguistics: Human Lan-
+                                                         guage Technologies (Volume 1: Long Papers),
+Jacob Cohen. 1988. Statistical Power Analysis for
+                                                         pages 5069–5096.
+  the Behavioral Sciences, 2nd edition. Lawrence
+  Erlbaum Associates, Hillsdale, NJ.                   Edward Gibson. 1998. Linguistic complexity: Lo-
+                                                         cality of syntactic dependencies. Cognition,
+Lee J. Cronbach and Paul E. Meehl. 1955. Con-
+                                                         68(1):1–76.
+  struct validity in psychological tests. Psycholog-
+  ical Bulletin, 52(4):281–302.                        Fabrizio Gilardi, Meysam Alizadeh, and Maël
+                                                         Kubli. 2023. ChatGPT outperforms crowd
+Paul De Boeck and Mark Wilson. 2004. Explana-
+                                                         workers for text-annotation tasks. Proceed-
+  tory Item Response Models: A Generalized Lin-
+                                                         ings of the National Academy of Sciences,
+  ear and Nonlinear Approach. Springer, New
+                                                         120(30):e2305016120.
+  York.
+                                                       Daniel Gildea and T. Florian Jaeger. 2015. Hu-
+Vera Demberg and Frank Keller. 2008. Data from
+                                                         man languages order information efficiently.
+  eye-tracking corpora as evidence for theories
+                                                         ArXiv:1510.02823.
+  of syntactic processing complexity. Cognition,
+  109(2):193–210.                                      Shahriar Golchin and Mihai Surdeanu. 2024. Time
+                                                         travel in LLMs: Tracing data contamination in
+Chunyuan Deng, Yilun Zhao, Xiangru Tang, Mark
+                                                         large language models. In The Twelfth Interna-
+  Gerstein, and Arman Cohan. 2024. Investigating
+                                                         tional Conference on Learning Representations.
+  data contamination in modern benchmarks for
+  large language models. In Proceedings of the         Frank E. Harrell. 2015. Regression Modeling
+  2024 Conference of the North American Chapter          Strategies: With Applications to Linear Models,
+  of the Association for Computational Linguistics:      Logistic and Ordinal Regression, and Survival
+  Human Language Technologies (Volume 1: Long            Analysis, 2nd edition. Springer.
+  Papers), pages 8706–8719.
+                                                       Dan Hendrycks, Collin Burns, Steven Basart, Andy
+Neil J. Dorans and Paul W. Holland. 1993. DIF            Zou, Mantas Mazeika, Dawn Song, and Jacob
+  detection and description: Mantel–Haenszel and         Steinhardt. 2021a. Measuring massive multi-
+  standardization. In Paul W. Holland and Howard         task language understanding. In Proceedings of
+ Wainer, editors, Differential Item Functioning,         the 9th International Conference on Learning
+  pages 35–66. Lawrence Erlbaum Associates.              Representations (ICLR 2021).
+Dan Hendrycks, Collin Burns, Saurav Kadavath,           William Meredith. 1993. Measurement invariance,
+  Akul Arora, Steven Basart, Eric Tang, Dawn             factor analysis and factorial invariance. Psy-
+  Song, and Jacob Steinhardt. 2021b. Measuring           chometrika, 58(4):525–543.
+  mathematical problem solving with the MATH
+  dataset. In Proceedings of the Neural Informa-        Samuel Messick. 1989. Validity. In Robert L.
+  tion Processing Systems Track on Datasets and           Linn, editor, Educational Measurement, 3rd edi-
+  Benchmarks.                                             tion, pages 13–103. American Council on Edu-
+                                                          cation/Macmillan, New York, NY.
+Paul W. Holland and Dorothy T. Thayer. 1988.
+  Differential item performance and the Mantel–         Moran Mizrahi, Guy Kaplan, Dan Malkin, Rotem
+  Haenszel procedure. In Howard Wainer and               Dror, Dafna Shahaf, and Gabriel Stanovsky.
+  Henry I. Braun, editors, Test Validity, pages 129–     2024. State of what art? a call for multi-prompt
+  145. Lawrence Erlbaum Associates.                      LLM evaluation. Transactions of the Associa-
+                                                         tion for Computational Linguistics, 12:933–949.
+Rex B. Kline. 2016. Principles and Practice of
+  Structural Equation Modeling, 4th edition. Guil-      Nora S. Newcombe, Nalini Ambady, Jacquelynne
+  ford Publications, New York, NY.                        Eccles, Louis Gomez, David Klahr, Marcia Linn,
+                                                          Kevin Miller, and Kelly Mix. 2009. Psychol-
+John P. Lalor, Hao Wu, and Hong Yu. 2019. Learn-          ogy’s role in mathematics and science education.
+  ing latent parameters without human response           American Psychologist, 64(6):538–550.
+  patterns: Item response theory with artificial
+  crowds. In Proceedings of the 2019 Conference         Jerzy Neyman and Elizabeth L. Scott. 1948. Con-
+  on Empirical Methods in Natural Language Pro-           sistent estimates based on partially consistent
+  cessing and the 9th International Joint Confer-         observations. Econometrica, 16(1):1–32.
+  ence on Natural Language Processing (EMNLP-           Pouya Pezeshkpour and Estevam Hruschka. 2024.
+  IJCNLP), pages 4249–4259, Hong Kong, China.             Large language models sensitivity to the order
+Roger Levy. 2008. Expectation-based syntactic             of options in multiple-choice questions. In Find-
+  comprehension. Cognition, 106(3):1126–1177.             ings of the Association for Computational Lin-
+                                                          guistics: NAACL 2024, pages 2006–2017.
+Kung-Yee Liang and Scott L. Zeger. 1986. Lon-
+  gitudinal data analysis using generalized linear      Felipe Maia Polo, Lucas Weber, Leshem Choshen,
+  models. Biometrika, 73(1):13–22.                        Yuekai Sun, Gongjun Xu, and Mikhail
+                                                          Yurochkin. 2024. tinyBenchmarks: Evaluating
+Haitao Liu. 2008. Dependency distance as a metric         LLMs with fewer examples. In Proceedings of
+  of language comprehension difficulty. Journal           the 41st International Conference on Machine
+  of Cognitive Science, 9(2):159–191.                     Learning (ICML 2024).
+
+Frederic M. Lord and Melvin R. Novick. 1968. Sta-       Inioluwa Deborah Raji, Emily M. Bender, Amanda-
+  tistical Theories of Mental Test Scores. Addison-        lynne Paullada, Emily Denton, and Alex Hanna.
+  Wesley, Reading, MA.                                     2021. AI and the everything in the whole wide
+                                                           world benchmark. In Proceedings of the 35th
+James G. MacKinnon and Halbert White. 1985.                Conference on Neural Information Processing
+  Some heteroskedasticity-consistent covariance            Systems (NeurIPS 2021), Track on Datasets and
+  matrix estimators with improved finite sample            Benchmarks.
+  properties. Journal of Econometrics, 29(3):305–
+  325.                                                  Georg Rasch. 1960. Probabilistic models for some
+                                                          intelligence and attainment tests. Danish Insti-
+R. Thomas McCoy, Ellie Pavlick, and Tal Linzen.           tute for Educational Research, Copenhagen.
+  2019. Right for the wrong reasons: Diagnosing
+  syntactic heuristics in natural language inference.   Mark D. Reckase. 2009. Multidimensional Item
+  In Proceedings of the 57th Annual Meeting of           Response Theory. Springer, New York, NY.
+  the Association for Computational Linguistics,
+  pages 3428–3448, Florence, Italy.                     Nils Reimers and Iryna Gurevych. 2019. Sentence-
+                                                          BERT: Sentence embeddings using Siamese
+  BERT-networks. In Proceedings of the 2019            Endel Tulving. 1972. Episodic and semantic mem-
+  Conference on Empirical Methods in Natural             ory. In Endel Tulving and Wayne Donaldson, ed-
+  Language Processing, pages 3982–3992.                  itors, Organization of Memory, pages 381–403.
+                                                         Academic Press, New York, NY.
+Pedro Rodriguez, Joe Barrow, Alexander Miserlis
+  Hoyle, John P. Lalor, Robin Jia, and Jordan          Robert J. Vandenberg and Charles E. Lance. 2000.
+  Boyd-Graber. 2021. Evaluation examples are             A review and synthesis of the measurement in-
+  not equally informative: How should that change        variance literature: Suggestions, practices, and
+  NLP leaderboards? In Proceedings of the 59th           recommendations for organizational research.
+  Annual Meeting of the Association for Compu-           Organizational Research Methods, 3(1):4–70.
+  tational Linguistics and the 11th International
+  Joint Conference on Natural Language Process-        Clara Vania, Phu Mon Htut, William Huang, Dhara
+  ing (Volume 1: Long Papers), pages 4486–4503.          Mungra, Richard Yuanzhe Pang, Jason Phang,
+                                                         Haokun Liu, Kyunghyun Cho, and Samuel R.
+Anna Rogers, Olga Kovaleva, and Anna                     Bowman. 2021. Comparing test sets with item
+  Rumshisky. 2020. A primer in BERTology:                response theory. In Proceedings of the 59th
+ What we know about how BERT works. Trans-               Annual Meeting of the Association for Compu-
+  actions of the Association for Computational           tational Linguistics and the 11th International
+ Linguistics, 8:842–866.                                 Joint Conference on Natural Language Process-
+                                                         ing (Volume 1: Long Papers), pages 1141–1158.
+Oscar Sainz, Jon Ander Campos, Iker García-
+  Ferrero, Julen Etxaniz, Oier Lopez de Lacalle,       Sebastiano Vigna. 2015. A weighted correlation in-
+  and Eneko Agirre. 2023. NLP evaluation in              dex for rankings with ties. In Proceedings of the
+  trouble: On the need to measure LLM data con-          24th International Conference on World Wide
+  tamination for each benchmark. In Findings of          Web (WWW), pages 1166–1176. Association for
+  the Association for Computational Linguistics:         Computing Machinery.
+  EMNLP 2023, pages 10776–10787.
+                                                       Yubo Wang, Xueguang Ma, Ge Zhang, Yuan-
+Grace S. Shieh. 1998. A weighted Kendall’s               sheng Ni, Abhranil Chandra, Shiguang Guo,
+  tau statistic. Statistics & Probability Letters,       Weiming Ren, Aaran Arulraj, Xuan He, Ziyan
+  39(1):17–24.                                           Jiang, Tianle Li, Max Ku, Kai Wang, Alex
+                                                         Zhuang, Rongqi Fan, Xiang Yue, and Wenhu
+Charles Spearman. 1904. “general intelligence,”          Chen. 2024. MMLU-Pro: A more robust and
+  objectively determined and measured. The Amer-         challenging multi-task language understanding
+  ican Journal of Psychology, 15(2):201–292.             benchmark. In Proceedings of the 38th Annual
+Robyn Speer. 2022. wordfreq: An open-source              Conference on Neural Information Processing
+  package for word frequencies in 36 languages.          Systems (NeurIPS 2024), Track on Datasets and
+  Zenodo. Version 3.0.2.                                 Benchmarks.
+
+Mervyn Stone. 1974. Cross-validatory choice and        Halbert White. 1980.       A heteroskedasticity-
+ assessment of statistical predictions. Journal of       consistent covariance matrix estimator and a di-
+ the Royal Statistical Society, Series B, 36(2):111–     rect test for heteroskedasticity. Econometrica,
+ 147.                                                    48(4):817–838.
+
+David Temperley. 2007. Minimization of depen-          Samuel S. Wilks. 1938. The large-sample distribu-
+  dency length in written English. Cognition,            tion of the likelihood ratio for testing composite
+ 105(2):300–333.                                         hypotheses. The Annals of Mathematical Statis-
+                                                         tics, 9(1):60–62.
+Louis L. Thurstone. 1938. Primary Mental Abili-
+  ties. Psychometric Monographs, No. 1. Univer-        Tal Yarkoni and Jacob Westfall. 2017. Choos-
+  sity of Chicago Press, Chicago, IL.                    ing prediction over explanation in psychology:
+                                                         Lessons from machine learning. Perspectives on
+                                                         Psychological Science, 12(6):1100–1122.
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali         (W (9) = 149.58), and slope equality is rejected at
+  Farhadi, and Yejin Choi. 2019. HellaSwag: Can        every tested threshold.
+  a machine really finish your sentence? In Pro-          Clustering and size-matched nulls. Predictor
+  ceedings of the 57th Annual Meeting of the As-       variances differ across partitions (WSCG Nodes
+  sociation for Computational Linguistics, pages       has a 2.82× larger standard deviation outside
+  4791–4800.                                           STEM), but standardizing within partitions leaves
+                                                       the identical five contrasts clearing Holm correction
+Chujie Zheng, Hao Zhou, Fandong Meng, Jie Zhou,        without sign reversals. Permuting whole 19-subject
+  and Minlie Huang. 2024. Large language mod-          blocks rather than items widens the R2 -gap null
+  els are not robust multiple choice selectors. In     more than threefold, to mean 0.0076 (max 0.1056,
+  The Twelfth International Conference on Learn-       p = 0.080), and the block null for rank displace-
+  ing Representations.                                 ment at K = 50 is 22.4% (p = 0.609) against a
+Wanjun Zhong, Ruixiang Cui, Yiduo Guo, Yaobo           random-item null of 14.4% (p = 0.086). Evaluated
+ Liang, Shuai Lu, Yanlin Wang, Amin Saied,             one contrast at a time under the wild cluster boot-
+ Weizhu Chen, and Nan Duan. 2024. AGIEval: A           strap, only Entity Density survives Holm correction
+ human-centric benchmark for evaluating founda-        (p = 0.0015 raw, 0.014 corrected), with Syntactic
+ tion models. In Findings of the Association for       MDD next at 0.015 raw and 0.12 corrected.
+ Computational Linguistics: NAACL 2024, pages
+                                                       B Functional Form and Option Structure
+ 2299–2314.
+                                                       Common support and functional form. Restrict-
+A    Sensitivity, Diagnostics and Clustering           ing partitions to their intersected 1st–99th per-
+Weight sensitivity. We apply 123 weight tier           centile ranges retains 97–99% of items and pre-
+perturbation schemes clamped to [0.0, 5.0]: uni-       serves all conclusions: Syntactic MDD shifts to
+form shifts, single-tier shifts and 100 Monte Carlo    0.4083/0.0168 (Z = 3.90), Entity Density to
+draws from [−1, +1]. All primary conclusions           0.0353/0.0036 (Z = 5.49) and Concreteness to
+hold across all 123 schemes, with structural ho-       −0.1479/0.7601 (Z = −5.13). A four-knot re-
+mogeneity universally rejected (maximum p =            stricted cubic spline (Harrell, 2015) on the focal in-
+1.26 × 10−77 ), STEM R2 strictly dominating non-       dicator significantly improves fit outside STEM for
+STEM R2 (0.077–0.083 against 0.031–0.043) and          Syntactic MDD (F (2, 10877) = 17.43) and Con-
+the Syntactic MDD divergence remaining positive        creteness (F = 15.86) but not inside it (p > 0.15):
+(p < 0.01, Z ∈ [3.22, 4.54]).                          Syntactic MDD and Entity Density rise monoton-
+   Diagnostics and robustness. Partition-level         ically in STEM but trace non-monotone curves
+fits are stable under 20 iterations of 5-fold cross-   outside it.
+validation (Stone, 1974), at Rcv   2 of 0.0732 and        Option-set indicators. We extract eight choice-
+0.0361 against in-sample 0.0792 and 0.0380,            based indicators, for instance distractor homogene-
+though individual subject pools show the standard      ity, option length dispersion and numeric proximity,
+small-N failure mode (Babyak, 2004; Yarkoni and        using a frozen MiniLM sentence encoder (Reimers
+                                                       and Gurevych, 2019). These reach Rcv     2 = 0.0684
+Westfall, 2017). Residuals are right-skewed (1.37,
+0.89, 1.53), Jarque–Bera rejects normality, and        globally against 0.0338 for the stem indicators,
+Breusch–Pagan (Breusch and Pagan, 1979) and            and the two families combined reach 0.0808 glob-
+White (White, 1980) tests reject homoskedastic-        ally and 0.1196 in STEM. Refitting the homo-
+ity (LM 130.70, 42.05, 120.84), which necessi-         geneity test on the 17-indicator set remains deci-
+tates resampling rather than normal-theory infer-      sive (W (17) = 138.86), and the option indica-
+ence. Refitting difficulty via a Rasch model (Rasch,   tors are themselves non-invariant (W (8) = 51.97).
+1960) recovers estimates correlating at r = 0.894      Their two strongest members are the key’s stem-
+with the 2PL baseline and strengthens the con-         similarity advantage (b = −1.477) and maximum
+trast (0.1038 against 0.0676, W (9) = 167.21).         distractor similarity (b = 1.056): difficulty scales
+Filtering uninformative items (ai < 0.2), which        in direct proportion to how closely an item’s best
+disproportionately affects STEM (31.9% of re-          distractor imitates its key.
+movals against a 22.5% pool share), raises STEM
+R2 to 0.0862 while leaving non-STEM invariant
+C    Confirmatory Two-Dimensional IRT                      and 0.0141 (W (9) = 84.45), and leaving the an-
+                                                           notated subsample unfiltered yields 0.0828 and
+Each model receives a STEM ability and a non-
+                                                           0.0115 (W (9) = 82.79). The divergence lives
+STEM ability drawn from a bivariate normal with
+                                                           in the subsample itself, not in how it was filtered.
+a free correlation, each item loads only on the di-
+                                                           Recalibrating difficulty on an early cohort (99 mod-
+mension its designer-fixed subject assigns, and the
+                                                           els: Pythia, Falcon, Llama-2) and a recent one (606
+model is estimated by SVI as in Section 3.1. The
+                                                           models: Llama-3, Qwen2, Phi-3, Gemma, Mix-
+latent correlation is 0.965 with no posterior mass
+                                                           tral, Yi-1.5) yields difficulty vectors correlated at
+above 0.99, and the variational objective improves
+                                                           r = 0.832, 86% of the attainable r = 0.967 ceiling,
+over the unidimensional model. Because an im-
+                                                           and the contrast persists in both, at 0.0712/0.0505
+provement in a bound on in-sample fit is weak
+                                                           (W (9) = 124.14) and 0.0839/0.0577 (W (9) =
+evidence when the larger model carries a thou-
+                                                           135.81). Under the strictest control, flagged items
+sand additional parameters, we also mask a ran-
+                                                           removed and difficulty estimated on the early co-
+dom 5% of response cells before estimation and
+                                                           hort alone, fits are 0.0751 and 0.0552.
+score each model on cells it never observed: the
+                                                              Respondent-side invariance and transfer.
+two-dimensional model is better there by +243.6
+                                                           Mantel–Haenszel DIF (Holland and Thayer, 1988;
+nats, with a paired z of 8.2 over 703,696 held-
+                                                           Dorans and Holland, 1993), stratifying models into
+out cells. Disattenuating matched-length subscale
+                                                           ability deciles with Llama (n = 319) as reference,
+scores by their Spearman–Brown reliabilities gives
+                                                           classifies 42.9% of items as B or C for Mixtral,
+0.977 over 200 random splits at 1,576 items per
+                                                           44.9% for Solar and 30.2% for Yi, and the pro-
+side ([0.974, 0.980]), and because mean-field pos-
+                                                           portion flagged is higher in STEM across all three
+teriors understate spread we rely on that split-half
+                                                           families by 7.5, 7.5 and 7.2 points (all z > 7.4), an
+estimate for uncertainty.
+                                                           excess reproduced by a purified second pass over
+   We also fitted the natural companion analysis,
+                                                           the 4,714 items classified A throughout. Trans-
+an explanatory IRT model writing difficulty as a
+                                                           ferring the stem-only framework to HellaSwag
+function of the indicators inside the response model
+                                                           (Zellers et al., 2019) returns a clean null across
+with domain-varying slopes and a subject random
+                                                           the designer-fixed ActivityNet/WikiHow boundary
+effect (Fischer, 1973; De Boeck and Wilson, 2004),
+                                                           (W (8) = 3.64, p = 0.89), whereas the MMLU
+but do not report its estimates, because they are
+                                                           control refitted on the identical 219 models repro-
+not trustworthy: the fitted residual item scale (4.93
+                                                           duces the bifurcation (W (8) = 150.48) and six
+logits) exceeds the standard deviation of the diffi-
+                                                           ending-set indicators reject source invariance on
+culty distribution itself (2.24), the credible intervals
+                                                           those same HellaSwag items (W (6) = 65.33),
+are an order of magnitude narrower than the cor-
+                                                           so the test does not mechanically fire on arbi-
+responding robust standard errors, and refitting at
+                                                           trary large partitions. On GSM8K (Cobbe et al.,
+increasing step budgets reverses the sign of two of
+                                                           2021) the WSCG tracks annotated calculator-step
+the nine domain interactions. The model is weakly
+                                                           counts beyond prompt length (partial r = 0.155,
+identified as written, since a free per-item resid-
+                                                           p = 1.9 × 10−8 ), whereas on MATH (Hendrycks
+ual over 14,042 items absorbs what the indicators
+                                                           et al., 2021b) it fails to track human-assigned dif-
+would otherwise explain.
+                                                           ficulty once length is controlled. Deduplicated
+D    Label Errors, Contamination and                       re-runs across the 869 checkpoints reproduce the
+     Transfer                                              ability-to-sensitivity correlations to within 0.002.
+                                                           Redundancy is inflating significance here, not the
+Label error and contamination. Matching the                effect size itself.
+Gema et al. (2025) re-annotation to our pool cov-
+ers 5,984 items and flags 374 (6.25%), at a lower
+rate in STEM (4.70%) than outside (6.98%). As
+expected for incorrect keys, flagged items are sig-
+nificantly harder (mean b = +1.86 against −0.10,
+t = 12.08), but they do not drive the domain con-
+trast: dropping them yields STEM and non-STEM
+R2 of 0.0852 and 0.0442 (W (9) = 140.71), re-
+fitting on the verified subset alone yields 0.0934
+

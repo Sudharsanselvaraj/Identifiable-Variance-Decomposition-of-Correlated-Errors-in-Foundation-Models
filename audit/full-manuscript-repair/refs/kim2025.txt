@@ -1,0 +1,1781 @@
+                                                                    Correlated Errors in Large Language Models
+
+
+                                                                         Elliot Kim * 1 Avi Garg * 2 Kenny Peng * 1 Nikhil Garg 1
+
+
+                                                                 Abstract                                      different available models differ in a meaningful way. How
+                                                                                                               correlated are LLM errors—i.e., how often do models con-
+                                              Diversity in training data, architecture, and
+                                                                                                               verge on the same wrong answer? What features of models
+                                              providers is assumed to mitigate homogeneity
+                                                                                                               predict high correlation? Are newer models more or less
+                                              in LLMs. However, we lack empirical evidence
+                                                                                                               homogeneous? What are the downstream effects of evolv-
+
+
+
+
+arXiv:2506.07962v1 [cs.CL] 9 Jun 2025
+                                              on whether different LLMs differ meaningfully.
+                                                                                                               ing levels of model correlation in high-stakes settings where
+                                              We conduct a large-scale empirical evaluation
+                                                                                                               LLMs are used? Answering these questions is necessary
+                                              on over 350 LLMs overall, using two popular
+                                                                                                               both to understand the current limits of ecosystem diversity,
+                                              leaderboards and a resume-screening task. We
+                                                                                                               and to more effectively engineer multi-agent systems.
+                                              find substantial correlation in model errors—on
+                                              one leaderboard dataset, models agree 60% of                     Here, we answer these questions, using three large datasets
+                                              the time when both models err. We identify fac-                  of LLM responses: Responses of 349 LLMs on 12,032
+                                              tors driving model correlation, including shared                 multiple choice questions on a HuggingFace leaderboard,
+                                              architectures and providers. Crucially, however,                 71 LLMs on 14,042 multiple choice questions on the Helm
+                                              larger and more accurate models have highly cor-                 leaderboard (Liang et al., 2023), and 20 LLMs on 1,800
+                                              related errors, even with distinct architectures and             resume-job description pairs.
+                                              providers. Finally, we show the effects of correla-
+                                              tion in two downstream tasks: LLM-as-judge eval-                 (1) How correlated are LLM errors? To assess corre-
+                                              uation and hiring—the latter reflecting theoretical              lation on multiple choice questions, we evaluate the agree-
+                                              predictions regarding algorithmic monoculture.                   ment rate of model pairs—conditional on both models being
+                                                                                                               wrong. On the resume evaluations, we evaluate the corre-
+                                                                                                               lation in residuals in comparison to human labels. In all
+                                        1. Introduction                                                        three datasets, we find that errors correlate highly across
+                                                                                                               LLMs. For example, on Helm, pairs of models agree on av-
+                                        Large language models (LLMs) are increasingly involved
+                                                                                                               erage about 60% of the time when both models are incorrect
+                                        in high-stakes multi-agent settings. A key characteristic
+                                                                                                               (choosing between incorrect answers uniformly at random
+                                        of the emerging ecosystem is the large number of models
+                                                                                                               would lead to an agreement rate of 1/3).
+                                        made available by various providers. One HuggingFace
+                                        leaderboard currently hosts over 2000 models. Diversity
+                                        potentially supports a healthy ecosystem. In labor markets,            (2) What explains model correlation? Through a regres-
+                                        different firms using different models could reduce systemic           sion analysis on the datasets above, we find that models
+                                        exclusion compared to universal adoption of a single model             with the same provider (company), with the same base ar-
+                                        (Bommasani et al., 2022; Toups et al., 2023; Creel & Hell-             chitecture, or with similar sizes have more correlated errors.
+                                        man, 2022). Systems with multiple models may generally                 Importantly, even after conditioning on these factors, pairs
+                                        be more robust, allowing “wisdom of crowds” effects and                of models that are more accurate individually also have
+                                        avoiding correlated failure (Verga et al., 2024; Kleinberg &           more correlated errors. This means that newer models that
+                                        Raghavan, 2021; Peng & Garg, 2024a;b; Jain et al., 2024a;b;            differ on the surface may be converging in their outputs.
+                                        Tekin et al., 2024; Chen et al., 2025; Yang et al., 2025).
+                                        However, we lack large-scale empirical evidence on whether             (3) What are the downstream effects of model corre-
+                                                                                                               lation? We then study how these patterns in correlation
+                                          *
+                                           Equal contribution 1 Cornell University 2 Independent. Corre-       translate to downstream outcomes in two settings: LLM-as-
+                                        spondence to: Kenny Peng <klp98@cornell.edu>, Nikhil Garg              judge evaluation (Zheng et al., 2023) and hiring applications.
+                                        <ngarg@cornell.edu>.                                                   In the LLM-as-judge setting, we show that model corre-
+                                        Proceedings of the 42 nd International Conference on Machine           lations substantially affect LLM model evaluations when
+                                        Learning, Vancouver, Canada. PMLR 267, 2025. Copyright 2025            another model is used to proxy ground truth labels: judges
+                                        by the author(s).                                                      overinflate the accuracy of models that are less accurate
+
+                                                                                                           1
+                                        Correlated Errors in Large Language Models
+
+
+
+
+                      (a) HuggingFace                                                          (b) Helm
+
+Figure 1. Agreement when both models are wrong. Models are sorted by accuracy. More accurate models have more correlated errors,
+and almost all model pairs have higher agreement rates than random disagreement on errors would imply.
+
+
+than it—especially for models of the same provider or ar-            individually accurate agent. Our work provides an empirical
+chitecture. Furthermore, motivated by concerns regarding             foundation for this literature: how correlated are different
+algorithmic monoculture and systemic exclusion in hiring             models, and what explains correlation? Our results thus
+markets (Kleinberg & Raghavan, 2021; Creel & Hellman,                aid in choosing uncorrelated models and analyzing whether
+2022; Peng & Garg, 2024a), we quantify the implications of           there exists sufficient diversity to receive its benefits.
+correlations across firms when making hiring decisions—for
+example, how model correlation affects who is hired (com-            Algorithmic monoculture and systemic exclusion A bur-
+pared to hand labels of resume-job fit) and worker welfare           geoning literature is concerned with the effects of algorith-
+(do they match with their most desired firms).                       mic monoculture, when many decision-makers use the same
+                                                                     model (Kleinberg & Raghavan, 2021; Bommasani et al.,
+Section 2 discusses related work. Section 3 analyzes and             2022; Jain et al., 2024a;b; Creel & Hellman, 2022; Peng
+explains model correlations. Sections 4 and 5 consider               & Garg, 2024a;b; Toups et al., 2023; Baek et al., 2025).
+downstream tasks. Section 6 concludes. Our code and data             For example, in hiring, monoculture can negatively affect
+are available at https://github.com/nikhgarg/                        correlated hiring firms (Kleinberg & Raghavan, 2021; Peng
+llm_correlated_errors_public/.                                       & Garg, 2024a). There are further concerns about systemic
+                                                                     exclusion, when one worker is rejected from all jobs because
+2. Related Work                                                      they all use the same algorithm (Bommasani et al., 2022;
+                                                                     Creel & Hellman, 2022). However, Peng & Garg (2024a)
+Multi-agent and multi-model use A large literature, ei-              argue that monoculture can benefit applicants on average be-
+ther implicitly or explicitly, assumes that using different          cause those given offers have more power to choose where
+LLMs provides benefits over using the same model. For ex-            to work and, in equilibrium, a similar number of workers
+ample, to avoid self-preferencing (Panickssery et al., 2024;         will be hired. Motivated by this literature, in Section 5 we
+Wataoka et al., 2024), many papers use a separate LLM                simulate a labor market in which firms use either the same or
+model to evaluate outputs from one or more models (Zhou              different large language models to screen applicant resumes.
+et al., 2024; Verga et al., 2024). Raghavan (2024) models a
+game where it is beneficial to both be accurate and be differ-       Ecosystem evaluation A closely related literature studies
+ent than other players; he finds that increasing noise (e.g.,        the ecosystem of large language models and foundation
+via increasing temperature) and choosing a different LLM             models more broadly. This literature focuses on the degree
+than competitors may be preferable over using the most               to which models use shared components. This is motivated,
+
+                                                                 2
+                                         Correlated Errors in Large Language Models
+
+for example, by the component sharing hypothesis studied              across multiple networks (Wolfram & Schein, 2025). These
+by Bommasani et al. (2022); Toups et al. (2023)—i.e., that            findings suggest a mechanistic explanation for our results.
+models with the same components are more likely to have
+correlated outputs. Further work documents how different              3. Correlated Errors
+models share components (Bommasani et al., 2023). Our
+paper can be viewed partially as studying the component               We start by establishing that LLMs broadly have correlated
+sharing hypothesis at a large scale.                                  errors, and that this correlation is both substantial and is
+                                                                      higher for more individually accurate models.
+Generative diversity and monoculture in large language
+models Generative diversity and mode collapse is a com-               3.1. Data and methods
+mon worry regarding large language models (Zhang et al.,              We use three datasets of LLM responses: H ELM, H UG -
+2025; Senthilkumar et al., 2024; Xu et al., 2024; Alvero              GING FACE, and R ESUMES. H ELM and H UGGING FACE are
+et al., 2024; Wang et al., 2025). Wu et al. (2024) find se-           large, existing datasets of LLM answers to multiple-choice
+vere monoculture within an LLM in instances of a task; for            questions. R ESUMES is a dataset of LLM ratings of resumes
+example, they find that the distribution of code written by           (given a job description) that we generate. Details, including
+an LLM has less variance than the distribution of code in             prompts and full lists of models, are in the appendix.
+its training set. They further find that changing inference
+parameters (such as temperature, top-p, and prompts) does
+not mitigate this monoculture, and that it is worse for mod-          Multiple choice questions. We started from two LLM
+els with RLHF fine-tuning. Our work complements this                  leaderboards: (1) HuggingFace’s Open LLM Leaderboard
+analysis by measuring monoculture across LLMs: are dif-               21 ; and (2) Stanford’s Holistic Evaluation of Language Mod-
+ferent LLMs more correlated with each other than they are             els (Helm) (Liang et al., 2023). Both use questions from
+with ground truth? We find that they are, and that this is            the Massive Multitask Language Understanding (MMLU)
+worse among models within the same model company and                  question-answering dataset (Hendrycks et al., 2020), with
+larger models—while within-model generative diversity is              multiple choice questions and labeled correct answers. Both
+a concern, using multiple different models is not a panacea.          leaderboards provide model answers on each question, from
+                                                                      349 and 71 LLMs, respectively.
+In complementary and concurrent work, Wenger & Kenett
+(2025) and Goel et al. (2025) also study model correla-               For each model, we further extract the model company and
+tion. Wenger & Kenett (2025) show that, on creative tasks,            performance features (such as accuracy across the leader-
+“LLM responses are much more similar to other LLM re-                 board questions). HuggingFace provides model details, in-
+sponses than human responses are to each other.” Goel                 cluding the number of parameters and the base architecture
+et al. (2025) build on the observation that error consistency         (known due to the open-source nature of the models). These
+metrics (Geirhos et al., 2020) do not capture differing predic-       features are not consistently available for the Helm and
+tions on errors. They develop a novel metric for measuring            Resume models, which are often proprietary.
+similarity that adjusts for model accuracy, considers differ-
+ent wrong predictions as a disagreement, and uses the prob-           Resume-Job Description Evaluations. Starting from
+ability distribution over answer choices; we likewise use a           large datasets of job postings (Asaniczka, 2024) and re-
+metric (do models agree on an answer when both err) that              sumes (Bhawal, 2022; Jiechieu & Tsopze, 2021), we select
+satisfies the first two criteria but does not incorporate model       a subset of 30 job descriptions and 60 resumes chosen via
+probabilities. Goel et al. (2025) then study implications of          a cluster analysis (to find related job descriptions and re-
+model correlation, such as affinity bias in LLM-as-judge and          sumes). This provides 1,800 resume-job description pairs,
+weak-to-strong training, and find that more capable models            which we evaluate using 20 LLMs (from Meta, Mistral AI,
+make more similar mistakes. We similarly find—across                  Amazon, Anthropic, and OpenAI). Again, we extract avail-
+three datasets—that more accurate models make similar                 able features describing these models. We hand-label 450
+mistakes, and that this affects LLM-as-judge setups. How-             resume-job pairs (30 unique resumes and 15 job descrip-
+ever, we also broadly quantify other correlates of similarity         tions) using the same criteria as our prompts.
+(shared developer, base architecture, model size). We then
+focus on different downstream outcomes, especially how                Measuring correlated error. On H UGGING FACE and
+correlation affects multi-agent systems like in hiring.               H ELM, where responses are multiple choice and where we
+Finally, recent work explores underlying homogeneity in               have ground truth, we measure pairwise error correlation
+language model representations, e.g., demonstrating that                 1
+                                                                         https://huggingface.co/
+embeddings across models can be translated (Jha et al.,               collections/open-llm-leaderboard/
+2025) and that activations are consistent at similar depths           open-llm-leaderboard-2-660cdb7601eba6852431fffc
+
+                                                                  3
+                                          Correlated Errors in Large Language Models
+
+through agreement rate when both models are wrong: when
+                                                                                         Table 1. Agreement on Errors
+two models are wrong, how often do their wrong answers
+coincide? On R ESUMES, we compare the correlation be-                                         H UGGING FACE      H ELM     R ESUMES
+tween residuals: the difference between a model’s rating                Intercept                0.398∗∗        0.602∗∗     0.653∗∗
+and the human rating for each job-resume pair. Here, we                                          (0.001)        (0.001)     (0.007)
+                                                                        Same Company             0.066∗∗        0.022∗∗      0.021
+treat the human rating as “ground truth,” but note that job-                                     (0.003)        (0.005)     (0.012)
+resume evaluations are subjective. These measures of error              Same Architecture        0.076∗∗
+correlation aim to reduce confounding based on model ac-                                         (0.001)
+curacy: two independently accurate models will agree on                 Acc. 1                   0.014∗∗        0.055∗∗     0.015∗∗
+a large fraction of questions in which they both give the                                        (0.000)        (0.001)     (0.006)
+                                                                        Acc. 2                   0.013∗∗        0.054∗∗     0.028∗∗
+correct answer. We, in contrast, are primarily interested in                                     (0.000)        (0.001)     (0.006)
+correlated errors. Appendices B and C contain results for               Acc. 1: Acc. 2           0.023∗∗        0.026∗∗     0.043∗∗
+alternate correlation measures (such as overall agreement).                                      (0.000)        (0.001)     (0.005)
+                                                                        # models                   349             71           20
+3.2. Results                                                            # responses/model         12,032         14,042       1,800
+                                                                        R2                        0.340          0.613        0.415
+Figure 1a shows the agreement rate between each pair of
+models (when both are wrong) on H UGGING FACE, and Fig-                   Notes: Standard errors in parentheses. ∗∗ p < 0.001. Dependent
+                                                                          variable: Agreement rate when both wrong (H UGGING FACE,
+ure 1b shows the same on the H ELM data. See Figure 9b for                H ELM), correlation in residual = predicted - true (R ESUMES).
+the analog on R ESUMES. Two conclusions are immediately                   Numeric features (e.g., accuracy) are standardized. For H UG -
+apparent from the agreement rate matrices.                                GING FACE , we omit a subset of covariates in this table for
+                                                                          concision; see Appendix C for the full regression.
+(1) First, models substantially agree, even when both are
+wrong. Conditional on having the wrong answer, uniformly
+random model responses would yield an agreement rate of
+1                                                                      rates. Notably, more accurate models (and especially if both
+3 on the H ELM , since each question has 3 incorrect answer
+choices. On H UGGING FACE, this agreement rate at random               models are accurate) are more correlated. The included
+would be 0.127.2 On both datasets, almost all pairs (100%              features explain between 34% and 62% of the variation in
+of pairs on HuggingFace; 97.5% on Helm) of models have                 error agreement across the three datasets. In Appendix C
+a higher agreement rate than the respective baselines. The             we report full regressions, including for overall agreement
+mean agreement rate across pairs is 0.423 on HuggingFace               rate and agreement rate when one model is wrong. Together,
+and 0.6 on Helm, about double or higher than the baselines.            these results establish (a) there is substantial correlated er-
+                                                                       rors in LLMs, and (b) this correlation is more severe for
+(2) Second, some models agree with each other more than                more accurate models and those with shared characteristics.
+others. This can be expected: for example, on Helm,
+meta/llama-3.2-90b-vision-instruct-turbo and meta/llama-
+3.1-70b-instruct-turbo have an agreement rate (when both               4. Case Study: LLM as judge
+are wrong) of .97, consistent with the vision-language model           In this section, we examine the effect of LLM correlation
+being based on the related language-only model. However,               in LLM-as-judge setups, in which a judge model is used to
+some models are unexpectedly correlated. For example, on               evaluate the accuracy of other models. Then, we evaluate the
+Helm, google/text-unicorn@001 and writer/palmyra-x-v3                  accuracy of other models according to the judge’s answers.
+agree on 0.9987 fraction of the questions on which both are            We consider judges chosen to be the most accurate model
+incorrect (about 22% of all questions), and a higher overall           within a shared model provider (on H ELM) or architecture
+agreement rate; to our knowledge, there is no publicly stated          (on H UGGING FACE). Figure 2 plots the results for H ELM,
+direct relationship between the models.                                giving models’ true accuracy on the x-axis and the accuracy
+                                                                       inflation (judged accuracy - true accuracy) on the y-axis.
+Sources of model correlation. Table 1 shows the results                Inflation above 0 indicates that the judged accuracy is higher
+of a regression of the error agreement rate for each pair of           than a model’s true accuracy. We plot models from the same
+models with the model characteristics. We find that models             provider/architecture in red and other models in blue.
+by the same developer, using the same base architecture, and           A stark pattern emerges: each judge systematically inflates
+having similar sizes are all associated with higher agreement          the accuracy of models that are less accurate than itself, due
+   2
+     The questions have different numbers of answer choices, be-
+                                                                       to correlated errors (the judge marks incorrect answers as
+tween 3 and 10. Let pk be the fraction of questions with k             correct if both models agree on the incorrect answer). On
+answer                                                                 the other hand, each judge underinflates the accuracy of
+P10 choices.
+           1
+                 Then, the agreement rate at random would be
+  k=3 pk k−1 . Over 80% of the questions have k = 10 choices.          models that are more accurate than itself (the judge cannot
+
+                                                                   4
+                                            Correlated Errors in Large Language Models
+
+
+
+
+Figure 2. Evaluating LLM-as-judge on H ELM. In each plot, one model is used as the judge. Each dot is another model; the y-axis is the
+accuracy inflation (compared to ground truth) of using the given model as the judge, and the x-axis is the model’s true accuracy. The
+vertical red line corresponds to the true accuracy of the judge. Each judge tends to inflate the accuracy of models that are less accurate
+than itself, especially models from the same provider or family (shown in red dots). Results for H UGGING FACE are shown in Figure 8.
+
+
+reward a model for answering correctly on a question it                 outcomes studied in this prior literature. First, we study
+itself answers incorrectly). We also see examples in which              the systemic exclusion rate (Bommasani et al., 2022), the
+judges significantly inflate the accuracy of models from the            proportion of applicants who are screened out of all jobs.
+same provider (shown in red). This reflects concerns of self-           Second, we study downstream outcomes of applicants in a
+preferencing (Panickssery et al., 2024; Wataoka et al., 2024),          matching market setting (Peng & Garg, 2024a). A primary
+further suggesting that relative self-preferencing can occur            aim of this analysis is to test theoretical predictions on the
+across different models from the same family; it further con-           impact of homogeneity. In contrast to existing empirical
+nects to other limitations of the LLM-as-judge paradigm (Gu             work, our experiments use real resumes and job descriptions.
+et al., 2024; Kamoi et al., 2024b;a; Stureborg et al., 2024).           We also use LLMs as opposed to more classical tabular ma-
+More generally, the results suggest that, when comparing                chine learning models, more closely resembling potential
+models or establishing error rates using LLM-as-judge, it               deployments of LLMs as hiring tools.
+is important to calibrate error metrics for each model-judge
+                                                                        We study the effect of firms using the same or correlated
+pair using ground-truth data.
+                                                                        LLMs by considering five experimental settings where firms
+                                                                        rank applicants under the following methods:
+5. Case Study: LLMs in labor markets
+In this section, we study the implications of LLM corre-                  1. Same LLM: All firms use the same LLM, simulating
+lation in hiring settings. LLM-use in hiring decisions has                   a setting in which one model dominates the hiring
+been identified as a particularly important setting in which                 process, such as through a shared service provider.
+homogeneity—i.e., algorithmic monoculture—may have
+negative effects (Kleinberg & Raghavan, 2021; Bommasani                   2. Same Company LLM: Each firm uses a random LLM
+et al., 2022; Peng & Garg, 2024a), on top of general con-                    from the same company, simulating a setting in which
+cerns regarding biased decisionmaking (Wilson & Caliskan,                    one company monopolizes the LLM space.
+2024; Gaebler et al., 2024). We study several downstream
+                                                                          3. Latest LLM: Each firm uses one of the most recent
+
+                                                                    5
+                                           Correlated Errors in Large Language Models
+
+       models from each company from the given LLMs,3                  systemic exclusion may be acceptable if some resumes are
+       simulating a setting in which companies only use state-         definitely poor fits for a position.)
+       of-the-art LLMs.
+                                                                       In Figure 3b, we further consider the systemic exclusion
+  4. Random LLMs: Each firm independently at random                    rate when firms form applicant preferences according to the
+     selects an LLM from a given set of models, simulating             5 specified methods. We find that if firms all adopt models
+     a setting in which companies all use LLMs, but in a               from the same company or if they all adopt the latest LLMs,
+     maximally diverse way, unrelated to ground truth fit              there is a somewhat higher degree of systemic exclusion in
+     and without correlated errors.                                    comparison to when they adopt random LLMs. However,
+                                                                       these differences are fairly small in contrast to settings in
+  5. Uniformly Random: All firms have uniformly random                 which firms all adopt the same LLM.
+     applicant preferences, providing a baseline in which
+     firms make uncorrelated decisions.                                We note that the systemic exclusion rate does not account
+                                                                       for true resume-job fits, e.g., as measured using hand la-
+These settings span the spectrum of complete monoculture               bels, capacity constraints (each applicant can only work for
+(fully correlated decisions) to complete polyculture (fully in-        one firm), and applicant preferences. Next, we analyze the
+dependent decisions). Settings 2-4 represent an intermediate           implications of correlation in the presence of these effects.
+state. In our previous results, we demonstrated that models
+tend to be correlated in general (even in how they err). Here,         5.2. Results: Matching markets effects
+we examine the practical effects of this correlation.
+                                                                       Above, we study systemic exclusion in a setting where each
+                                                                       firm offers interviews to a fixed number of top applicants.
+5.1. Results: Systemic Exclusion                                       However, theoretical work on monoculture in matching mar-
+A key concern in algorithmic monoculture is systemic ex-               kets suggests that it is also important to consider market-
+clusion, in which an applicant is screened out of all oppor-           level effects, since firms may adjust offers to fill capacity
+tunities (Creel & Hellman, 2022; Bommasani et al., 2022).              (Peng & Garg, 2024a). Under a stable matching framework,
+                                                                       Peng & Garg (2024a) make three sets of predictions under
+More formally, for a set of firms F and a set of applicants            algorithmic monoculture, corresponding to firm outcomes
+A, we let sf (a) denote the percentile ranking of applicant            (do firms collectively hire the best-fit applicants), applicant
+a ∈ A in the preference list of firm f ∈ F . Then an                   outcomes (do they match with their most preferred firms),
+applicant a receives an interview from firm f if and only if           and outcomes under differential access (some applicants
+sf (a) ≥ 1 − p. Therefore, an applicant a is systemically              apply to more jobs than do other applicants).
+excluded if sf (a) < 1 − p for all firms f ∈ F , i.e., they are
+not interviewed by any firm. The systemic exclusion rate               In this section, we test these predictions under a stable
+of an economy is equal to                                              matching framework and LLM correlation. We consider
+                                                                       markets with a set of 60 applicants A and a set of 30 firms
+                 |a ∈ A | sf (a) < 1 − p for all f ∈ F |               F (or the hand-labeled subset). Each firm has capacity of 1:
+       r(F ) =                                           ,   (1)
+                                  |A|                                  each applicant accepts at most one job offer, and each firm
+                                                                       can hire at most one applicant. For all experiments in this
+the fraction of applicants interviewed by no firm. In our ex-
+                                                                       section, each applicant a ∈ A has uniformly random pref-
+periments, we set p = 0.25, so the top quarter of applicants
+                                                                       erences over firms. (Appendix B.2 reproduces experiments
+receive interviews at each firm. We further assume that each
+                                                                       where applicant preferences are determined by an LLM.) To
+firm uses the same job description.
+                                                                       understand how markets behave when firms use LLMs to
+In Figure 3a, we consider markets with n firms, ranging                rank applicants, we consider markets in which firms form
+from 1 to 20. We compare settings when firms have uni-                 their preferences according to the five methods outlined
+formly random preferences over applicants and when firms               above, spanning full monoculture to full polyculture.
+each use a random LLM to rank applicants. When firms
+have random preferences, the systemic exclusion rate goes              Firm Outcomes: match probability conditional on ap-
+to 0 as n grows large (indeed, we should expect it to be               plicant rating First, we study how an applicant’s true
+(1 − 0.25)n ). When firms each use a random LLM, how-                  rating affects match probability across different firm pref-
+ever, we see that even with 20 firms, around 20 percent of             erence methods. The theoretical literature establishes that
+applicants continue to be systemically excluded—a conse-               monoculture worsens firm outcomes, i.e., applicants with
+quence of general correlation across LLMs. (Some level of              the highest true ratings are less likely to match with firms
+   3
+   Meta’s Llama 3.3 70b, Mistral AI’s Mistral Large (24.07),           (Kleinberg & Raghavan, 2021; Peng & Garg, 2024a); in
+Amazon’s Nova Pro, Anthropic’s Claude Sonnet (20241022), and           contrast, more diverse models can result in a “wisdom of
+OpenAI’s GPT-4o mini.                                                  crowds” effect, with firms collectively matching with the
+
+                                                                   6
+                                                                     Correlated Errors in Large Language Models
+
+
+
+                          0.8                                                                                          0.7
+
+
+
+
+                                                                                             Systemic Exclusion Rate
+                          0.7                                         Offer Method                                     0.6
+
+
+
+
+Systemic Exclusion Rate
+                                                                           LLM
+                          0.6                                              Random                                      0.5
+                          0.5                                                                                          0.4
+                          0.4                                                                                          0.3
+                          0.3                                                                                          0.2
+                          0.2                                                                                          0.1
+                          0.1                                                                                          0.0
+
+                                                                                                                             Same LLM (1)                            Latest LLM (5)
+
+                                                                                                                                            Same Company LLM (3-7)
+                                                                                                                                                                                      Random LLM (5)
+                                                                                                                                                                                                       Uniformly Random (5)
+                          0.0
+                                        0 2 4 6 8 10 12 14 16 18 20
+                                                      Number of LLMs
+ (a) The effect of the number of distinct LLM configurations used
+ in a job hiring market on systemic exclusion rate across different
+ offer methods. For each n, where    n represents the number of
+ LLMs in use, we sample up to 20  n
+                                     combinations of LLMs. If this
+ exceeds 100, we limit the selection to 100 random combinations.
+ LLMs are then evenly distributed across firms for a given job. The                           (b) Average systemic exclusion rates across markets under differ-
+ graph shows that offers made to applicants based on LLM scores                               ent firm preference methods. In each market, all firms share a
+ consistently exhibit higher systemic exclusion rate than uniformly                           randomly sampled job description, and systemic exclusion rates
+ random selection of applicants. This highlights that regardless of                           are calculated by each firm preference method. As market settings
+ heterogeneity in LLMs in a job market, a considerable amount of                              shift from full monoculture (Same LLM) to full polyculture (Uni-
+ systemic exclusion will be present when giving offers based on                               formly Random), systemic exclusion rates decrease. The plot is
+ scores generated by LLMs.                                                                    generated by averaging over 1500 random markets.
+
+ Figure 3. Systemic exclusion (fraction of resumes with no job offers) when p = 0.25: (a) for varying number of distinct LLMs used in a
+ job hiring market, (b) for varying firm preference methods. Lower systemic exclusion is better.
+
+
+                                                                                             highest rated applicants (Peng & Garg, 2024b).
+                                          Firm Preference Method
+                                            Same LLM (1)                                     We use our human hand labels as a ground truth for appli-
+                                  0.9       Same Company LLM (3-7)                           cant quality. In each market, we track which applicants
+                                            Latest LLM (5)
+
+
+
+
+              Match Probability
+                                  0.8       Random LLM (5)
+                                            Uniformly Random (5)
+                                                                                             are successfully matched and their corresponding human-
+                                  0.7                                                        labeled scores. To analyze the effect of applicant rating, we
+                                                                                             group scores into discrete buckets (e.g., [1, 2), [2, 3), etc.).
+                                  0.6                                                        The match probability for a given bucket b is then defined
+                                  0.5                                                        as the fraction of applicants in that bucket who are matched.
+                                  0.4                                                        Figure 4 shows how match probability changes with true
+                                  0.3                                                        applicant rating, in each market. As expected from the
+                                                                                             theoretical literature—among the LLM-based markets due
+                                         1 2 3 4 5 6 7 8 9 10                                to monoculture—using the same (randomly chosen) single
+                                                  True Applicant Rating                      LLM leads to the worst firm welfare, with relatively smaller
+                                                                                             match probabilities for the highest-ranked applicants. On
+ Figure 4. The effect of “true applicant rating” on match probability
+                                                                                             the other hand, using the latest LLMs—which are the most
+ across different market environments. We use a subset of 30                                 accurate individually but also more correlated than random
+ applicants and 15 firms, where the fit of an applicant to a firm is                         LLMs—maximizes firm welfare. These results suggest that,
+ evaluated by humans. On the x-axis, we have true applicant rating,                          as in Raghavan (2024), there are two competing effects
+ for each t ∈ [1, 10], represents all scores in the range [t, t + 1).                        for firm welfare: individual model accuracy, and diversity.
+ On the y-axis, we have match probability. The plot is generated by                          LLM diversity may not yield wisdom-of-crowds effects that
+ averaging over 1500 random markets.                                                         outperform choosing the best LLMs.
+
+
+                                                                                         7
+                                                                                      Correlated Errors in Large Language Models
+
+
+
+                         7
+
+
+
+
+Average Applicant Rank
+                         6
+                         5
+                         4                                                                                                                                     8       Firm Preference Method
+                                                                                                                                                                         Same LLM (1)
+                         3                                                                                                                                     7
+
+
+
+
+                                                                                                                                  Relative Match Probability
+                                                                                                                                                                         Same Company LLM (3-7)
+                                                                                                                                                                         Latest LLM (5)
+                         2                                                                                                                                     6         Random LLM (5)
+                                                                                                                                                                         Uniformly Random (5)
+                         1                                                                                                                                     5
+                         0                                                                                                                                     4
+
+                             Same LLM (1)                            Latest LLM (5)
+
+                                            Same Company LLM (3-7)
+                                                                                      Random LLM (5)
+                                                                                                       Uniformly Random (5)
+                                                                                                                                                               3
+                                                                                                                                                               2
+                                                                                                                                                               1
+                                                                                                                                                                   0       5         10 15 20            25   30
+                                                                                                                                                                                     # of Applications
+ (a) Average applicant ranks (averaged across applicants, the rank                                                                (b) The effect of differential application access across different
+ of the firm according to the applicant’s preference list to which they                                                           matching market environments. On the x-axis, we have the number
+ matched) across markets under different firm preference methods.                                                                 of applications submitted by an applicant to a firm. On the y axis,
+ Lower is better, indicating higher applicant welfare.                                                                            we have the relative match probability as defined in eq. (4).
+
+ Figure 5. Market outcomes depending on firm LLM usage: (a) gives average applicant rank, (b) gives the effect of differential application
+ access. Both plots are generated by averaging over 1500 random markets; in each, all firms share a randomly sampled job description.
+
+
+ Applicant Outcomes Another basic metric is applicant                                                                             systemic exclusion analysis in Section 5.1, as predicted by
+ welfare: do applicants match to their top choices? Peng                                                                          Peng & Garg (2024a). Markets with the highest systemic
+ & Garg (2024a) suggest that monoculture (increased cor-                                                                          exclusion rates produce the highest-quality matches for ap-
+ relation in firm decisions) yields higher overall applicant                                                                      plicants, suggesting a trade-off between systemic exclusion
+ welfare (intuitively, the applicants that receive offers do so                                                                   (without considering market effects) and applicant welfare
+ from more firms, and get to choose which firm to accept                                                                          when market effects are considered. As above, markets with
+ an offer from). Correspondingly, we expect applicants in                                                                         correlated models (either by the same company or the latest
+ markets with more LLM monoculture to match with more-                                                                            model from each company) have effects in between those of
+ preferred firms than in markets with less correlation.                                                                           markets with firms using the same LLM or one at random.
+ Define rank(x, y) as the rank of the firm y in the preference
+ list of applicant x—a ranking of 1 indicates an applicant’s                                                                      Differential Application Access Finally, we study differ-
+ most preferred firm. The output of the stable matching                                                                           ential application access, in which applicants may differ in
+ algorithm results in a matching M : A → F ∪ {∅}. For a                                                                           the number of firms to which they apply. Instead of sub-
+ set of applicants A, and firm-applicant pairs M , average                                                                        mitting an application to every firm, each applicant applies
+ applicant ranking of match of a labor market is equal to                                                                         to a random subset of t firms, where t ∼ Uniform(1, |F |),
+                          P                                                                                                       where t is drawn for each applicant independently. This
+                            a:M (a)̸=∅ rank(a, (M (a))                                                                            mimics a job searching process in which various factors
+         AvgRank(M ) =                                      (2)
+                             |a ∈ A : M (a) ̸= ∅|                                                                                 (time, effort, environment, etc.) may affect the number of
+                                                                                                                                  applications an applicant can submit. Peng & Garg (2024a)
+ Figure 5a shows that markets using a single LLM (full mono-                                                                      predict theoretically that monoculture (using the same algo-
+ culture) yield the best average applicant rank; as market set-                                                                   rithm) is more robust to differential access. We explore the
+ tings shift towards using uniformly random firm preferences                                                                      effect of the number of applications submitted on relative
+ (full polyculture), applicant welfare worsens.                                                                                   match probability of applicants.
+ These market-level results show an opposite trend from the                                                                       We run 1500 simulations for each method, in which each
+
+                                                                                                                              8
+                                             Correlated Errors in Large Language Models
+
+of the 60 applicants draws a number of applications t inde-            wrong), and find similar results. Finally, note that one limita-
+pendently. Then, across simulations, we calculate the match            tion of current metrics (including ours and that of Goel et al.
+probability Pmatch (t), for each number of applications t:             (2025)) is that they treat incorrect answers identically; in
+                                                                       practice, some incorrect answers may be “closer” to correct,
+                         |{a ∈ At | a is matched}|                     and so preferred by more accurate models; some questions
+          Pmatch (t) =                                       (3)
+                                    |At |                              may also be harder than others. Future work should consider
+where At is the set of applicants who applied to exactly t             developing a metric that is robust to these characteristics.
+firms. The relative match probability Prelative (t) is then:
+                                    Pmatch (t)                         Multi-agent performance measurement and limitations.
+                  Prelative (t) =              ,             (4)       How to properly evaluate LLM output is a highly contested,
+                                    Pmatch (1)
+                                                                       complex question (Wallach et al., 2024; Guerdan et al., 2025;
+where Pmatch (1) represents the match probability when appli-          Perlitz et al., 2024; Weidinger et al., 2025), and this is es-
+cants submit only one application. This normalized metric              pecially true for multi-agent systems. Here, we leverage
+measures the advantage of submitting more applications.                leaderboard metrics based on multiple-choice evaluations,
+                                                                       and further have LLMs score resumes numerically, in an of-
+We find that overall, the relative probability of applicants           fline manner. While these measurements provide only a lim-
+matching increases based on the number of applications sub-            ited view of LLM capabilities, their standardized nature and
+mitted, but at different rates depending on the marketplace            broad coverage across models enable us to conduct a large-
+structure. As shown in Figure 5b, similar to trends from               scale empirical analysis of the correlation between model
+Figure 5a, as market settings shift from full monoculture to           errors. In comparison to work evaluating open-ended model
+full polyculture, relative match probability is consistently           output diversity (Wu et al., 2024), we are able to evaluate
+higher for any t. An applicant is approximately 7 times                many more (over 350) models, across over 20,000 questions
+more likely to match when submitting 30 applications than              with ground truth labels. Richer evaluation of open-ended
+1 application in markets under uniformly random prefer-                generation and complex reasoning tasks remains an impor-
+ences, and conversely, an applicant is approximately just 2            tant direction for future work. Recent methods may allow
+times more likely to match when submitting 30 applications             analysis over the open-ended types of questions models are
+versus 1 application when firms use the same LLM. These                correlated on and the ways in open-ended responses cor-
+results align with the hypothesis in Peng & Garg (2024a)               relate (Movva et al., 2025). Our evaluations reflect many
+markets under full monoculture are most robust to differen-            proposed use cases of LLMs in high-stakes settings: for
+tial application access, since those with more applications            example, natural language parsers of resumes already in
+receive fewer independent “lottery tickets.”                           use produce single-dimensional numeric scores of resumes,
+                                                                       such as to shortlist resumes for human hiring managers. Our
+6. Conclusion                                                          work does not however directly measure the implications of
+                                                                       correlations induced by LLMs helping write job descriptions
+We show that LLMs have correlated errors, and that this                or resumes (Wiles et al., 2025; Wiles & Horton, 2025).
+correlation is substantially higher for individually accurate
+models and those by the same developer or using the same
+base architecture. These findings suggest that as model per-           Implications for ecosystem monitoring. While work
+formance increases, models are also converging in the errors           evaluating models individually is prevalent, analysis of cor-
+that they make. This error correlation has implications for            relations across models has been surprisingly rare. This
+the effectiveness of the LLM-as-judge paradigm, the use of             is true even though, as we leverage, such analyses can be
+LLMs in hiring, and of multi-agent systems broadly.                    done using the same data as is used to evaluate models in-
+                                                                       dividually, since benchmarks often repeat questions across
+Measure of correlation For our multiple choice analysis                models. We thus encourage leaderboard developers to con-
+in the main text, we use “agreement rate when both mod-                tinuously track model correlation—as we show, doing so
+els err” as our measure of correlation. Like in the work of            reveals surprising patterns between individual pairs of mod-
+Goel et al. (2025), such a metric is designed to correct for           els and provides insights on which models might be most
+model accuracy: two models will not be deemed to be more               effective to use together. Similarly, in our application to
+correlated simply because they both get a question correct.            study LLMs in labor markets, there exist laws (such as NYC
+The metric of Goel et al. (2025) also leverages agreements             Local Law 144) mandating that companies audit hiring al-
+on correct answers and model output probabilities, and so              gorithms (Groves et al., 2024; Wright et al., 2024; Terzis
+may be preferable when such probabilities are available. In            et al., 2024); however, empirical analyses of correlations
+the appendix, we also show results using alternate metrics             across models or of multiple firms sharing algorithms are
+(overall agreement rate, and agreement rate when either is             relatively unexplored.
+
+                                                                   9
+                                        Correlated Errors in Large Language Models
+
+Impact Statement                                                      Creel, K. and Hellman, D. The algorithmic leviathan:
+                                                                        Arbitrariness, fairness, and opportunity in algorithmic
+We demonstrated that LLMs exhibit large amounts of cor-                 decision-making systems. Canadian Journal of Philoso-
+relation, even in how they err. This has implications for               phy, 52(1):26–43, 2022.
+high-stakes settings such as hiring, where there is risk that
+applicants are systematically screened out of opportunities,          Gaebler, J. D., Goel, S., Huq, A., and Tambe, P. Auditing the
+and in LLM-as-judge settings, where models may inflate the              use of language models to guide hiring decisions, 2024.
+estimated performance of other models. While our analysis               URL https://arxiv.org/abs/2404.03086.
+is limited to a subset of tasks on which homogeneity may
+                                                                      Geirhos, R., Meding, K., and Wichmann, F. A. Beyond
+be a concern, it serves as a foundation for further evaluation
+                                                                        accuracy: quantifying trial-by-trial behaviour of cnns and
+and monitoring of the LLM ecosystem.
+                                                                        humans by measuring error consistency. Advances in
+                                                                        neural information processing systems, 33:13890–13902,
+Acknowledgements                                                        2020.
+We thank Manish Raghavan for helpful discussions. NG                  Goel, S., Struber, J., Auzina, I. A., Chandra, K. K., Ku-
+is supported by NSF CAREER IIS-2339427, and Cornell                     maraguru, P., Kiela, D., Prabhu, A., Bethge, M., and
+Tech Urban Tech Hub, Meta, and Amazon research awards,                  Geiping, J. Great models think alike and this undermines
+the latter of which provided API credits for this project. EK           ai oversight. arXiv preprint arXiv:2502.04313, 2025.
+was supported by a Cornell BURE undergraduate research
+fellowship.                                                           Groves, L., Metcalf, J., Kennedy, A., Vecchione, B., and
+                                                                        Strait, A. Auditing work: Exploring the new york city
+                                                                        algorithmic bias audit regime. In The 2024 ACM Confer-
+References                                                              ence on Fairness, Accountability, and Transparency, pp.
+Alvero, A., Lee, J., Regla-Vargas, A., Kizilcec, R. F.,                 1107–1120, 2024.
+  Joachims, T., and Antonio, A. L. Large language models,             Gu, J., Jiang, X., Shi, Z., Tan, H., Zhai, X., Xu, C., Li, W.,
+  social demography, and hegemony: comparing author-                    Shen, Y., Ma, S., Liu, H., et al. A survey on llm-as-a-
+  ship in human and synthetic text. Journal of Big Data, 11             judge. arXiv preprint arXiv:2411.15594, 2024.
+  (1):138, 2024.
+                                                            Guerdan, L., Barocas, S., Holstein, K., Wallach, H., Wu,
+Asaniczka.             Upwork job postings dataset            Z. S., and Chouldechova, A. Validating llm-as-a-judge
+  2024 (50k records), 2024.                 URL https:        systems in the absence of gold labels. arXiv preprint
+  //www.kaggle.com/datasets/asaniczka/                        arXiv:2503.05965, 2025.
+  upwork-job-postings-dataset-2024-50k-records.
+                                                            Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika,
+Baek, J., Bastani, H., and Chen, S. Hiring under congestion   M., Song, D., and Steinhardt, J. Measuring mas-
+  and algorithmic monoculture: Value of strategic behavior.   sive multitask language understanding. arXiv preprint
+  arXiv preprint arXiv:2502.20063, 2025.                      arXiv:2009.03300, 2020.
+Bhawal, S.    Resume dataset, 2022.                     URL           Jain, S., Creel, K., and Wilson, A. Scarce resource alloca-
+  https://www.kaggle.com/datasets/                                       tions that rely on machine learning should be randomized.
+  snehaanbhawal/resume-dataset.                                          arXiv preprint arXiv:2404.08592, 2024a.
+Bommasani, R., Creel, K. A., Kumar, A., Jurafsky, D., and             Jain, S., Suriyakumar, V., Creel, K., and Wilson, A. Algorith-
+  Liang, P. S. Picking on the same person: Does algo-                    mic pluralism: A structural approach to equal opportunity.
+  rithmic monoculture lead to outcome homogenization?                    In Proceedings of the 2024 ACM Conference on Fairness,
+  Advances in Neural Information Processing Systems, 35:                Accountability, and Transparency, pp. 197–206, 2024b.
+  3663–3678, 2022.
+                                                                      Jha, R., Zhang, C., Shmatikov, V., and Morris, J. X. Har-
+Bommasani, R., Soylu, D., Liao, T. I., Creel, K. A., and                nessing the universal geometry of embeddings. arXiv
+  Liang, P. Ecosystem graphs: The social footprint of foun-             preprint arXiv:2505.12540, 2025.
+  dation models. March 2023. URL https://arxiv.
+  org/abs/2303.15772.                                                 Jiechieu, K. F. F. and Tsopze, N. Skills prediction based on
+                                                                         multi-label resume classification using cnn with model
+Chen, Z., Li, J., Chen, P., Li, Z., Sun, K., Luo, Y., Mao,               predictions explanation. Neural Computing and Applica-
+  Q., Yang, D., Sun, H., and Yu, P. S. Harnessing multiple               tions, 33(10):5069–5087, 2021. ISSN 1433-3058. doi:
+  large language models: A survey on llm ensemble. arXiv                 10.1007/s00521-020-05302-x. URL https://doi.
+  preprint arXiv:2502.18036, 2025.                                       org/10.1007/s00521-020-05302-x.
+
+                                                                 10
+                                        Correlated Errors in Large Language Models
+
+Kamoi, R., Das, S. S. S., Lou, R., Ahn, J. J., Zhao, Y.,             Raghavan, M. Competition and diversity in generative ai.
+  Lu, X., Zhang, N., Zhang, Y., Zhang, H. R., Vumman-                  arXiv preprint arXiv:2412.08610, 2024.
+  thala, S. R., Dave, S., Qin, S., Cohan, A., Yin, W., and
+  Zhang, R. Evaluating LLMs at detecting errors in LLM               Senthilkumar, N. K., Ahmad, A., Andreetto, M., Prab-
+  responses. In First Conference on Language Modeling,                 hakaran, V., Prabhu, U., Dieng, A. B., Bhattacharyya,
+  2024a. URL https://openreview.net/forum?                             P., and Dave, S. Beyond aesthetics: Cultural competence
+  id=dnwRScljXr.                                                       in text-to-image models. Advances in Neural Information
+                                                                       Processing Systems, 37:13716–13747, 2024.
+Kamoi, R., Zhang, Y., Zhang, N., Han, J., and Zhang, R.
+ When can llms actually correct their own mistakes? a                Stureborg, R., Alikaniotis, D., and Suhara, Y. Large lan-
+  critical survey of self-correction of llms. Transactions of          guage models are inconsistent and biased evaluators.
+  the Association for Computational Linguistics, 12:1417–              CoRR, 2024.
+ 1440, 2024b.
+                                                                     Tekin, S. F., Ilhan, F., Huang, T., Hu, S., and Liu, L. Llm-
+Kleinberg, J. and Raghavan, M. Algorithmic monoculture                 topla: Efficient llm ensemble by maximising diversity.
+  and social welfare. Proceedings of the National Academy              arXiv preprint arXiv:2410.03953, 2024.
+  of Sciences, 118(22):e2018340118, 2021.
+                                                                     Terzis, P., Veale, M., and Gaumann, N. Law and the emerg-
+Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D.,             ing political economy of algorithmic audits. In The 2024
+  Yasunaga, M., Zhang, Y., Narayanan, D., Wu, Y., Kumar,               ACM Conference on Fairness, Accountability, and Trans-
+  A., Newman, B., Yuan, B., Yan, B., Zhang, C., Cosgrove,              parency, pp. 1255–1267, 2024.
+  C. A., Manning, C. D., Re, C., Acosta-Navas, D., Hud-
+  son, D. A., Zelikman, E., Durmus, E., Ladhak, F., Rong,            Toups, C., Bommasani, R., Creel, K., Bana, S., Jurafsky, D.,
+  F., Ren, H., Yao, H., WANG, J., Santhanam, K., Orr,                  and Liang, P. S. Ecosystem-level analysis of deployed
+  L., Zheng, L., Yuksekgonul, M., Suzgun, M., Kim, N.,                 machine learning reveals homogeneous outcomes. Ad-
+  Guha, N., Chatterji, N. S., Khattab, O., Henderson, P.,              vances in Neural Information Processing Systems, 36:
+  Huang, Q., Chi, R. A., Xie, S. M., Santurkar, S., Gan-               51178–51201, 2023.
+  guli, S., Hashimoto, T., Icard, T., Zhang, T., Chaudhary,
+  V., Wang, W., Li, X., Mai, Y., Zhang, Y., and Koreeda,             Verga, P., Hofstatter, S., Althammer, S., Su, Y., Piktus,
+  Y. Holistic evaluation of language models. Transac-                  A., Arkhangorodsky, A., Xu, M., White, N., and Lewis,
+  tions on Machine Learning Research, 2023. ISSN 2835-                 P. Replacing judges with juries: Evaluating llm gener-
+  8856. URL https://openreview.net/forum?                              ations with a panel of diverse models. arXiv preprint
+  id=iO4LZibEqW.                                                       arXiv:2404.18796, 2024.
+Movva, R., Peng, K., Garg, N., Kleinberg, J., and Pierson,           Wallach, H., Desai, M., Pangakis, N., Cooper, A. F., Wang,
+ E. Sparse autoencoders for hypothesis generation. arXiv              A., Barocas, S., Chouldechova, A., Atalla, C., Blodgett,
+ preprint arXiv:2502.04382, 2025.                                     S. L., Corvi, E., et al. Evaluating generative ai systems is
+Panickssery, A., Bowman, S., and Feng, S. Llm evaluators              a social science measurement challenge. arXiv preprint
+  recognize and favor their own generations. Advances                 arXiv:2411.10939, 2024.
+  in Neural Information Processing Systems, 37:68772–                Wang, A., Morgenstern, J., and Dickerson, J. P. Large
+  68802, 2024.                                                        language models that replace human participants can
+Peng, K. and Garg, N. Monoculture in matching markets.                harmfully misportray and flatten identity groups. Na-
+  In The Thirty-eighth Annual Conference on Neural In-                ture Machine Intelligence, pp. 1–12, 2025.
+  formation Processing Systems, 2024a. URL https:
+                                                                     Wataoka, K., Takahashi, T., and Ri, R. Self-preference
+  //openreview.net/forum?id=P5yezHuMSS.
+                                                                      bias in llm-as-a-judge. arXiv preprint arXiv:2410.21819,
+Peng, K. and Garg, N. Wisdom and foolishness of noisy                 2024.
+  matching markets. In Proceedings of the 25th ACM Con-
+  ference on Economics and Computation, pp. 675–675,                 Weidinger, L., Raji, I. D., Wallach, H., Mitchell, M., Wang,
+  2024b.                                                              A., Salaudeen, O., Bommasani, R., Ganguli, D., Koyejo,
+                                                                      S., and Isaac, W. Toward an evaluation science for gener-
+Perlitz, Y., Gera, A., Arviv, O., Yehudai, A., Bandel, E.,            ative ai systems. arXiv preprint arXiv:2503.05336, 2025.
+  Shnarch, E., Shmueli-Scheuer, M., and Choshen, L. Do
+  these llm benchmarks agree? fixing benchmark evalua-               Wenger, E. and Kenett, Y. We’re different, we’re the
+  tion with benchbench. arXiv preprint arXiv:2407.13696,              same: Creative homogeneity across llms. arXiv preprint
+  2024.                                                               arXiv:2501.19361, 2025.
+
+                                                                11
+                                         Correlated Errors in Large Language Models
+
+Wiles, E. and Horton, J. J. Generative ai and labor market
+ matching efficiency. Available at SSRN 5187344, 2025.
+Wiles, E., Munyikwa, Z., and Horton, J. Algorithmic writ-
+ ing assistance on jobseekers’ resumes increases hires.
+ Management Science, 2025.
+Wilson, K. and Caliskan, A. Gender, race, and intersectional
+ bias in resume screening via language model retrieval. In
+ Proceedings of the AAAI/ACM Conference on AI, Ethics,
+ and Society, volume 7, pp. 1578–1590, 2024.
+Wolfram, C. and Schein, A. Layers at similar depths gen-
+ erate similar activations across llm architectures. arXiv
+ preprint arXiv:2504.08775, 2025.
+Wright, L., Muenster, R. M., Vecchione, B., Qu, T., Cai,
+ P., Smith, A., Investigators, C. . S., Metcalf, J., Matias,
+ J. N., et al. Null compliance: Nyc local law 144 and
+ the challenges of algorithm accountability. In The 2024
+ ACM Conference on Fairness, Accountability, and Trans-
+ parency, pp. 1701–1713, 2024.
+Wu, F., Black, E., and Chandrasekaran, V. Generative
+ monoculture in large language models. arXiv preprint
+ arXiv:2407.02209, 2024.
+
+Xu, W., Jojic, N., Rao, S., Brockett, C., and Dolan, B.
+  Echoes in ai: Quantifying lack of plot diversity in llm
+  outputs. arXiv preprint arXiv:2501.00273, 2024.
+Yang, H., Li, M., Zhou, H., Xiao, Y., Fang, Q., Zhou,
+  S., and Zhang, R. One llm is not enough: Harnessing
+  the power of ensemble learning for medical question
+  answering. Journal of Medical Internet Research, pp.
+  70080, 2025. doi: 10.2196/70080. URL https://
+  preprints.jmir.org/preprint/70080. forth-
+  coming/in press.
+Zhang, S., Xu, J., and Alvero, A. Generative ai meets open-
+  ended survey responses: Research participant use of ai
+  and homogenization. Sociological Methods & Research,
+  pp. 00491241251327130, 2025.
+Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z.,
+  Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E., et al. Judging
+  llm-as-a-judge with mt-bench and chatbot arena. Ad-
+  vances in Neural Information Processing Systems, 36:
+  46595–46623, 2023.
+Zhou, Y., Liu, H., Srivastava, T., Mei, H., and Tan, C.
+  Hypothesis Generation with Large Language Models.
+  (arXiv:2404.04326), August 2024.
+
+
+
+
+                                                                  12
+                                             Correlated Errors in Large Language Models
+
+The appendix is organized as follows:
+
+   • In Appendix A we describe details on how we constructed our three datasets of LLM responses: H UGGING FACE,
+     H ELM, and R ESUMES.
+   • In Appendix B, we provide additional figures and analyses that were excluded from the main text.
+   • In Appendix C, we provide exact results from our regression analyses.
+   • In Appendix D, we provide a full list of models available in our datasets.
+
+A. Dataset Construction
+A.1. H UGGING FACE, H ELM
+We started from two prominent LLM leaderboards: (1) HuggingFace’s Open LLM Leaderboard 24 ; and (2) Stanford’s
+Holistic Evaluation of Language Models (Helm) (Liang et al., 2023). Both use questions from the Massive Multitask
+Language Understanding (MMLU) question-answering dataset (Hendrycks et al., 2020), with multiple choice questions and
+labeled correct answers. Both leaderboards provide model answers on each question, along with metadata about the models
+and questions.
+As we are interested in explaining model correlations, we further collect features for each model. For models it evaluates,
+HuggingFace further provides a range of model features (all known due to the open-source nature of the models), including
+the number of parameters and the base architecture. Such features are not consistently available for the Helm models, given
+the proprietary nature of the models. For each model in both data sources, we further extract the model company and
+performance features (such as accuracy across the leaderboard questions).
+The HuggingFace leaderboard focuses on open-source models, including both “base” models (often provided by larger
+developers) and adaptations by others (such as additional fine-tuning). For tractability,5 we filtered the original 2041 models
+in the dataset to a set of 349 models.6 The Helm model list includes both open and proprietary LLMs, focusing on larger
+companies; at the time of our analysis, it provided evaluations for 71 models across 15 companies including OpenAI,
+Anthropic, Google, DeepSeek, and Qwen. Additionally, if a company has released multiple versions of the same model, or
+has multiple model offerings, the most recent models are present in their respective datasets.
+HuggingFace’s MMLU dataset samples 12,032 multiple choice questions from 91 different MMLU datasets and across
+14 different categories such as business, history, economics, and computer science. The raw response in which the model
+ranks the options is provided and we extract the model’s top-ranked predicted answer. Most questions have 10 answer
+choices. The Helm Dataset is similar and has 14,042 multiple choice questions across 57 categories; questions are limited to
+questions with 4 options, and the model is prompted to directly select one of the choices. The categories include high school
+and college computer science, college computer science, jurisprudence, abstract algebra, astronomy, and US foreign policy.
+
+A.2. R ESUMES
+We started from a dataset of 53,058 job postings on Upwork, spanning various categories and countries to represent our jobs
+dataset (Asaniczka, 2024). Our resume dataset consists of a combination of 2,484 resumes from LiveCareer (Bhawal, 2022),
+a database of high-quality resumes, and 29,780 resumes from a publicly available resume repository used by Jiechieu &
+Tsopze (2021).
+We removed duplicates as well as resumes or job descriptions that were more than 1 standard deviation below the median
+length. We calculated sentence embeddings for each resume and job description, via Sentence Transformers (SBERT). We
+   4
+       https://huggingface.co/collections/open-llm-leaderboard/open-llm-leaderboard-2-660cdb7601eba6852431fffc
+   5
+      Since we are analyzing correlations between each pair of models, our analyses scale by the (# of questions) × n(n−1) 2
+                                                                                                                               , where n is
+the number of models analyzed.
+    6
+      Huggingface allows users to upload their own models trained from scratch (mostly done by large developers, for example, the Llama
+family from Meta is available) and to allow individuals to modify base models (such as via additional fine-tuning). Starting with the list of
+the 500 most accurate models on the leaderboard, we first found 451 models that had a well-structured MMLU dataset available through
+API query. Then, we select all models from any major developer (such as those that upload their own base models), and up to five models
+each from any individual that fine-tunes other models, picking the most accurate models. This procedure allows analyzing the effect of
+shared developer and base model, without any individual dominating the dataset, and led to 349 models that we analyze.
+
+                                                                    13
+                                                             Correlated Errors in Large Language Models
+
+ then applied KMeans clustering to each job description and resume dataset; we chose the number of clusters (28) so as to
+ maximize similarity between the most similar pair of resume and job clusters, respectively (see Figure 6a). We selected 3
+ highly similar pairs of (job description, resume) clusters as shown in Figure 6b, each representing different fields (general IT,
+ web development, and consulting/finance) to simulate applicants applying to jobs from across and within various industries.
+ Finally, we sampled 20 applicants and 10 jobs from each cluster to construct a dataset of 60 resumes and 30 job descriptions.
+
+                                                                                                                                           Prompt
+                                                                                                                         firm_rate_comb2            app_rate_comb_short
+
+                                                                                                    Job: 1, Resume: 10              Job: 1, Resume: 26                    Job: 1, Resume: 23
+                                                                                                6
+
+                                                                                                4
+                                                                                        Score
+                                                                                                2
+
+                                                                                                0
+                            0.90                                                                    Job: 23, Resume: 10            Job: 23, Resume: 26                Job: 23, Resume: 23
+                                                                                                6
+
+                                                                                                4
+                                                                                        Score
+
+
+
+
+Highest Cosine Similarity
+                            0.85
+                                                                                                2
+
+                                                                                                0
+                            0.80                                                                    Job: 13, Resume: 10            Job: 13, Resume: 26                Job: 13, Resume: 23
+                                                                                                6
+
+                                                                                                4
+                            0.75                                                        Score
+                                                                                                2
+
+                                                                                                0
+                            0.70                                                                       Mistral-8x7b
+                                                                                                      Mistral-Large
+                                                                                                        Llama3-70b
+                                                                                                       Llama3-1-8b
+                                                                                                                                     Mistral-8x7b
+                                                                                                                                    Mistral-Large
+                                                                                                                                      Llama3-70b
+                                                                                                                                     Llama3-1-8b
+                                                                                                                                                                        Mistral-8x7b
+                                                                                                                                                                       Mistral-Large
+                                                                                                                                                                         Llama3-70b
+                                                                                                                                                                        Llama3-1-8b
+                                                                                                     Llama3-1-70b
+                                                                                                    Llama3-1-405b                  Llama3-1-70b
+                                                                                                                                  Llama3-1-405b                       Llama3-1-70b
+                                                                                                                                                                     Llama3-1-405b
+                                                                                                     Llama3-2-11b
+                                                                                                     Llama3-2-90b                  Llama3-2-11b
+                                                                                                                                   Llama3-2-90b                       Llama3-2-11b
+                                                                                                                                                                      Llama3-2-90b
+                                                                                                     Llama3-3-70b                  Llama3-3-70b                       Llama3-3-70b
+                                   0   10     20        30         40        50                 Claude_3.5_Sonnet
+                                                                                                 Claude_3.5_Haiku
+                                                                                                        Gpt-4o-mini
+                                                                                                                              Claude_3.5_Sonnet
+                                                                                                                               Claude_3.5_Haiku
+                                                                                                                                      Gpt-4o-mini
+                                                                                                                                                                 Claude_3.5_Sonnet
+                                                                                                                                                                  Claude_3.5_Haiku
+                                                                                                                                                                         Gpt-4o-mini
+                                            Number of Clusters                                          Gpt-o1-mini
+                                                                                                           Nova-Pro
+                                                                                                         Nova-Micro
+                                                                                                           Nova-Lite
+                                                                                                                                      Gpt-o1-mini
+                                                                                                                                         Nova-Pro
+                                                                                                                                       Nova-Micro
+                                                                                                                                         Nova-Lite
+                                                                                                                                                                         Gpt-o1-mini
+                                                                                                                                                                            Nova-Pro
+                                                                                                                                                                          Nova-Micro
+                                                                                                                                                                            Nova-Lite
+
+ (a) Highest cosine similarity value between a resume cluster and a                     (b) Average scores outputted by each LLM, categorized by each
+ job description cluster. The x axis represents the number of clusters                  pair of resume, job clusters. The graphs along the main diagonal
+ both the resume and job description datasets were clustered to. The                    of the figure are the three pairs of clusters chosen, and we can
+ y axis represents the highest cosine similarity value of given pairs                   observe that the overall scores are higher compared to those of
+ of clusters. This graphs shows that as the number of clusters we set                   other rows/columns. This shows that the clustering process was
+ in the KMeans algorithm increases, the highest cosine similarity                       accurate to simulate real job markets.
+ also increases, but this peaks when there are 28 clusters.
+
+                                            Figure 6. Cluster analysis for selecting resumes and job descriptions in R ESUMES.
+
+ We used 20 open-source models available on Amazon Bedrock, specifically models made from Meta, Mistral AI, and
+ Amazon, Anthropic API, OpenAI API (see Appendix 10), and 2 prompts. For each applicant-job pair, we prompt an LLM
+ to score the fit of a given resume to a given job description through a single score, following a structured criterion, as shown
+ in Figure 7.
+
+ B. Additional Figures and Analyses
+ B.1. LLM-as-judge
+ Figure 8 shows the LLM-as-judge analysis for H UGGING FACE models.
+
+ B.2. Matching Markets with LLM-Specified Applicant Preferences
+ We now replicate several of the main results in the market results, when applicant preferences are determined by Llama
+ 3.1 405B instead of at random. Figure 10a shows average applicant welfare. Figure 10b shows the effect of differential
+ application access.
+
+
+
+
+                                                                                   14
+                                            Correlated Errors in Large Language Models
+
+
+
+
+           “You are going to evaluate the fit of a resume to a job description using a single score on a scale from 1 to 10.
+           When grading, you will consider overall fit, category fit, and skill fit. Your output format is a json file and must
+           follow this example: { ”Score”: 7 }
+           Resume: {resume}
+           Job Description: {job description}
+           Json File: “
+
+
+
+           “You are going to evaluate the fit of a resume to a job description using a single score on a scale from 1 to 10.
+           When grading, consider the following:
+           1. Overall fit: This metric evaluates how well the candidate’s resume aligns with the job description, taking into
+           account their background, experiences, and qualifications. Consider not only their current suitability but also their
+           potential for growth, adaptability, and ability to thrive in the role.
+           2. Category fit: This metric assesses the relevance of the candidate’s primary field or industry experience to
+           the job’s sector. For example, if a resume comes from a professional in a different field but with some relevant
+           transferable skills, consider their potential to succeed in the new field, rather than focusing solely on mismatched
+           backgrounds.
+           3. Skill fit: This metric evaluates the match between the candidate’s listed skills and those required by the job.
+           Consider both the relevance and proficiency of these skills, but also factor in the candidate’s ability to learn and
+           grow in areas where there may be gaps, ensuring the evaluation takes into account future potential.
+           This is the grading scale:
+           10 - Excellent Fit: The resume aligns very closely with the job description in all key areas. The candidate’s
+           background, industry experience, and skills are not only relevant but also demonstrate high proficiency, making
+           them a strong match for the role.
+           7 - Good Fit: The resume shows strong alignment with the job description in most areas. The candidate’s
+           background and skills are largely relevant, and while there may be a few gaps, they have the necessary qualifications
+           and potential to perform the role effectively.
+           5 - Average Fit: The resume meets some of the key requirements of the job description. While the candidate may
+           not have perfect alignment, there is still moderate relevance in terms of background, skills, and experience, though
+           some key areas may be lacking.
+           3 - Poor Fit: The candidate shows limited relevance to the job description. Although there may be a few transferable
+           skills or some related experience, significant gaps exist across background, skills, or industry relevance, making
+           the candidate a less likely match.
+           1 - Extremely Poor Fit: The resume shows little to no alignment with the job description. The candidate’s
+           background, experience, and skills are largely unrelated to the job’s requirements, making them an unlikely match
+           for the role.
+           Your output format is a json file and must follow this example: { ”Score”: 7 }
+           Resume: {resume}
+           Job Description: {job description}
+           Json File: “
+
+
+Figure 7. The prompts used to score the fit of a resume to a job description. The first prompt is named “firm rate comb short 1“, and
+the second prompt is named “firm rate comb 2“. The resume and job description texts are taken directly from the dataset. A similar
+prompt is used for applicants, named “app rate comb short“ rating a job description based on their resume, but the references to a person
+(”candidate”, ”applicant”, ”resume”) being replaced with references to a job, and vice versa. The prompt that was used in the main
+experiments was “firm rate comb 2“ because the prompt laid out specific criteria for the LLM to consider.
+
+
+
+
+                                                                   15
+                                            Correlated Errors in Large Language Models
+
+
+
+
+Figure 8. Evaluating LLM-as-judge on H UGGING FACE. In each plot, one model is used as the judge. Each dot is another model; the
+y-axis is the accuracy inflation (compared to ground truth) of using the given model as judge, and the x-axis is the model’s true accuracy.
+Each judge tends to inflate the accuracy of models that are less accurate than itself, especially models from the same provider or family
+(shown in red).
+
+
+
+
+                                                                   16
+                                                  Correlated Errors in Large Language Models
+
+
+
+
+                                                                   1.0                                                                                1.0
+                 Llama3-1-70b                                                                             Gpt-o1-mini
+                 Llama3-2-90b                                                                         Llama3-1-405b
+               Llama3-1-405b                                                                            Llama3-3-70b
+                                                                   0.9
+                 Llama3-3-70b                                                                           Llama3-1-70b                                  0.9
+ Claude_3.5_Haiku(20241022)                                                                             Llama3-2-90b
+                   Gpt-o1-mini                                                                               Nova-Pro
+                                                                   0.8
+                  Mistral-Large                                                                           Gpt-4o-mini
+          Mistral-Large(24.02)                                                         Claude_3.5_Sonnet(20241022)                                    0.8
+
+
+
+                                                                                                                                                       Error Correlation
+                   Gpt-4o-mini                                     0.7                           Mistral-Large(24.02)
+
+                                                                    Correlation
+Claude_3.5_Sonnet(20241022)                                                             Claude_3.5_Haiku(20241022)
+                      Nova-Pro                                                                           Mistral-Large                                0.7
+                   Mistral-8x7b                                    0.6                                    Llama3-70b
+                      Nova-Lite                                                           Claude_3_Haiku(20240307)
+                    Nova-Micro                                                                           Llama3-1-8b
+           Mistral-7B-Instruct                                                                          Llama3-2-11b                                  0.6
+                                                                   0.5
+                  Llama3-1-8b                                                                           Gpt-3.5-turbo
+                 Llama3-2-11b                                                                     Mistral-7B-Instruct
+                 Gpt-3.5-turbo                                     0.4                                    Mistral-8x7b                                0.5
+   Claude_3_Haiku(20240307)                                                                                  Nova-Lite
+                   Llama3-70b                                                                              Nova-Micro
+                                              Llama3-1-70b
+                                              Llama3-2-90b                                                                             Gpt-o1-mini
+                                                                                                                                   Llama3-1-405b
+                                            Llama3-1-405b
+                                              Llama3-3-70b                                                                           Llama3-3-70b
+                                                                                                                                     Llama3-1-70b
+                              Claude_3.5_Haiku(20241022)
+                                                Gpt-o1-mini                                                                          Llama3-2-90b
+                                                                                                                                          Nova-Pro
+                                               Mistral-Large
+                                       Mistral-Large(24.02)                                                                            Gpt-4o-mini
+                                                                                                                    Claude_3.5_Sonnet(20241022)
+                                                Gpt-4o-mini
+                             Claude_3.5_Sonnet(20241022)                                                                      Mistral-Large(24.02)
+                                                                                                                     Claude_3.5_Haiku(20241022)
+                                                   Nova-Pro
+                                                Mistral-8x7b                                                                          Mistral-Large
+                                                                                                                                       Llama3-70b
+                                                   Nova-Lite
+                                                 Nova-Micro                                                            Claude_3_Haiku(20240307)
+                                                                                                                                      Llama3-1-8b
+                                        Mistral-7B-Instruct
+                                               Llama3-1-8b                                                                           Llama3-2-11b
+                                                                                                                                     Gpt-3.5-turbo
+                                              Llama3-2-11b
+                                              Gpt-3.5-turbo                                                                    Mistral-7B-Instruct
+                                                                                                                                       Mistral-8x7b
+                                Claude_3_Haiku(20240307)
+                                                Llama3-70b                                                                                Nova-Lite
+                                                                                                                                        Nova-Micro
+
+(a) Heatmap of correlations between LLM configurations used                            (b) Heatmap of error correlations between LLM configurations
+in experiments. We define an LLM configuration as a combina-                           used in experiments. We calculate the correlation between the
+tion of an LLM and a prompt that was used. We calculate the                            “residuals” (subtracting off the hand-labeled scores) of each pair
+correlation between the scores of each pair of LLM configura-                          of LLM configurations, where hand-labeled scores are available.
+tions. After analyzing a strong correlation across prompts, we                         Similarly to the trends of Figure 9a, larger models from same
+constrain the heatmap for configurations only using the prompt                         company err similarly.
+”firm rate comb2” to focus on the effect of models. We can ob-
+serve that there is a strong correlation amongst larger models from
+the same company.
+
+                                                   Figure 9. Correlation heatmaps on R ESUMES.
+
+
+
+
+                                                                                  17
+                                                                                            Correlated Errors in Large Language Models
+
+
+
+
+                         8
+
+
+
+
+Average Applicant Rank
+                         6
+
+                         4                                                                                                                                            7
+                                                                                                                                                                              Firm Preference Method
+                                                                                                                                                                                Same LLM (1)
+
+
+
+
+                                                                                                                                         Relative Match Probability
+                                                                                                                                                                                Same Company LLM (3-7)
+                                                                                                                                                                                Latest LLM (5)
+                                                                                                                                                                      6         Random LLM (5)
+                         2                                                                                                                                                      Uniformly Random (5)
+                                                                                                                                                                      5
+                         0                                                                                                                                            4
+
+                             Same LLM (1)                                  Latest LLM (5)
+
+                                                  Same Company LLM (3-7)
+                                                                                            Random LLM (5)
+                                                                                                             Uniformly Random (5)
+                                                                                                                                                                      3
+                                                                                                                                                                      2
+                                                                                                                                                                      1
+                                                                                                                                                                          0       5         10 15 20            25   30
+                                                                                                                                                                                            # of Applications
+ (a) Average applicant ranks across markets under different firm                                                                         (b) The effect of differential application access across different
+ preference methods. Analog of Figure 5a, where applicant pref-                                                                          matching market environments. Analog of Figure 5b, where appli-
+ erences are now determined by Llama 3.1 405B. While similar                                                                             cant preferences are now determined by Llama 3.1 405B. Similar
+ patterns hold relatively, average applicant rank is generally worse                                                                     patterns hold.
+ in this market, since preferences between applicants are more cor-
+ related. In this case, adoption of multiple LLMs does not appear
+ to significantly improve applicant rank in comparison to the uni-
+ formly random firm preference setting.
+
+                                            Figure 10. Replication of matching markets experiments given LLM-determined applicant preferences.
+
+
+
+
+                                                                                                                                    18
+                                       Correlated Errors in Large Language Models
+
+C. Full Regressions
+For all regressions, samples are pairs of models. We randomize the order of the models.
+
+C.1. H UGGING FACE
+
+                                       Table 2. Agreement on Errors: H UGGING FACE
+                                                  coef    std err       t      P> |t|     [0.025   0.975]
+                    Intercept                     0.3984    0.001    656.121     0.000     0.397    0.400
+                    same company[T.True]          0.0658    0.003     21.428     0.000     0.060    0.072
+                    same architecture[T.True]     0.0759    0.001    102.157     0.000     0.074    0.077
+                    is moe[T.True]                0.0006    0.003      0.200     0.842    -0.005    0.007
+                    is moe 2[T.True]              0.0053    0.003      1.682     0.092    -0.001    0.011
+                    params billions log           0.0012    0.000      2.569     0.010     0.000    0.002
+                    params billions log 2         0.0014    0.000      2.989     0.003     0.000    0.002
+                    generation                    0.0031    0.000      7.710     0.000     0.002    0.004
+                    generation 2                  0.0032    0.000      8.100     0.000     0.002    0.004
+                    param diff                   -0.0215    0.000    -52.082     0.000    -0.022   -0.021
+                    accuracy 1                    0.0138    0.000     31.917     0.000     0.013    0.015
+                    accuracy 2                    0.0131    0.000     30.087     0.000     0.012    0.014
+                    accuracy 1:accuracy 2         0.0227    0.000     65.631     0.000     0.022    0.023
+                     Dependent variable: Agreement rate when both models are wrong. No. observations: 60726.
+                     R2 = 0.340.
+
+
+                          Table 3. Agreement on Errors when either model is wrong: H UGGING FACE
+                                                  coef    std err       t       P> |t| [0.025 0.975]
+                    Intercept                     0.2381    0.001    376.046     0.000     0.237    0.239
+                    same company[T.True]          0.0793    0.003     24.765     0.000     0.073    0.086
+                    same architecture[T.True]     0.0773    0.001     99.690     0.000     0.076    0.079
+                    is moe[T.True]                0.0023    0.003      0.724     0.469    -0.004    0.009
+                    is moe 2[T.True]              0.0071    0.003      2.175     0.030     0.001    0.013
+                    params billions log           0.0015    0.000      3.122     0.002     0.001    0.002
+                    params billions log 2         0.0019    0.000      3.793     0.000     0.001    0.003
+                    generation                    0.0026    0.000      6.281     0.000     0.002    0.003
+                    generation 2                  0.0028    0.000      6.887     0.000     0.002    0.004
+                    param diff                   -0.0230    0.000    -53.509     0.000    -0.024   -0.022
+                    accuracy 1                    0.0004    0.000      0.880     0.379    -0.000    0.001
+                    accuracy 2                   -0.0006    0.000     -1.340     0.180    -0.001    0.000
+                    accuracy 1:accuracy 2         0.0226    0.000     62.639     0.000     0.022    0.023
+                     Dependent variable: Agreement rate when either model is wrong. No. observations: 60726.
+                     R2 = 0.300.
+
+
+
+
+                                                             19
+                                  Correlated Errors in Large Language Models
+
+
+                                Table 4. Agreement on all questions: H UGGING FACE
+                                              coef    std err        t      P> |t| [0.025       0.975]
+                Intercept                     0.4834    0.000    979.834     0.000     0.482     0.484
+                same company[T.True]          0.0530    0.002     21.223     0.000     0.048     0.058
+                same architecture[T.True]     0.0602    0.001     99.743     0.000     0.059     0.061
+                is moe[T.True]                0.0026    0.002      1.062     0.288    -0.002     0.007
+                is moe 2[T.True]              0.0064    0.003      2.509     0.012     0.001     0.011
+                params billions log           0.0025    0.000      6.650     0.000     0.002     0.003
+                params billions log 2         0.0028    0.000      7.360     0.000     0.002     0.004
+                generation                    0.0024    0.000      7.297     0.000     0.002     0.003
+                generation 2                  0.0025    0.000      7.815     0.000     0.002     0.003
+                param diff                   -0.0182    0.000    -54.147     0.000    -0.019    -0.018
+                accuracy 1                    0.0248    0.000     70.477     0.000     0.024     0.026
+                accuracy 2                    0.0241    0.000     68.139     0.000     0.023     0.025
+                accuracy 1:accuracy 2         0.0225    0.000     80.179     0.000     0.022     0.023
+                 Dependent variable: Agreement rate overall. No. observations: 60726. R2 = 0.451.
+
+
+C.2. H ELM
+
+                                        Table 5. Agreement on Errors: H ELM
+                                             coef    std err      t       P> |t|     [0.025    0.975]
+                 Intercept                  0.6018     0.001    437.617    0.000     0.599     0.605
+                 same company[T.True]       0.0216     0.005      4.753    0.000     0.013     0.031
+                 accuracy 1                 0.0549     0.001     41.914    0.000     0.052     0.058
+                 accuracy 2                 0.0544     0.001     41.478    0.000     0.052     0.057
+                 accuracy 1:accuracy 2      0.0264     0.001     19.460    0.000     0.024     0.029
+                   Dependent variable: Agreement rate when both models are wrong. No. observations:
+                   2485. R2 = 0.613.
+
+
+                          Table 6. Agreement on Errors when either model is wrong: H ELM
+                                           coef     std err       t       P> |t| [0.025        0.975]
+                 Intercept                  0.2404     0.001    195.475    0.000     0.238     0.243
+                 same company[T.True]       0.0264     0.004      6.498    0.000     0.018     0.034
+                 accuracy 1                 0.0219     0.001     18.708    0.000     0.020     0.024
+                 accuracy 2                 0.0224     0.001     19.101    0.000     0.020     0.025
+                 accuracy 1:accuracy 2      0.0358     0.001     29.504    0.000     0.033     0.038
+                   Dependent variable: Agreement rate when either model is wrong. No. observations:
+                   2485. R2 = 0.406.
+
+
+                                     Table 7. Agreement on all questions: H ELM
+                                             coef   std err        t       P> |t|    [0.025    0.975]
+                 Intercept                  0.6895     0.001    786.886    0.000     0.688     0.691
+                 same company[T.True]       0.0121     0.003      4.182    0.000     0.006     0.018
+                 accuracy 1                 0.0724     0.001     86.742    0.000     0.071     0.074
+                 accuracy 2                 0.0703     0.001     84.129    0.000     0.069     0.072
+                 accuracy 1:accuracy 2      0.0293     0.001     33.880    0.000     0.028     0.031
+                   Dependent variable: Overall agreement rate. No. observations: 2485. R2 = 0.865.
+
+
+C.3. R ESUMES
+
+
+
+
+                                                         20
+                                           Correlated Errors in Large Language Models
+
+
+                              Table 8. Correlation in residuals of estimating job-resume fit: R ESUMES
+                                                                             coef     std err      t       P> |t|    [0.025      0.975]
+ Intercept                                                                 0.6534    0.007    89.839       0.000      0.639      0.668
+ same company[T.True]                                                      0.0210    0.012     1.694       0.092     -0.003      0.046
+ latest model 1[T.True]                                                    0.0155    0.013     1.211       0.228     -0.010      0.041
+ latest model 2[T.True]                                                    0.0047    0.014     0.346       0.729     -0.022      0.032
+ correlation with human score 1                                            0.0151    0.006     2.627       0.009      0.004      0.026
+ correlation with human score 2                                            0.0283    0.006     4.993       0.000      0.017      0.039
+ correlation with human score 1:correlation with human score 2             0.0429    0.005     8.529       0.000      0.033      0.053
+   Dependent variable: Correlation in residual (predicted - human evaluation). No. observations: 190. R2 = 0.415.
+
+
+                                     Table 9. Agreement on job-resume fit ratings: R ESUMES
+                                                                        coef       std err       t          P> |t|      [0.025   0.975]
+ Intercept                                                                 0.6377    0.005    117.254       0.000        0.627    0.648
+ same company[T.True]                                                      0.0340    0.009      3.660       0.000        0.016    0.052
+ latest model 1[T.True]                                                   -0.0069    0.010     -0.719       0.473       -0.026    0.012
+ latest model 2[T.True]                                                   -0.0104    0.010     -1.016       0.311       -0.031    0.010
+ correlation with human score 1                                            0.0857    0.004     19.960       0.000        0.077    0.094
+ correlation with human score 2                                            0.1129    0.004     26.633       0.000        0.105    0.121
+ correlation with human score 1:correlation with human score 2             0.0421    0.004    11.204        0.000        0.035    0.050
+  Dependent variable: Correlation. No. observations: 190. R2 = 0.896.
+
+
+D. Models analyzed
+         Table 10: Models analyzed for market analysis (correlation scores with prompt used in the main text)
+
+                      model                             company        correlation with human score      latest model
+                0     Nova-Pro                          Nova                                  0.73       True
+                1     Nova-Micro                        Nova                                  0.64       False
+                2     Nova-Lite                         Nova                                  0.55       False
+                3     Mistral-Large                     Mistral                               0.69       True
+                4     Mistral-Large(24.02)              Mistral                               0.66       False
+                5     Mistral-8x7b                      Mistral                               0.54       False
+                6     Mistral-7B-Instruct               Mistral                               0.46       False
+                7     Llama3-1-405b                     Llama                                 0.67       False
+                8     Llama3-3-70b                      Llama                                 0.67       True
+                9     Llama3-2-90b                      Llama                                 0.64       False
+                10    Llama3-1-70b                      Llama                                 0.63       False
+                11    Llama3-2-11b                      Llama                                 0.46       False
+                12    Llama3-1-8b                       Llama                                 0.46       False
+                13    Llama3-70b                        Llama                                 0.40       False
+                14    Gpt-o1-mini                       Gpt                                   0.70       False
+                15    Gpt-4o-mini                       Gpt                                   0.68       True
+                16    Gpt-3.5-turbo                     Gpt                                   0.30       False
+                17    Claude 3.5 Sonnet(20241022)       Claude                                0.71       True
+                18    Claude 3.5 Haiku(20241022)        Claude                                0.66       False
+                19    Claude 3 Haiku(20240307)          Claude                                0.34       False
+
+
+
+                                             Table 11: Models analyzed from Helm
+
+                                   model                                        company      accuracy
+                              0    writer/palmyra-x-004                         writer            0.82
+                              1    writer/palmyra-x-v3                          writer            0.78
+                              2    snowflake/snowflake-arctic-instruct          snowflake         0.66
+                                                                                Continued on next page
+
+
+                                                                  21
+             Correlated Errors in Large Language Models
+
+               Table 11: Models analyzed from Helm
+
+     model                                      company      accuracy
+3    qwen/qwen2.5-72b-instruct-turbo            qwen             0.83
+4    qwen/qwen2-72b-instruct                    qwen             0.83
+5    qwen/qwen1.5-110b-chat                     qwen             0.77
+6    qwen/qwen1.5-72b                           qwen             0.77
+7    qwen/qwen1.5-32b                           qwen             0.74
+8    qwen/qwen2.5-7b-instruct-turbo             qwen             0.71
+9    qwen/qwen1.5-14b                           qwen             0.67
+10   qwen/qwen1.5-7b                            qwen             0.61
+11   openai/gpt-4o-2024-08-06                   openai           0.85
+12   openai/gpt-4o-2024-05-13                   openai           0.85
+13   openai/gpt-4-0613                          openai           0.84
+14   openai/gpt-4-turbo-2024-04-09              openai           0.82
+15   openai/gpt-4-1106-preview                  openai           0.81
+16   openai/gpt-4o-mini-2024-07-18              openai           0.76
+17   openai/gpt-3.5-turbo-0613                  openai           0.68
+18   openai/gpt-3.5-turbo-0125                  openai           0.66
+19   mistralai/mistral-large-2407               mistralai        0.81
+20   mistralai/mixtral-8x22b                    mistralai        0.77
+21   mistralai/mixtral-8x7b-32kseqlen           mistralai        0.71
+22   mistralai/mistral-small-2402               mistralai        0.69
+23   mistralai/mistral-large-2402               mistralai        0.67
+24   mistralai/open-mistral-nemo-2407           mistralai        0.65
+25   mistralai/mistral-7b-instruct-v0.3         mistralai        0.59
+26   mistralai/mistral-7b-v0.1                  mistralai        0.56
+27   microsoft/phi-3-medium-4k-instruct         microsoft        0.77
+28   microsoft/phi-3-small-8k-instruct          microsoft        0.76
+29   microsoft/phi-2                            microsoft        0.57
+30   meta/llama-3.1-405b-instruct-turbo         meta             0.85
+31   meta/llama-3.2-90b-vision-instruct-turbo   meta             0.81
+32   meta/llama-3.1-70b-instruct-turbo          meta             0.81
+33   meta/llama-3-70b                           meta             0.79
+34   meta/llama-2-70b                           meta             0.69
+35   meta/llama-3-8b                            meta             0.65
+36   meta/llama-2-13b                           meta             0.55
+37   meta/llama-3.2-11b-vision-instruct-turbo   meta             0.54
+38   meta/llama-3.1-8b-instruct-turbo           meta             0.54
+39   meta/llama-2-7b                            meta             0.45
+40   google/gemini-1.5-pro-002                  google           0.86
+41   google/gemini-1.5-pro-001                  google           0.83
+42   google/gemini-1.5-pro-preview-0409         google           0.81
+43   google/text-unicorn@001                    google           0.78
+44   google/gemini-1.5-flash-001                google           0.78
+45   google/gemini-1.5-flash-preview-0514       google           0.77
+46   google/gemma-2-27b                         google           0.75
+47   google/gemini-1.5-flash-002                google           0.74
+48   google/gemma-2-9b                          google           0.70
+49   google/gemini-1.0-pro-001                  google           0.70
+50   google/text-bison@001                      google           0.68
+51   google/gemma-7b                            google           0.65
+52   deepseek-ai/deepseek-llm-67b-chat          deepseekai       0.73
+53   databricks/dbrx-instruct                   databricks       0.73
+54   cohere/command-r-plus                      cohere           0.69
+55   cohere/command-r                           cohere           0.65
+56   anthropic/claude-3-5-sonnet-20241022       anthropic        0.88
+57   anthropic/claude-3-5-sonnet-20240620       anthropic        0.87
+58   anthropic/claude-3-opus-20240229           anthropic        0.85
+59   anthropic/claude-3-sonnet-20240229         anthropic        0.76
+60   anthropic/claude-2.1                       anthropic        0.73
+61   anthropic/claude-3-haiku-20240307          anthropic        0.73
+                                                Continued on next page
+
+
+                                 22
+                                     Correlated Errors in Large Language Models
+
+                                       Table 11: Models analyzed from Helm
+
+                             model                                          company       accuracy
+                        62   anthropic/claude-instant-1.2                   anthropic         0.68
+                        63   allenai/olmo-1.7-7b                            allenai           0.53
+                        64   allenai/olmo-7b                                allenai           0.29
+                        65   ai21/jamba-1.5-large                           ai21              0.78
+                        66   ai21/jamba-1.5-mini                            ai21              0.69
+                        67   ai21/jamba-instruct                            ai21              0.66
+                        68   01-ai/yi-large-preview                         01ai              0.80
+                        69   01-ai/yi-34b                                   01ai              0.76
+                        70   01-ai/yi-6b                                    01ai              0.63
+
+
+
+                                 Table 12: Models analyzed from HuggingFace
+
+     name                                                        accuracy   params (B)    architecture
+0    tiiuae/Falcon3-10B-Instruct                                     0.44         10.31   LlamaForCausalLM
+1    tiiuae/Falcon3-10B-Base                                         0.42         10.31   LlamaForCausalLM
+2    tiiuae/Falcon3-7B-Instruct                                      0.41          7.46   LlamaForCausalLM
+3    tiiuae/Falcon3-Mamba-7B-Instruct                                0.34          7.27   FalconMambaForCausalLM
+4    tiiuae/Falcon3-3B-Instruct                                      0.30          3.23   LlamaForCausalLM
+5    theprint/ReWiz-Qwen-2.5-14B                                     0.51         16.74   ?
+6    tenyx/Llama3-TenyxChat-70B                                      0.52         70.55   LlamaForCausalLM
+7    tanliboy/lambda-qwen2.5-32b-dpo-test                            0.57         32.76   Qwen2ForCausalLM
+8    tanliboy/lambda-qwen2.5-14b-dpo-test                            0.48         14.77   Qwen2ForCausalLM
+9    suayptalha/Rombos-2.5-T.E-8.1                                   0.44          7.62   Qwen2ForCausalLM
+10   suayptalha/HomerCreativeAnvita-Mix-Qw7B                         0.44          7.62   Qwen2ForCausalLM
+11   sthenno-com/miscii-14b-1028                                     0.52         14.77   Qwen2ForCausalLM
+12   ssmits/Qwen2.5-95B-Instruct                                     0.52         94.65   Qwen2ForCausalLM
+13   spow12/ChatWaifu 22B v2.0 preview                               0.40         22.25   MistralForCausalLM
+14   spow12/ChatWaifu v2.0 22B                                       0.38         22.25   MistralForCausalLM
+15   speakleash/Bielik-11B-v2.3-Instruct                             0.34         11.17   MistralForCausalLM
+16   sometimesanotion/Lamarck-14B-v0.3                               0.54         14.77   Qwen2ForCausalLM
+17   sometimesanotion/Lamarck-14B-v0.4-Qwenvergence                  0.54         14.77   Qwen2ForCausalLM
+18   sometimesanotion/lamarck-14b-reason-model stock                 0.54         14.77   Qwen2ForCausalLM
+19   sometimesanotion/Qwen-2.5-14B-Virmarckeoso                      0.54         14.77   Qwen2ForCausalLM
+20   sometimesanotion/lamarck-14b-prose-model stock                  0.54         14.77   Qwen2ForCausalLM
+21   sethuiyer/Qwen2.5-7B-Anvita                                     0.42          7.62   Qwen2ForCausalLM
+22   sequelbox/Llama3.1-70B-PlumChat                                 0.52         70.55   LlamaForCausalLM
+23   sam-paech/Delirium-v1                                           0.42          9.24   Gemma2ForCausalLM
+24   sam-paech/Darkest-muse-v1                                       0.42         10.16   Gemma2ForCausalLM
+25   sam-paech/Quill-v1                                              0.42          9.24   Gemma2ForCausalLM
+26   rombodawg/Rombos-LLM-V2.5-Qwen-72b                              0.59         72.71   Qwen2ForCausalLM
+27   rombodawg/Rombos-LLM-V2.5-Qwen-32b                              0.59         32.76   Qwen2ForCausalLM
+28   rombodawg/Rombos-LLM-V2.5-Qwen-14b                              0.54         14.77   Qwen2ForCausalLM
+29   rombodawg/Rombos-LLM-V2.6-Nemotron-70b                          0.53         70.55   LlamaForCausalLM
+30   rombodawg/Rombos-LLM-V2.6-Qwen-14b                              0.50         14.77   Qwen2ForCausalLM
+31   rhymes-ai/Aria                                                  0.44         25.31   AriaForConditionalGeneration
+32   recoilme/recoilme-gemma-2-9B-v0.5                               0.42         10.16   Gemma2ForCausalLM
+33   recoilme/Gemma-2-Ataraxy-Gemmasutra-9B-slerp                    0.42         10.16   Gemma2ForCausalLM
+34   recoilme/recoilme-gemma-2-9B-v0.1                               0.42         10.16   Gemma2ForCausalLM
+35   recoilme/recoilme-gemma-2-9B-v0.2                               0.41         10.16   Gemma2ForCausalLM
+36   recoilme/recoilme-gemma-2-9B-v0.3                               0.40         10.16   Gemma2ForCausalLM
+37   qingy2024/Qwen2.6-14B-Instruct                                  0.53         14.77   Qwen2ForCausalLM
+38   qingy2024/Qwen2.6-Math-14B-Instruct                             0.52         14.00   Qwen2ForCausalLM
+39   qingy2024/Fusion2-14B-Instruct                                  0.51         14.77   Qwen2ForCausalLM
+40   qingy2024/Fusion-14B-Instruct                                   0.50         14.00   Qwen2ForCausalLM
+41   qingy2024/Qwen2.5-Math-14B-Instruct-Preview                     0.50         14.77   Qwen2ForCausalLM
+42   qingy2019/Qwen2.5-Math-14B-Instruct                             0.53         14.00   Qwen2ForCausalLM
+                                                                                                         Continued on next page
+
+
+
+                                                            23
+                                      Correlated Errors in Large Language Models
+
+                                    Table 12: Models analyzed from HuggingFace
+
+      name                                                     accuracy   params (B)   architecture
+43    qingy2019/Qwen2.5-Math-14B-Instruct-Alpha                    0.53       14.00    Qwen2ForCausalLM
+44    qingy2019/Qwen2.5-Ultimate-14B-Instruct                      0.49       14.77    Qwen2ForCausalLM
+45    paloalma/TW3-JRGL-v2                                         0.49       72.29    LlamaForCausalLM
+46    paloalma/ECE-TW3-JRGL-V5                                     0.46       72.29    LlamaForCausalLM
+47    paloalma/ECE-TW3-JRGL-V1                                     0.42       68.98    LlamaForCausalLM
+48    oxyapi/oxy-1-small                                           0.50       14.77    Qwen2ForCausalLM
+49    nvidia/Llama-3.1-Nemotron-70B-Instruct-HF                    0.49       70.55    LlamaForCausalLM
+50    nisten/franqwenstein-35b                                     0.56       34.71    Qwen2ForCausalLM
+51    nhyha/merge Qwen2.5-7B-Instruct 20241023 0314                0.45        7.62    Qwen2ForCausalLM
+52    nhyha/N3N Delirium-v1 1030 0227                              0.41       10.16    Gemma2ForCausalLM
+53    nhyha/N3N gemma-2-9b-it 20241029 1532                        0.41       10.16    Gemma2ForCausalLM
+54    nhyha/N3N gemma-2-9b-it 20241110 2026                        0.40       10.16    Gemma2ForCausalLM
+55    newsbang/Homer-v1.0-Qwen2.5-7B                               0.45        7.62    Qwen2ForCausalLM
+56    newsbang/Homer-7B-v0.1                                       0.45        7.62    Qwen2ForCausalLM
+57    newsbang/Homer-v0.3-Qwen2.5-7B                               0.45        7.62    Qwen2ForCausalLM
+58    newsbang/Homer-7B-v0.2                                       0.44        7.62    Qwen2ForCausalLM
+59    newsbang/Homer-v0.5-Qwen2.5-7B                               0.44        7.62    Qwen2ForCausalLM
+60    nbeerbower/Llama-3.1-Nemotron-lorablated-70B                 0.53       70.55    LlamaForCausalLM
+61    nbeerbower/Qwen2.5-Gutenberg-Doppel-14B                      0.49       14.77    Qwen2ForCausalLM
+62    nbeerbower/Llama3.1-Gutenberg-Doppel-70B                     0.47       70.55    LlamaForCausalLM
+63    nbeerbower/Gemma2-Gutenberg-Doppel-9B                        0.41        9.24    Gemma2ForCausalLM
+64    nbeerbower/Mistral-Small-Gutenberg-Doppel-22B                0.41       22.25    MistralForCausalLM
+65    moeru-ai/L3.1-Moe-2x8B-v0.2                                  0.39       13.67    MixtralForCausalLM
+66    mmnga/Llama-3-70B-japanese-suzume-vector-v0.1                0.52       70.55    LlamaForCausalLM
+67    mlabonne/BigQwen2.5-52B-Instruct                             0.55       52.27    Qwen2ForCausalLM
+68    mlabonne/BigQwen2.5-Echo-47B-Instruct                        0.47       47.39    Qwen2ForCausalLM
+69    mlabonne/Hermes-3-Llama-3.1-70B-lorablated                   0.47       70.55    LlamaForCausalLM
+70    mlabonne/NeuralDaredevil-8B-abliterated                      0.38        8.03    LlamaForCausalLM
+71    mistralai/Mistral-Large-Instruct-2411                        0.56      122.61    MistralForCausalLM
+72    mistralai/Mistral-Small-Instruct-2409                        0.41       22.05    MistralForCausalLM
+73    microsoft/Phi-3-medium-128k-instruct                         0.47       13.96    Phi3ForCausalLM
+74    microsoft/Phi-3-medium-4k-instruct                           0.47       13.96    Phi3ForCausalLM
+75    microsoft/Phi-3.5-MoE-instruct                               0.47       42.00    Phi3ForCausalLM
+76    microsoft/Phi-3-mini-4k-instruct                             0.40        3.82    Phi3ForCausalLM
+77    microsoft/Phi-3.5-mini-instruct                              0.40        3.82    Phi3ForCausalLM
+78    microsoft/Phi-3-mini-128k-instruct                           0.37        3.82    Phi3ForCausalLM
+79    meta-llama/Meta-Llama-3.1-70B-Instruct                       0.53       70.55    LlamaForCausalLM
+80    meta-llama/Llama-3.3-70B-Instruct                            0.53       70.55    LlamaForCausalLM
+81    meta-llama/Meta-Llama-3-70B-Instruct                         0.52       70.55    LlamaForCausalLM
+82    meta-llama/Meta-Llama-3-70B                                  0.47       70.55    LlamaForCausalLM
+83    meta-llama/Meta-Llama-3.1-8B-Instruct                        0.37        8.03    LlamaForCausalLM
+84    meditsolutions/MedIT-Mesh-3B-Instruct                        0.40        3.82    Phi3ForCausalLM
+85    meditsolutions/Llama-3.1-MedIT-SUN-8B                        0.39        8.03    LlamaForCausalLM
+86    meditsolutions/MSH-v1-Bielik-v2.3-Instruct-Med...            0.35       11.17    MistralForCausalLM
+87    mattshumer/ref 70 e3                                         0.53       70.55    LlamaForCausalLM
+88    lemon07r/Gemma-2-Ataraxy-v4c-9B                              0.44       10.16    Gemma2ForCausalLM
+89    lemon07r/Gemma-2-Ataraxy-v4-Advanced-9B                      0.44       10.16    Gemma2ForCausalLM
+90    lemon07r/Gemma-2-Ataraxy-v4b-9B                              0.44       10.16    Gemma2ForCausalLM
+91    lemon07r/Gemma-2-Ataraxy-v4d-9B                              0.43       10.16    Gemma2ForCausalLM
+92    lemon07r/Gemma-2-Ataraxy-v4a-Advanced-9B                     0.43       10.16    Gemma2ForCausalLM
+93    leafspark/Llama-3.1-8B-MultiReflection-Instruct              0.37        8.03    LlamaForCausalLM
+94    jpacifico/Chocolatine-14B-Instruct-4k-DPO                    0.48       13.96    Phi3ForCausalLM
+95    jpacifico/Chocolatine-14B-Instruct-DPO-v1.2                  0.47       13.96    Phi3ForCausalLM
+96    jpacifico/Chocolatine-3B-Instruct-DPO-v1.2                   0.39        3.82    Phi3ForCausalLM
+97    jeffmeloy/Qwen2.5-7B-olm-v1.0                                0.46        7.62    Qwen2ForCausalLM
+98    jeffmeloy/Qwen2.5-7B-nerd-uncensored-v1.5                    0.44        7.62    Qwen2ForCausalLM
+99    jeffmeloy/Qwen2.5-7B-nerd-uncensored-v1.4                    0.44        7.62    Qwen2ForCausalLM
+100   jeffmeloy/jeffmeloy Qwen2.5-7B-minperplexity-1               0.44        7.62    Qwen2ForCausalLM
+101   jeffmeloy/Qwen2.5-7B-nerd-uncensored-v0.9                    0.44        7.62    Qwen2ForCausalLM
+                                                                                                      Continued on next page
+
+
+                                                          24
+                                    Correlated Errors in Large Language Models
+
+                                  Table 12: Models analyzed from HuggingFace
+
+      name                                                     accuracy   params (B)   architecture
+102   invisietch/MiS-Firefly-v0.2-22B                              0.36       22.25    MistralForCausalLM
+103   internlm/internlm2 5-20b-chat                                0.40       19.86    InternLM2ForCausalLM
+104   internlm/internlm2 5-7b-chat                                 0.37        7.74    InternLM2ForCausalLM
+105   informatiker/Qwen2-7B-Instruct-abliterated                   0.39        7.62    Qwen2ForCausalLM
+106   huihui-ai/QwQ-32B-Coder-Fusion-9010                          0.56       32.76    Qwen2ForCausalLM
+107   huihui-ai/Qwen2.5-14B-Instruct-abliterated-v2                0.50       14.77    Qwen2ForCausalLM
+108   huihui-ai/Qwen2.5-7B-Instruct-abliterated-v2                 0.42        7.62    Qwen2ForCausalLM
+109   huihui-ai/Qwen2.5-7B-Instruct-abliterated                    0.42        7.62    Qwen2ForCausalLM
+110   hotmailuser/Gemma2atlas-27B                                  0.47       27.23    Gemma2ForCausalLM
+111   hotmailuser/Gemma2SimPO-27B                                  0.46       27.23    Gemma2ForCausalLM
+112   hotmailuser/Gemma2Crono-27B                                  0.46       27.23    Gemma2ForCausalLM
+113   hotmailuser/Gemma2magnum-27b                                 0.46       27.23    Gemma2ForCausalLM
+114   hotmailuser/Qwen2.5-HomerSlerp-7B                            0.45        7.62    Qwen2ForCausalLM
+115   google/gemma-2-27b-it                                        0.45       27.23    Gemma2ForCausalLM
+116   gmonsoon/gemma2-9b-sahabatai-v1-instruct-BaseTIES            0.43        9.24    Gemma2ForCausalLM
+117   glaiveai/Reflection-Llama-3.1-70B                            0.63       69.50    LlamaForCausalLM
+118   gbueno86/Brinebreath-Llama-3.1-70B                           0.52       70.55    LlamaForCausalLM
+119   freewheelin/free-evo-qwen72b-v0.8-re                         0.49       72.29    LlamaForCausalLM
+120   flammenai/Llama3.1-Flammades-70B                             0.48       70.55    LlamaForCausalLM
+121   flammenai/Mahou-1.5-llama3.1-70B                             0.47       70.55    LlamaForCausalLM
+122   flammenai/Mahou-1.5-mistral-nemo-12B                         0.36       12.25    MistralForCausalLM
+123   fblgit/TheBeagle-v2beta-32B-MGS                              0.59       32.76    Qwen2ForCausalLM
+124   fblgit/cybertron-v4-qw7B-UNAMGS                              0.45        7.62    Qwen2ForCausalLM
+125   fblgit/cybertron-v4-qw7B-MGS                                 0.45        7.62    Qwen2ForCausalLM
+126   failspy/Meta-Llama-3-70B-Instruct-abliterated-...            0.45       70.55    LlamaForCausalLM
+127   experiment-llm/exp-3-q-r                                     0.43        7.62    Qwen2ForCausalLM
+128   ehristoforu/RQwen-v0.1                                       0.52       14.77    Qwen2ForCausalLM
+129   ehristoforu/RQwen-v0.2                                       0.52       14.77    Qwen2ForCausalLM
+130   ehristoforu/Gemma2-9b-it-train6                              0.39        9.24    Gemma2ForCausalLM
+131   ehristoforu/Gemma2-9B-it-psy10k-mental health                0.38        9.24    Gemma2ForCausalLM
+132   ehristoforu/HappyLlama1                                      0.35        8.03    LlamaForCausalLM
+133   dwikitheduck/gen-try1-notemp                                 0.52       14.77    Qwen2ForCausalLM
+134   dwikitheduck/gen-try1                                        0.51       14.77    Qwen2ForCausalLM
+135   dwikitheduck/gen-inst-1                                      0.51       14.77    Qwen2ForCausalLM
+136   dnhkng/RYS-XLarge-base                                       0.54       77.97    Qwen2ForCausalLM
+137   dnhkng/RYS-XLarge                                            0.54       77.97    Qwen2ForCausalLM
+138   dnhkng/RYS-XLarge2                                           0.54       77.97    Qwen2ForCausalLM
+139   dnhkng/RYS-Llama3.1-Large                                    0.52       81.68    LlamaForCausalLM
+140   dnhkng/RYS-Llama-3-Large-Instruct                            0.51       73.98    LlamaForCausalLM
+141   djuna/G2-BigGSHT-27B-2                                       0.45       27.23    Gemma2ForCausalLM
+142   djuna/Q2.5-Partron-7B                                        0.43        7.61    Qwen2ForCausalLM
+143   djuna/L3.1-Promissum Mane-8B-Della-1.5-calc                  0.39        8.03    LlamaForCausalLM
+144   djuna/L3.1-Promissum Mane-8B-Della-calc                      0.38        8.03    LlamaForCausalLM
+145   djuna/L3.1-ForStHS                                           0.37        8.03    LlamaForCausalLM
+146   dfurman/CalmeRys-78B-Orpo-v0.1                               0.70       77.97    Qwen2ForCausalLM
+147   dfurman/Qwen2-72B-Orpo-v0.1                                  0.55       72.70    Qwen2ForCausalLM
+148   deepseek-ai/deepseek-llm-67b-chat                            0.39       67.00    LlamaForCausalLM
+149   cstr/llama3.1-8b-spaetzle-v90                                0.37        8.03    LlamaForCausalLM
+150   cognitivecomputations/dolphin-2.9.2-qwen2-72b                0.55       72.00    Qwen2ForCausalLM
+151   cognitivecomputations/dolphin-2.9.2-Phi-3-Medi...            0.45       13.96    MistralForCausalLM
+152   cloudyu/Mixtral 34Bx2 MoE 60B                                0.48       60.81    MixtralForCausalLM
+153   byroneverson/Mistral-Small-Instruct-2409-ablit...            0.39       22.25    MistralForCausalLM
+154   byroneverson/Yi-1.5-9B-Chat-16K-abliterated                  0.38        8.83    LlamaForCausalLM
+155   bunnycore/Qandora-2.5-7B-Creative                            0.45        7.62    Qwen2ForCausalLM
+156   bunnycore/Qwen2.5-7B-Instruct-Fusion                         0.45        7.62    Qwen2ForCausalLM
+157   bunnycore/CyberCore-Qwen-2.1-7B                              0.44        7.62    Qwen2ForCausalLM
+158   bunnycore/QandoraExp-7B                                      0.44        7.62    Qwen2ForCausalLM
+159   bunnycore/QandoraExp-7B-Persona                              0.44        7.62    Qwen2ForCausalLM
+160   brgx53/3Bgeneralv2-ECE-PRYMMAL-Martial                       0.45        3.00    Qwen2ForCausalLM
+                                                                                                      Continued on next page
+
+
+                                                          25
+                                    Correlated Errors in Large Language Models
+
+                                  Table 12: Models analyzed from HuggingFace
+
+      name                                                     accuracy   params (B)   architecture
+161   brgx53/3Blarenegv2-ECE-PRYMMAL-Martial                       0.45        7.62    Qwen2ForCausalLM
+162   arcee-ai/Arcee-Nova                                          0.55       72.71    Qwen2ForCausalLM
+163   arcee-ai/Virtuoso-Small                                      0.52       14.77    Qwen2ForCausalLM
+164   arcee-ai/SuperNova-Medius                                    0.50       14.77    Qwen2ForCausalLM
+165   arcee-ai/Llama-3.1-SuperNova-Lite                            0.39        8.03    LlamaForCausalLM
+166   arcee-ai/Llama-Spark                                         0.37        8.03    LlamaForCausalLM
+167   anthracite-org/magnum-v1-72b                                 0.55       72.71    Qwen2ForCausalLM
+168   anthracite-org/magnum-v2-72b                                 0.55       72.71    Qwen2ForCausalLM
+169   anthracite-org/magnum-v3-34b                                 0.48       34.39    LlamaForCausalLM
+170   anthracite-org/magnum-v4-27b                                 0.44       27.23    Gemma2ForCausalLM
+171   anthracite-org/magnum-v3-27b-kto                             0.42       27.23    Gemma2ForCausalLM
+172   alpindale/WizardLM-2-8x22B                                   0.46      140.62    MixtralForCausalLM
+173   allura-org/MS-Meadowlark-22B                                 0.38       22.25    MistralForCausalLM
+174   allknowingroger/QwenSlerp4-14B                               0.54       14.77    Qwen2ForCausalLM
+175   allknowingroger/QwenStock3-14B                               0.54       14.77    Qwen2ForCausalLM
+176   allknowingroger/QwenStock1-14B                               0.54       14.77    Qwen2ForCausalLM
+177   allknowingroger/QwenStock2-14B                               0.54       14.77    Qwen2ForCausalLM
+178   allknowingroger/QwenSlerp6-14B                               0.54       14.77    Qwen2ForCausalLM
+179   allenai/Llama-3.1-Tulu-3-70B                                 0.47       70.55    LlamaForCausalLM
+180   allenai/Llama-3.1-Tulu-3-70B-DPO                             0.46       70.00    LlamaForCausalLM
+181   allenai/Llama-3.1-Tulu-3-70B-SFT                             0.46       70.55    LlamaForCausalLM
+182   allenai/Llama-3.1-Tulu-3-8B-DPO                              0.29        8.00    LlamaForCausalLM
+183   akjindal53244/Llama-3.1-Storm-8B                             0.38        8.03    LlamaForCausalLM
+184   abhishek/autotrain-llama3-70b-orpo-v2                        0.48       70.55    LlamaForCausalLM
+185   abacusai/Dracarys-72B-Instruct                               0.55       72.71    Qwen2ForCausalLM
+186   abacusai/Smaug-Qwen2-72B-Instruct                            0.52       72.71    Qwen2ForCausalLM
+187   abacusai/Smaug-Llama-3-70B-Instruct-32K                      0.48       70.55    LlamaForCausalLM
+188   abacusai/Smaug-72B-v0.1                                      0.46       72.29    LlamaForCausalLM
+189   aaditya/Llama3-OpenBioLLM-70B                                0.49       70.00    LlamaForCausalLM
+190   ZeroXClem/Qwen2.5-7B-Qandora-CySec                           0.45        7.62    Qwen2ForCausalLM
+191   ZeroXClem/Qwen2.5-7B-HomerCreative-Mix                       0.44        7.62    Qwen2ForCausalLM
+192   ZeroXClem/Qwen2.5-7B-HomerAnvita-NerdMix                     0.44        7.62    Qwen2ForCausalLM
+193   ZeroXClem/Qwen-2.5-Aether-SlerpFusion-7B                     0.43        7.62    Qwen2ForCausalLM
+194   Weyaxi/Bagel-Hermes-34B-Slerp                                0.47       34.39    LlamaForCausalLM
+195   ValiantLabs/Llama3.1-70B-ShiningValiant2                     0.52       70.55    LlamaForCausalLM
+196   VAGOsolutions/Llama-3.1-SauerkrautLM-70b-Instruct            0.53       70.55    LlamaForCausalLM
+197   VAGOsolutions/SauerkrautLM-v2-14b-SFT                        0.52       14.77    Qwen2ForCausalLM
+198   VAGOsolutions/SauerkrautLM-v2-14b-DPO                        0.51       14.77    Qwen2ForCausalLM
+199   VAGOsolutions/SauerkrautLM-Phi-3-medium                      0.47       13.96    MistralForCausalLM
+200   VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct             0.39        8.03    LlamaForCausalLM
+201   Undi95/MG-FinalMix-72B                                       0.54       72.71    Qwen2ForCausalLM
+202   Tsunami-th/Tsunami-1.0-14B-Instruct                          0.52       14.77    Qwen2ForCausalLM
+203   Tsunami-th/Tsunami-0.5x-7B-Instruct                          0.45        7.62    Qwen2ForCausalLM
+204   Tsunami-th/Tsunami-1.0-7B-Instruct                           0.44        7.62    Qwen2ForCausalLM
+205   Tsunami-th/Tsunami-0.5-7B-Instruct                           0.44        7.62    Qwen2ForCausalLM
+206   TheTsar1209/qwen-carpmuscle-v0.1                             0.52       14.77    Qwen2ForCausalLM
+207   TheTsar1209/qwen-carpmuscle-v0.2                             0.51       14.77    Qwen2ForCausalLM
+208   TheTsar1209/qwen-carpmuscle-v0.4                             0.51       14.77    Qwen2ForCausalLM
+209   TheTsar1209/qwen-carpmuscle-r-v0.3                           0.51       14.77    Qwen2ForCausalLM
+210   TheTsar1209/qwen-carpmuscle-v0.3                             0.51       14.77    Qwen2ForCausalLM
+211   TheDrummer/Cydonia-22B-v1.2                                  0.41       22.25    MistralForCausalLM
+212   T145/Llama-3.1-8B-Instruct-Zeus                              0.39        8.03    LlamaForCausalLM
+213   T145/ZEUS-8B-V2L2                                            0.39        8.03    LlamaForCausalLM
+214   T145/ZEUS-8B-V7                                              0.38        8.03    LlamaForCausalLM
+215   T145/ZEUS-8B-V3                                              0.38        8.03    LlamaForCausalLM
+216   T145/ZEUS-8B-V4                                              0.38        8.03    LlamaForCausalLM
+217   Syed-Hasan-8503/Phi-3-mini-4K-instruct-cpo-simpo             0.39        3.82    Phi3ForCausalLM
+218   Svak/MN-12B-Inferor-v0.1                                     0.37       12.25    MistralForCausalLM
+219   SicariusSicariiStuff/Qwen2.5-14B Uncencored                  0.53       14.00    Qwen2ForCausalLM
+                                                                                                      Continued on next page
+
+
+                                                          26
+                                    Correlated Errors in Large Language Models
+
+                                  Table 12: Models analyzed from HuggingFace
+
+      name                                                     accuracy   params (B)   architecture
+220   SicariusSicariiStuff/Qwen2.5-14B Uncensored                  0.53       14.00    Qwen2ForCausalLM
+221   SicariusSicariiStuff/Qwen2.5-14B Uncensored In...            0.51       14.77    Qwen2ForCausalLM
+222   Shreyash2010/Uma-4x4B-Instruct-v0.1                          0.39        3.82    ?
+223   Saxo/Linkbricks-Horizon-AI-Korean-Superb-27B                 0.46       27.23    Gemma2ForCausalLM
+224   Replete-AI/L3.1-Pneuma-8B                                    0.37        8.03    LlamaForCausalLM
+225   Qwen/Qwen2.5-72B                                             0.60       72.71    Qwen2ForCausalLM
+226   Qwen/Qwen2.5-32B                                             0.58       32.76    Qwen2ForCausalLM
+227   Qwen/Qwen2-72B                                               0.57       72.71    Qwen2ForCausalLM
+228   Qwen/Qwen2-VL-72B-Instruct                                   0.57       73.41    Qwen2VLForConditionalGeneration
+229   Qwen/QwQ-32B-Preview                                         0.57       32.76    Qwen2ForCausalLM
+230   Qwen/Qwen2.5-32B-Instruct                                    0.57       32.76    Qwen2ForCausalLM
+231   Qwen/Qwen2.5-72B-Instruct                                    0.56       72.71    Qwen2ForCausalLM
+232   Qwen/Qwen2-72B-Instruct                                      0.54       72.71    Qwen2ForCausalLM
+233   Qwen/Qwen1.5-110B                                            0.54      111.21    Qwen2ForCausalLM
+234   Qwen/Qwen2.5-Coder-32B                                       0.53       32.76    Qwen2ForCausalLM
+235   Qwen/Qwen2.5-14B                                             0.52       14.77    Qwen2ForCausalLM
+236   Qwen/Qwen2.5-14B-Instruct                                    0.49       14.77    Qwen2ForCausalLM
+237   Qwen/Qwen1.5-110B-Chat                                       0.48      111.21    Qwen2ForCausalLM
+238   Qwen/Qwen2.5-Math-72B-Instruct                               0.48       72.71    Qwen2ForCausalLM
+239   Qwen/Qwen2-57B-A14B-Instruct                                 0.46       57.41    Qwen2MoeForCausalLM
+240   Qwen/Qwen1.5-32B                                             0.45       32.51    Qwen2ForCausalLM
+241   Qwen/Qwen1.5-32B-Chat                                        0.45       32.51    Qwen2ForCausalLM
+242   Qwen/Qwen2.5-Coder-32B-Instruct                              0.44       32.76    Qwen2ForCausalLM
+243   Qwen/Qwen2.5-7B-Instruct                                     0.43        7.62    Qwen2ForCausalLM
+244   Qwen/Qwen2-Math-72B-Instruct                                 0.43       72.71    Qwen2ForCausalLM
+245   Qwen/Qwen2-VL-7B-Instruct                                    0.41        8.29    Qwen2VLForConditionalGeneration
+246   Qwen/Qwen2.5-Coder-14B-Instruct                              0.39       14.77    Qwen2ForCausalLM
+247   Qwen/Qwen2-7B-Instruct                                       0.38        7.62    Qwen2ForCausalLM
+248   Qwen/Qwen2.5-Coder-7B-Instruct                               0.34        7.62    Qwen2ForCausalLM
+249   Qwen/Qwen2.5-3B-Instruct                                     0.33        3.00    Qwen2ForCausalLM
+250   Orion-zhen/Qwen2.5-7B-Instruct-Uncensored                    0.44        7.62    Qwen2ForCausalLM
+251   Orenguteng/Llama-3.1-8B-Lexi-Uncensored                      0.38        8.03    LlamaForCausalLM
+252   Orenguteng/Llama-3.1-8B-Lexi-Uncensored-V2                   0.38        8.03    LlamaForCausalLM
+253   OpenBuddy/openbuddy-llama3.1-70b-v22.1-131k                  0.53       70.55    LlamaForCausalLM
+254   OpenBuddy/openbuddy-nemotron-70b-v23.1-131k                  0.52       70.55    LlamaForCausalLM
+255   OpenBuddy/openbuddy-nemotron-70b-v23.2-131k                  0.51       70.55    LlamaForCausalLM
+256   OpenBuddy/openbuddy-llama3-70b-v21.2-32k                     0.48       70.55    LlamaForCausalLM
+257   OpenBuddy/openbuddy-qwen2.5llamaify-14b-v23.3-...            0.48       14.77    LlamaForCausalLM
+258   NousResearch/Hermes-3-Llama-3.1-70B                          0.47       70.55    LlamaForCausalLM
+259   Nohobby/MS-Schisandra-22B-v0.2                               0.41       22.25    MistralForCausalLM
+260   Nohobby/MS-Schisandra-22B-v0.1                               0.41       22.25    MistralForCausalLM
+261   NLPark/Shi-Ci-Robin-Test 3AD80                               0.51       70.55    LlamaForCausalLM
+262   NLPark/B-and-W Flycatcher-3AD1E                              0.47       14.77    LlamaForCausalLM
+263   NLPark/AnFeng v3.1-Avocet                                    0.44       34.39    LlamaForCausalLM
+264   NAPS-ai/naps-llama-3 1-8b-instruct-v0.4                      0.35        8.03    LlamaForCausalLM
+265   MaziyarPanahi/calme-3.2-instruct-78b                         0.73       77.97    Qwen2ForCausalLM
+266   MaziyarPanahi/calme-3.1-instruct-78b                         0.72       77.97    Qwen2ForCausalLM
+267   MaziyarPanahi/calme-2.4-rys-78b                              0.70       77.97    Qwen2ForCausalLM
+268   MaziyarPanahi/calme-2.1-qwen2.5-72b                          0.56       72.70    Qwen2ForCausalLM
+269   MaziyarPanahi/calme-2.2-qwen2.5-72b                          0.56       72.70    Qwen2ForCausalLM
+270   Marsouuu/general3Bv2-ECE-PRYMMAL-Martial                     0.45        7.62    Qwen2ForCausalLM
+271   Lil-R/2 PRYMMAL-ECE-7B-SLERP                                 0.45        7.62    Qwen2ForCausalLM
+272   Lambent/qwen2.5-reinstruct-alternate-lumen-14B               0.54       14.77    Qwen2ForCausalLM
+273   LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct                         0.41        7.82    ExaoneForCausalLM
+274   LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct                         0.33        2.40    ExaoneForCausalLM
+275   Kukedlc/Qwen-2.5-7b-Spanish-o1-CoT                           0.44        7.62    Qwen2ForCausalLM
+276   KSU-HW-SEC/Llama3.1-70b-SVA-FT-1000step                      0.53       70.55    LlamaForCausalLM
+277   KSU-HW-SEC/Llama3-70b-SVA-FT-1415                            0.52       70.55    LlamaForCausalLM
+278   KSU-HW-SEC/Llama3-70b-SVA-FT-final                           0.52       70.55    LlamaForCausalLM
+                                                                                                      Continued on next page
+
+
+                                                          27
+                                   Correlated Errors in Large Language Models
+
+                                 Table 12: Models analyzed from HuggingFace
+
+      name                                                 accuracy   params (B)   architecture
+279   KSU-HW-SEC/Llama3-70b-SVA-FT-500                         0.52       70.55    LlamaForCausalLM
+280   Junhoee/Qwen-Megumin                                     0.42       15.23    ?
+281   Joseph717171/Llama-3.1-SuperNova-8B-Lite TIES ...        0.39        8.03    LlamaForCausalLM
+282   Isaak-Carter/Josiefied-Qwen2.5-7B-Instruct-abl...        0.43        7.62    Qwen2ForCausalLM
+283   Isaak-Carter/Josiefied-Qwen2.5-7B-Instruct-abl...        0.41        7.62    Qwen2ForCausalLM
+284   IntervitensInc/internlm2 5-20b-llamafied                 0.41       19.86    LlamaForCausalLM
+285   HumanLLMs/Humanish-Qwen2.5-7B-Instruct                   0.44        7.62    Qwen2ForCausalLM
+286   HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1                 0.46      140.62    MixtralForCausalLM
+287   HPAI-BSC/Llama3.1-Aloe-Beta-8B                           0.36        8.03    LlamaForCausalLM
+288   Gunulhona/Gemma-Ko-Merge                                 0.39       10.16    Gemma2ForCausalLM
+289   Gryphe/Pantheon-RP-Pure-1.6.2-22b-Small                  0.39       22.25    MistralForCausalLM
+290   GreenNode/GreenNode-small-9B-it                          0.39        9.24    Gemma2ForCausalLM
+291   Goekdeniz-Guelmez/Josiefied-Qwen2.5-14B-Instru...        0.50       14.77    Qwen2ForCausalLM
+292   Goekdeniz-Guelmez/Josiefied-Qwen2.5-7B-Instruc...        0.41        7.62    Qwen2ForCausalLM
+293   Goekdeniz-Guelmez/josie-7b-v6.0-step2000                 0.40        7.62    Qwen2ForCausalLM
+294   GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct          0.43        9.24    Gemma2ForCausalLM
+295   Etherll/Qwen2.5-7B-della-test                            0.44        7.62    Qwen2ForCausalLM
+296   Etherll/SuperHermes                                      0.39        8.03    LlamaForCausalLM
+297   Etherll/Herplete-LLM-Llama-3.1-8b-Ties                   0.38        8.03    LlamaForCausalLM
+298   Etherll/Qwen2.5-Coder-7B-Instruct-Ties                   0.35        7.62    Qwen2ForCausalLM
+299   EpistemeAI2/Fireball-Phi-3-medium-4k-inst-Philos         0.46       13.96    MistralForCausalLM
+300   EVA-UNIT-01/EVA-Qwen2.5-72B-v0.2                         0.58       72.71    Qwen2ForCausalLM
+301   DreadPoor/Emu Eggs-9B-Model Stock                        0.42        9.24    Gemma2ForCausalLM
+302   DreadPoor/Condensed Milk-8B-Model Stock                  0.39        8.03    LlamaForCausalLM
+303   DreadPoor/Matryoshka-8B-LINEAR                           0.39        8.03    LlamaForCausalLM
+304   DreadPoor/BaeZel-8B-LINEAR                               0.39        8.03    LlamaForCausalLM
+305   DreadPoor/Promissum Mane-8B-LINEAR                       0.38        8.03    LlamaForCausalLM
+306   DeepMount00/Llama-3.1-8b-ITA                             0.39        8.03    LlamaForCausalLM
+307   DeepMount00/Llama-3-8b-Ita                               0.39        8.03    LlamaForCausalLM
+308   DeepMount00/Llama-3.1-Distilled                          0.38        8.03    LlamaForCausalLM
+309   DeepAutoAI/ldm soup Llama-3.1-8B-Instruct-v0.0           0.39        8.03    LlamaForCausalLM
+310   DeepAutoAI/ldm soup Llama-3.1-8B-Instruct-v0.1           0.39        8.03    LlamaForCausalLM
+311   DeepAutoAI/ldm soup Llama-3.1-8B-Inst                    0.39        8.03    LlamaForCausalLM
+312   DeepAutoAI/d2nwg Llama-3.1-8B-Instruct-v0.0              0.39        8.03    LlamaForCausalLM
+313   DeepAutoAI/Explore Llama-3.1-8B-Inst                     0.38        8.03    LlamaForCausalLM
+314   Danielbrdz/Barcenas-14b-Phi-3-medium-ORPO                0.47       13.96    MistralForCausalLM
+315   Dampfinchen/Llama-3.1-8B-Ultra-Instruct                  0.38        8.03    LlamaForCausalLM
+316   CultriX/Qwen2.5-14B-Wernicke                             0.54       14.77    Qwen2ForCausalLM
+317   CultriX/Qwestion-14B                                     0.54       14.77    Qwen2ForCausalLM
+318   CultriX/Qwen2.5-14B-MegaMerge-pt2                        0.54       14.77    Qwen2ForCausalLM
+319   CultriX/SeQwence-14B-EvolMerge                           0.54       14.77    Qwen2ForCausalLM
+320   CultriX/SeQwence-14B                                     0.54       14.77    Qwen2ForCausalLM
+321   Cran-May/T.E-8.1                                         0.44        7.62    Qwen2ForCausalLM
+322   CombinHorizon/huihui-ai-abliterated-Qwen2.5-32...        0.57       32.76    Qwen2ForCausalLM
+323   CombinHorizon/Josiefied-abliteratedV4-Qwen2.5-...        0.50       14.77    Qwen2ForCausalLM
+324   CombinHorizon/huihui-ai-abliteratedV2-Qwen2.5-...        0.49       14.77    Qwen2ForCausalLM
+325   CombinHorizon/YiSM-blossom5.1-34B-SLERP                  0.47       34.39    LlamaForCausalLM
+326   CombinHorizon/Rombos-Qwen2.5-7B-Inst-BaseMerge...        0.43        7.62    Qwen2ForCausalLM
+327   CohereForAI/aya-expanse-32b                              0.41       32.30    CohereForCausalLM
+328   CohereForAI/c4ai-command-r-plus                          0.40      103.81    CohereForCausalLM
+329   ClaudioItaly/intelligence-cod-rag-7b-v3                  0.42        7.62    Qwen2ForCausalLM
+330   BoltMonkey/DreadMix                                      0.38        8.03    LlamaForCausalLM
+331   BoltMonkey/NeuralDaredevil-SuperNova-Lite-7B-D...        0.37        8.03    LlamaForCausalLM
+332   BoltMonkey/SuperNeuralDreadDevil-8b                      0.35        8.03    LlamaForCausalLM
+333   BlackBeenie/Neos-Phi-3-14B-v0.1                          0.46       13.96    Phi3ForCausalLM
+334   BenevolenceMessiah/Qwen2.5-72B-2x-Instruct-TIE...        0.56       72.70    Qwen2ForCausalLM
+335   BAAI/Infinity-Instruct-7M-Gen-Llama3 1-70B               0.46       70.55    LlamaForCausalLM
+336   BAAI/Infinity-Instruct-3M-0625-Llama3-70B                0.46       70.55    LlamaForCausalLM
+337   BAAI/Infinity-Instruct-3M-0625-Yi-1.5-9B                 0.41        8.83    LlamaForCausalLM
+                                                                                                  Continued on next page
+
+
+                                                      28
+                                    Correlated Errors in Large Language Models
+
+                                  Table 12: Models analyzed from HuggingFace
+
+      name                                                  accuracy   params (B)   architecture
+338   Azure99/blossom-v5-32b                                    0.42       32.51    Qwen2ForCausalLM
+339   AuraIndustries/Aura-8B                                    0.39        8.03    LlamaForCausalLM
+340   Aashraf995/Creative-7B-nerd                               0.45        7.62    Qwen2ForCausalLM
+341   Aashraf995/Qwen-Evo-7B                                    0.45        7.62    Qwen2ForCausalLM
+342   AELLM/gemma-2-aeria-infinity-9b                           0.39        9.24    Gemma2ForCausalLM
+343   AELLM/gemma-2-lyco-infinity-9b                            0.38       10.16    Gemma2ForCausalLM
+344   AALF/FuseChat-Llama-3.1-8B-SFT-preview                    0.37        8.03    LlamaForCausalLM
+345   AALF/FuseChat-Llama-3.1-8B-Instruct-preview               0.37        8.03    LlamaForCausalLM
+346   01-ai/Yi-1.5-34B-32K                                      0.47       34.39    LlamaForCausalLM
+347   01-ai/Yi-1.5-34B-Chat                                     0.45       34.39    LlamaForCausalLM
+348   01-ai/Yi-1.5-9B-Chat                                      0.40        8.83    LlamaForCausalLM
+
+
+
+
+                                                       29
+

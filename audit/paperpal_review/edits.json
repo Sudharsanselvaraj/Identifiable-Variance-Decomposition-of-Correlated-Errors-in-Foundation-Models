@@ -1,0 +1,3978 @@
+[
+ {
+  "page": 3,
+  "before": "rs), models descended from the same declared base model  cho",
+  "deleted": "o",
+  "inserted": "",
+  "after": "se the same wrong option 13.3 percentage points more often  "
+ },
+ {
+  "page": 3,
+  "before": "l 10.8-15.8; root bootstrap 11.4-19.6; 28.3  points without ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "accuracy adjustment). "
+ },
+ {
+  "page": 3,
+  "before": "accuracy adjustment). ",
+  "deleted": "P",
+  "inserted": "The p",
+  "after": "airs are weighted  equally"
+ },
+ {
+  "page": 3,
+  "before": "airs are weighted  equally",
+  "deleted": ";",
+  "inserted": ",",
+  "after": " two roots dominate, and one carries 69% of the jackknife  v"
+ },
+ {
+  "page": 3,
+  "before": "the difference is  12.7 points (11.0-14.5). It holds across ",
+  "deleted": "twelve",
+  "inserted": "12",
+  "after": " analyses whose  plan was committed hours before the first p"
+ },
+ {
+  "page": 3,
+  "before": "e accuracy  control and comparison-group overlap. The study ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s  observational"
+ },
+ {
+  "page": 3,
+  "before": "s  observational",
+  "deleted": ",",
+  "inserted": "",
+  "after": " in a population dominated by community fine-tunes;  it "
+ },
+ {
+  "page": 3,
+  "before": " in a population dominated by community fine-tunes;  it ",
+  "deleted": "does",
+  "inserted": "did",
+  "after": " not test ensembles. INDEX TERMS Correlated errors, dyadic r"
+ },
+ {
+  "page": 3,
+  "before": "rge language models (LLMs) are asked the same  hard question",
+  "deleted": ",",
+  "inserted": ";",
+  "after": " they often fail together"
+ },
+ {
+  "page": 3,
+  "before": " they often fail together",
+  "deleted": ",",
+  "inserted": "",
+  "after": " and often in the same way. Kim et al.  [1] document"
+ },
+ {
+  "page": 3,
+  "before": " and often in the same way. Kim et al.  [1] document",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " this across hundreds of open and hosted models: when two  m"
+ },
+ {
+  "page": 3,
+  "before": "ss hundreds of open and hosted models: when two  models are ",
+  "deleted": "both",
+  "inserted": " ",
+  "after": "wrong, they choose the same wrong option far more often  tha"
+ },
+ {
+  "page": 3,
+  "before": " far more often  than chance. For anyone who combines models",
+  "deleted": "-a",
+  "inserted": ", a",
+  "after": " majority vote, a routing  scheme, or a review step that esc"
+ },
+ {
+  "page": 3,
+  "before": "e, or a review step that escalates only when models disagree",
+  "deleted": "-this  ",
+  "inserted": " with  this ",
+  "after": "matter"
+ },
+ {
+  "page": 3,
+  "before": "matter",
+  "deleted": "s",
+  "inserted": "",
+  "after": " directly, because agreement between members is informative "
+ },
+ {
+  "page": 3,
+  "before": " drafted with  artificial intelligence (AI) assistance [4]. ",
+  "deleted": "T",
+  "inserted": "There are t",
+  "after": "wo "
+ },
+ {
+  "page": 3,
+  "before": "wo ",
+  "deleted": "",
+  "inserted": "competing ",
+  "after": "explanations for shared errors"
+ },
+ {
+  "page": 3,
+  "before": "explanations for shared errors",
+  "deleted": "compete",
+  "inserted": " ",
+  "after": ". Lineage:  "
+ },
+ {
+  "page": 3,
+  "before": ". Lineage:  ",
+  "deleted": "a",
+  "inserted": "A",
+  "after": " model fine-tuned from another inherits its parameters and"
+ },
+ {
+  "page": 3,
+  "before": " model fine-tuned from another inherits its parameters and",
+  "deleted": "therefore",
+  "inserted": " ",
+  "after": ",  plausibly, its blind spots. Era: models built in the same"
+ },
+ {
+  "page": 3,
+  "before": "els built in the same period draw on the  same data, recipes",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and base models"
+ },
+ {
+  "page": 3,
+  "before": " and base models",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and may acquire the same mistakes  without shared ancestry."
+ },
+ {
+  "page": 3,
+  "before": "ame mistakes  without shared ancestry. The two are entangled",
+  "deleted": ":",
+  "inserted": ";",
+  "after": " a fine-tune is always  released after its base. We measure"
+ },
+ {
+  "page": 3,
+  "before": " a fine-tune is always  released after its base. We measure",
+  "deleted": "",
+  "inserted": "d",
+  "after": " era by release timing: the month each  model was uploaded t"
+ },
+ {
+  "page": 3,
+  "before": "analysis, the month  its root base model was released. This ",
+  "deleted": "paperis",
+  "inserted": "was ",
+  "after": " a diagnostic study. It measures how shared wrong answers  o"
+ },
+ {
+  "page": 4,
+  "before": "se shared errors are a property of pairs of models, we model",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " agreement on wrong answers  between pairs, with lineage and"
+ },
+ {
+  "page": 4,
+  "before": " quarters real populations offer; none of  its measurements ",
+  "deleted": "is",
+  "inserted": "are",
+  "after": " used here (Supplementary Sections S1, S2"
+ },
+ {
+  "page": 4,
+  "before": " used here (Supplementary Sections S1, S2",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and S7). A. RESEARCH QUESTIONS 1) RQ1: Among open-weight mo"
+ },
+ {
+  "page": 4,
+  "before": "lineage root associated  with choosing the same wrong answer",
+  "deleted": ",",
+  "inserted": "",
+  "after": " at equal release gap and  accuracy? H1: "
+ },
+ {
+  "page": 4,
+  "before": " at equal release gap and  accuracy? H1: ",
+  "deleted": "y",
+  "inserted": "Y",
+  "after": "es, with a positive shared-root coefficient; H1 is  refuted "
+ },
+ {
+  "page": 4,
+  "before": "se proximity associated with choosing the same wrong  answer",
+  "deleted": ", at",
+  "inserted": " with",
+  "after": " equal lineage status and accuracy? H2: "
+ },
+ {
+  "page": 4,
+  "before": " equal lineage status and accuracy? H2: ",
+  "deleted": "y",
+  "inserted": "Y",
+  "after": "es, with a  positive same-month coefficient (an era effect);"
+ },
+ {
+  "page": 4,
+  "before": ",  between pairs that differ in the predictor, with accuracy",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and the  other predictor held fixed"
+ },
+ {
+  "page": 4,
+  "before": " and the  other predictor held fixed",
+  "deleted": "; it",
+  "inserted": ", which",
+  "after": " describes association in this  population, not causation. B"
+ },
+ {
+  "page": 4,
+  "before": "tion in this  population, not causation. B. CONTRIBUTIONS 1)",
+  "deleted": "A",
+  "inserted": "  ",
+  "after": "pre-specified pair-level design. Agreement on wrong answers "
+ },
+ {
+  "page": 4,
+  "before": " Agreement on wrong answers is  modelled for pairs of models",
+  "deleted": ",",
+  "inserted": "",
+  "after": " with dyadic inference and a simulation  check of whether li"
+ },
+ {
+  "page": 4,
+  "before": "timing can be separated in this  population (Section IV). 2)",
+  "deleted": "Ani",
+  "inserted": "  I",
+  "after": "tem-level validation protocol. For 977 leaderboard models, e"
+ },
+ {
+  "page": 4,
+  "before": "wo data-quality problems  (models listed under several names",
+  "deleted": ",",
+  "inserted": "",
+  "after": " and models that give one answer  letter to almost every ite"
+ },
+ {
+  "page": 4,
+  "before": " shown not to drive  the results (Section III). 3) Evidence ",
+  "deleted": "on",
+  "inserted": "for",
+  "after": " the two explanations. "
+ },
+ {
+  "page": 4,
+  "before": " the two explanations. ",
+  "deleted": "S",
+  "inserted": "The s",
+  "after": "hared lineage is  associated with "
+ },
+ {
+  "page": 4,
+  "before": "hared lineage is  associated with ",
+  "deleted": "about",
+  "inserted": "approximately",
+  "after": " 13 points more agreement on  wrong answers"
+ },
+ {
+  "page": 4,
+  "before": " 13 points more agreement on  wrong answers",
+  "deleted": "; f",
+  "inserted": ". F",
+  "after": "or release proximity"
+ },
+ {
+  "page": 4,
+  "before": "or release proximity",
+  "deleted": "",
+  "inserted": ",",
+  "after": " we found no stable evidence  of an association under the pr"
+ },
+ {
+  "page": 4,
+  "before": "odel, and its estimates  depend on the accuracy control and ",
+  "deleted": "on",
+  "inserted": " ",
+  "after": "comparison-group support  (Section V). Analyses "
+ },
+ {
+  "page": 4,
+  "before": "comparison-group support  (Section V). Analyses ",
+  "deleted": "run",
+  "inserted": "conducted",
+  "after": " after "
+ },
+ {
+  "page": 4,
+  "before": " after ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "review suggest that  closer relatives agree more."
+ },
+ {
+  "page": 5,
+  "before": "Fig. 1 shows the workflow from ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "source benchmark to estimates; lineage  resolution, sampling"
+ },
+ {
+  "page": 5,
+  "before": " lineage  resolution, sampling, validation, the pair outcome",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and the pair-level model  were fixed in a dated analysis pl"
+ },
+ {
+  "page": 5,
+  "before": " was computed  (Section IV-F), and counts at each stage are ",
+  "deleted": "",
+  "inserted": "presented ",
+  "after": "in Section III. II. RELATED WORK Drafted with AI assistance "
+ },
+ {
+  "page": 5,
+  "before": "ection III. II. RELATED WORK Drafted with AI assistance [4].",
+  "deleted": "",
+  "inserted": " ",
+  "after": " Correlated errors in LLMs. Kim et al. [1] measure"
+ },
+ {
+  "page": 5,
+  "before": " Correlated errors in LLMs. Kim et al. [1] measure",
+  "deleted": "",
+  "inserted": "d",
+  "after": " pairwise agreement on  wrong answers across 349 "
+ },
+ {
+  "page": 5,
+  "before": " pairwise agreement on  wrong answers across 349 ",
+  "deleted": "H",
+  "inserted": "h",
+  "after": "ugging"
+ },
+ {
+  "page": 5,
+  "before": "ugging",
+  "deleted": "F",
+  "inserted": "-f ",
+  "after": "ace models and 71 models from the  Holistic Evaluation of La"
+ },
+ {
+  "page": 5,
+  "before": "e  Holistic Evaluation of Language Models (HELM) and regress",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " it on pair  characteristics, finding that a shared provider"
+ },
+ {
+  "page": 5,
+  "before": ", finding that a shared provider, a shared base architecture",
+  "deleted": "",
+  "inserted": ",",
+  "after": "  and similar size predict higher agreement, and that larger"
+ },
+ {
+  "page": 5,
+  "before": "r and more  accurate models have more correlated errors. The",
+  "deleted": "ir",
+  "inserted": "",
+  "after": " covariates are provider,  architecture, size, accuracy"
+ },
+ {
+  "page": 5,
+  "before": " covariates are provider,  architecture, size, accuracy",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and a per-model generation indicator; they do  not identify"
+ },
+ {
+  "page": 5,
+  "before": "checkpoint a model descends from, do not  measure how close ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "two models' releases are, and the arXiv version we  read (v1"
+ },
+ {
+  "page": 5,
+  "before": " a model. Our additions are the declared-lineage predictor, ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "release-gap  predictor tested jointly with it, root-level in"
+ },
+ {
+  "page": 5,
+  "before": "-gap  predictor tested jointly with it, root-level inference",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and "
+ },
+ {
+  "page": 5,
+  "before": " and ",
+  "deleted": "an",
+  "inserted": " ",
+  "after": "item-level  validation; we do not claim "
+ },
+ {
+  "page": 5,
+  "before": "item-level  validation; we do not claim ",
+  "deleted": "",
+  "inserted": "that ",
+  "after": "the direction is new. Li"
+ },
+ {
+  "page": 5,
+  "before": "the direction is new. Li",
+  "deleted": ", Sarna andLin",
+  "inserted": " et al. ",
+  "after": "  [5] report"
+ },
+ {
+  "page": 5,
+  "before": "  [5] report",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " that models fine-tuned from the same foundation model ma"
+ },
+ {
+  "page": 5,
+  "before": " that models fine-tuned from the same foundation model ma",
+  "deleted": "k",
+  "inserted": "d",
+  "after": "e  correlated errors on small classification datasets"
+ },
+ {
+  "page": 5,
+  "before": "e  correlated errors on small classification datasets",
+  "deleted": "; ",
+  "inserted": ", and ",
+  "after": "Bradley [6] f"
+ },
+ {
+  "page": 5,
+  "before": "Bradley [6] f",
+  "deleted": "i",
+  "inserted": "ou",
+  "after": "nd"
+ },
+ {
+  "page": 5,
+  "before": "nd",
+  "deleted": "s",
+  "inserted": "",
+  "after": "  that clustering 37 LLMs by error correlation on MMLU-Pro s"
+ },
+ {
+  "page": 5,
+  "before": "clustering 37 LLMs by error correlation on MMLU-Pro separate",
+  "deleted": "s",
+  "inserted": "d",
+  "after": "  proprietary from open models and group"
+ },
+ {
+  "page": 5,
+  "before": "  proprietary from open models and group",
+  "deleted": "s",
+  "inserted": "ed",
+  "after": " the Llama models. Chen [7]  shows across 67 models that the"
+ },
+ {
+  "page": 5,
+  "before": "]  shows across 67 models that the gain from routing, voting",
+  "deleted": "",
+  "inserted": ",",
+  "after": " or mixture-of- agents is capped by the rate at which all mo"
+ },
+ {
+  "page": 5,
+  "before": "ll models fail the same query, and  Kuai et al. [8] reweight",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " verifier ensembles after auditing 18 models for  synchroniz"
+ },
+ {
+  "page": 5,
+  "before": "8 models for  synchronized failures. Goel et al. [9] propose",
+  "deleted": "",
+  "inserted": "d",
+  "after": " chanceadjusted probabilistic  agreement (CAPA), a similarit"
+ },
+ {
+  "page": 5,
+  "before": "similarity metric based on overlapping mistakes, and  report",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " that mistakes become more similar as capability increases. "
+ },
+ {
+  "page": 5,
+  "before": "ajority-vote gain across subsets of 30 models and finds that",
+  "deleted": ",",
+  "inserted": "",
+  "after": "  once capability is controlled, the only stable remaining s"
+ },
+ {
+  "page": 5,
+  "before": "pability is controlled, the only stable remaining signal is ",
+  "deleted": "a",
+  "inserted": "the",
+  "after": " modest  association between shared errors and lower gain. B"
+ },
+ {
+  "page": 5,
+  "before": "ociation between shared errors and lower gain. Bugaud [11] f",
+  "deleted": "i",
+  "inserted": "ou",
+  "after": "nd"
+ },
+ {
+  "page": 5,
+  "before": "nd",
+  "deleted": "s",
+  "inserted": "",
+  "after": "  correlated mistakes within architectural families in visio"
+ },
+ {
+  "page": 5,
+  "before": " correlated mistakes within architectural families in vision",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "language models.  Evidence on families is not uniform: acros"
+ },
+ {
+  "page": 5,
+  "before": "open-weight models from 10  families, Li and Hai [12] detect",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " no association between same-family  membership and error de"
+ },
+ {
+  "page": 5,
+  "before": "ame-family  membership and error dependence once capability ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s controlled, and  Hossain et al. [13] report"
+ },
+ {
+  "page": 5,
+  "before": "s controlled, and  Hossain et al. [13] report",
+  "deleted": ",",
+  "inserted": "ed that",
+  "after": " for four base models from three families"
+ },
+ {
+  "page": 5,
+  "before": " for four base models from three families",
+  "deleted": ",",
+  "inserted": "",
+  "after": "  that overlap in one class of error"
+ },
+ {
+  "page": 5,
+  "before": "  that overlap in one class of error",
+  "deleted": "s",
+  "inserted": "",
+  "after": " tracks"
+ },
+ {
+  "page": 5,
+  "before": " tracks",
+  "deleted": "",
+  "inserted": ",",
+  "after": " shared pretraining recency more  than architectural lineage"
+ },
+ {
+  "page": 5,
+  "before": "models here share a checkpoint. Tieman and  Markou [14] show",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " that diversity in output generation predicts "
+ },
+ {
+  "page": 5,
+  "before": " that diversity in output generation predicts ",
+  "deleted": "",
+  "inserted": "a ",
+  "after": "lower  correlated failure. Null models for excess agreement."
+ },
+ {
+  "page": 5,
+  "before": "rrelated failure. Null models for excess agreement. Jo, Garg",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and Raghavan [15] show that  whether models agree \"more tha"
+ },
+ {
+  "page": 5,
+  "before": "re than expected\" depends on the null model of  independence",
+  "deleted": "-",
+  "inserted": ", ",
+  "after": "accounting for item difficulty changes conclusions"
+ },
+ {
+  "page": 5,
+  "before": "accounting for item difficulty changes conclusions",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "and on  the population of models and items. Paquin and Jain "
+ },
+ {
+  "page": 6,
+  "before": "0 open-weight models on the same 14,042 MMLU items and  show",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " that item difficulty has different structures in science, t"
+ },
+ {
+  "page": 6,
+  "before": "as different structures in science, technology,  engineering",
+  "deleted": "and",
+  "inserted": ", ",
+  "after": " mathematics (STEM)"
+ },
+ {
+  "page": 6,
+  "before": " mathematics (STEM)",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and other subjects; they d"
+ },
+ {
+  "page": 6,
+  "before": " and other subjects; they d",
+  "deleted": "o",
+  "inserted": "id",
+  "after": " not  study whether "
+ },
+ {
+  "page": 6,
+  "before": " not  study whether ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "two models fail"
+ },
+ {
+  "page": 6,
+  "before": "two models fail",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " alike. Three estimands "
+ },
+ {
+  "page": 6,
+  "before": " alike. Three estimands ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re"
+ },
+ {
+  "page": 6,
+  "before": "re",
+  "deleted": "in",
+  "inserted": " ",
+  "after": " use"
+ },
+ {
+  "page": 6,
+  "before": " use",
+  "deleted": "",
+  "inserted": "d",
+  "after": ":  correlated correctness (whether "
+ },
+ {
+  "page": 6,
+  "before": ":  correlated correctness (whether ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "two models fail the same FIGURE 1: Research pipeline and ide"
+ },
+ {
+  "page": 6,
+  "before": "iculty-aware nulls. Lineage and ancestry. Laufer, Oderinwale",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and Kleinberg [17] map"
+ },
+ {
+  "page": 6,
+  "before": " and Kleinberg [17] map",
+  "deleted": " the",
+  "inserted": "ped  ",
+  "after": " family trees of "
+ },
+ {
+  "page": 6,
+  "before": " family trees of ",
+  "deleted": "about",
+  "inserted": "approximately",
+  "after": " 1.86 million Hugging Face models from "
+ },
+ {
+  "page": 7,
+  "before": "declared parents; Horwitz, Shul",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and Hoshen [18] recover"
+ },
+ {
+  "page": 7,
+  "before": " and Hoshen [18] recover",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " model trees  from weights"
+ },
+ {
+  "page": 7,
+  "before": " model trees  from weights",
+  "deleted": ",",
+  "inserted": ";",
+  "after": " and Wu et al. [19], Nikolić et al. [20]"
+ },
+ {
+  "page": 7,
+  "before": " and Wu et al. [19], Nikolić et al. [20]",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and PhyloLM [21]  infer"
+ },
+ {
+  "page": 7,
+  "before": " and PhyloLM [21]  infer",
+  "deleted": "",
+  "inserted": "red",
+  "after": " relationships from model behavio"
+ },
+ {
+  "page": 7,
+  "before": " relationships from model behavio",
+  "deleted": "u",
+  "inserted": "",
+  "after": "r or output similarity. Tamura et  al. [22] show"
+ },
+ {
+  "page": 7,
+  "before": "r or output similarity. Tamura et  al. [22] show",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " that declared parent-child relations improve the prediction"
+ },
+ {
+  "page": 7,
+  "before": " the prediction  of benchmark performance, Choi et al. [23] ",
+  "deleted": "that",
+  "inserted": "preserved",
+  "after": " attention-head  truthfulness scores "
+ },
+ {
+  "page": 7,
+  "before": " attention-head  truthfulness scores ",
+  "deleted": "arepreserved",
+  "inserted": "  ",
+  "after": "from base models to their descendants,  and Li et al. [24] t"
+ },
+ {
+  "page": 7,
+  "before": " base models to their descendants,  and Li et al. [24] trace",
+  "deleted": "",
+  "inserted": "d",
+  "after": " the lineage of post-training datasets. None of these  measu"
+ },
+ {
+  "page": 7,
+  "before": " these  measures whether related models make the same errors",
+  "deleted": ",",
+  "inserted": "",
+  "after": " item"
+ },
+ {
+  "page": 7,
+  "before": " item",
+  "deleted": "",
+  "inserted": "- ",
+  "after": "by"
+ },
+ {
+  "page": 7,
+  "before": "by",
+  "deleted": "",
+  "inserted": "- ",
+  "after": "item. Statistical tools. Crossed variance-component models e"
+ },
+ {
+  "page": 7,
+  "before": "dels estimated by  restricted maximum likelihood (REML) [25]",
+  "deleted": "-",
+  "inserted": "–",
+  "after": "[27] and generalizability theory  [28] underlie the per-mode"
+ },
+ {
+  "page": 7,
+  "before": "airs, we use  dyadic cluster-robust variance estimators [30]",
+  "deleted": "-",
+  "inserted": "–",
+  "after": "[32] and a delete-one-root  jackknife [33]; ensemble gains d"
+ },
+ {
+  "page": 7,
+  "before": "odel from declared fine-tune ancestry  rather than coded as ",
+  "deleted": "",
+  "inserted": "a ",
+  "after": "shared provider or architecture"
+ },
+ {
+  "page": 7,
+  "before": "shared provider or architecture",
+  "deleted": ",",
+  "inserted": ";",
+  "after": " release timing is  tested jointly with it at equal accuracy"
+ },
+ {
+  "page": 7,
+  "before": "jointly with it at equal accuracy, and inference allows for ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": " dependence among pairs. "
+ },
+ {
+  "page": 7,
+  "before": " dependence among pairs. ",
+  "deleted": "Wedidnotfind,a",
+  "inserted": "    A",
+  "after": "mong the "
+ },
+ {
+  "page": 7,
+  "before": "mong the ",
+  "deleted": "work",
+  "inserted": "studies",
+  "after": "  reviewed here, "
+ },
+ {
+  "page": 7,
+  "before": "  reviewed here, ",
+  "deleted": "",
+  "inserted": "we did not find ",
+  "after": "a joint analysis of declared ancestry and  release proximity"
+ },
+ {
+  "page": 7,
+  "before": "tes of agreement on wrong answers (not a  systematic search)",
+  "deleted": ";",
+  "inserted": ".",
+  "after": " TABLE I summarizes the differences. III. DATA AND LINEAGE D"
+ },
+ {
+  "page": 7,
+  "before": "s on MMLU [38] (5-shot) with the LM Evaluation Harness  [39]",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and published TABLE I: Relation to the closest prior work. "
+ },
+ {
+  "page": 8,
+  "before": "ineage per-item details, including per-option log-likelihood",
+  "deleted": "s",
+  "inserted": "",
+  "after": ". For each model"
+ },
+ {
+  "page": 8,
+  "before": ". For each model",
+  "deleted": "",
+  "inserted": ",",
+  "after": " we  select"
+ },
+ {
+  "page": 8,
+  "before": " we  select",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " the most complete run covering all 57 subjects and read, pe"
+ },
+ {
+  "page": 8,
+  "before": "s, the correct option, the leaderboard's stored  correctness",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and, where present, an item hash. A model is accepted only "
+ },
+ {
+  "page": 8,
+  "before": "tches the  leaderboard's stored item-level correctness flag ",
+  "deleted": "on",
+  "inserted": "for",
+  "after": " every item, and (iii)  "
+ },
+ {
+  "page": 8,
+  "before": " every item, and (iii)  ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "item order and correct options match a reference model. Chec"
+ },
+ {
+  "page": 9,
+  "before": "answer key",
+  "deleted": "",
+  "inserted": ",",
+  "after": " each produc"
+ },
+ {
+  "page": 9,
+  "before": " each produc",
+  "deleted": "e",
+  "inserted": "ing",
+  "after": " thousands of disagreements. Because the  stored flag record"
+ },
+ {
+  "page": 9,
+  "before": "ts. Because the  stored flag records only whether an answer ",
+  "deleted": "wa",
+  "inserted": "i",
+  "after": "s correct, check (ii) validates  "
+ },
+ {
+  "page": 9,
+  "before": "s correct, check (ii) validates  ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "correctness status, not which wrong option a model chose, wh"
+ },
+ {
+  "page": 9,
+  "before": "s read  from the leaderboard's own per-option log-likelihood",
+  "deleted": "s",
+  "inserted": "",
+  "after": ". For one spot-checked  model (Llama-2-7b-hf), the subject-a"
+ },
+ {
+  "page": 9,
+  "before": "curacy equals the  leaderboard's aggregate (43.80); its item",
+  "deleted": "",
+  "inserted": "-",
+  "after": "level accuracy, used below, is  42.76. Three storage layouts"
+ },
+ {
+  "page": 9,
+  "before": "ee storage layouts occur among the accepted models (692, 253",
+  "deleted": "",
+  "inserted": ",",
+  "after": "  and 32); in the newest"
+ },
+ {
+  "page": 9,
+  "before": "  and 32); in the newest",
+  "deleted": "",
+  "inserted": ",",
+  "after": " the correct option is taken from the reference model  by po"
+ },
+ {
+  "page": 9,
+  "before": " is taken from the reference model  by position, which check",
+  "deleted": "",
+  "inserted": "s",
+  "after": " (ii) validates, "
+ },
+ {
+  "page": 9,
+  "before": " (ii) validates, ",
+  "deleted": "since",
+  "inserted": "because",
+  "after": " a misaligned key fails  on roughly three"
+ },
+ {
+  "page": 9,
+  "before": " a misaligned key fails  on roughly three",
+  "deleted": "",
+  "inserted": "- ",
+  "after": "quarters of items. We "
+ },
+ {
+  "page": 9,
+  "before": "quarters of items. We ",
+  "deleted": "keep",
+  "inserted": "retained",
+  "after": " each model's chosen  option per item. B. LINEAGE AND RELEAS"
+ },
+ {
+  "page": 9,
+  "before": "el on  Hugging Face to a root, collapsing repository renames",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and a documented  list of straight re-uploads and quanti"
+ },
+ {
+  "page": 9,
+  "before": " and a documented  list of straight re-uploads and quanti",
+  "deleted": "s",
+  "inserted": "z",
+  "after": "ations. A chain is unresolved if it  passes through a merge,"
+ },
+ {
+  "page": 9,
+  "before": " ancestor, or ends at a fine-tune  with no declared parent. ",
+  "deleted": "Supplementary",
+  "inserted": " ",
+  "after": "Section S8 "
+ },
+ {
+  "page": 9,
+  "before": "Section S8 ",
+  "deleted": "gives",
+  "inserted": "provides",
+  "after": " the exact  rules "
+ },
+ {
+  "page": 9,
+  "before": " the exact  rules ",
+  "deleted": "as an",
+  "inserted": "for the",
+  "after": " algorithm. Two populations are defined: primary, in which  "
+ },
+ {
+  "page": 9,
+  "before": "fined: primary, in which  every link comes from a model card",
+  "deleted": ",",
+  "inserted": "",
+  "after": " and "
+ },
+ {
+  "page": 9,
+  "before": " and ",
+  "deleted": "",
+  "inserted": "is ",
+  "after": "expanded, which also accepts  "
+ },
+ {
+  "page": 9,
+  "before": "expanded, which also accepts  ",
+  "deleted": "a model'sown",
+  "inserted": "the   ",
+  "after": "first link "
+ },
+ {
+  "page": 9,
+  "before": "first link ",
+  "deleted": "",
+  "inserted": "of a model ",
+  "after": "from the _name_or_path field of its  configuration file when"
+ },
+ {
+  "page": 9,
+  "before": "ct  variant of each keeps only chains ending at a checkpoint",
+  "deleted": "",
+  "inserted": ", and",
+  "after": " the  leaderboard lists as pretrained. "
+ },
+ {
+  "page": 9,
+  "before": " the  leaderboard lists as pretrained. ",
+  "deleted": "D",
+  "inserted": "The d",
+  "after": "eclared lineage"
+ },
+ {
+  "page": 9,
+  "before": "eclared lineage",
+  "deleted": " is",
+  "inserted": "s were",
+  "after": " sparse. Of the 6,896 models on the  leaderboard, 721 "
+ },
+ {
+  "page": 9,
+  "before": " sparse. Of the 6,896 models on the  leaderboard, 721 ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re eligible "
+ },
+ {
+  "page": 9,
+  "before": "re eligible ",
+  "deleted": "for",
+  "inserted": "as",
+  "after": " the primary population. The reasons  for "
+ },
+ {
+  "page": 9,
+  "before": " the primary population. The reasons  for ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "exclusion overlap"
+ },
+ {
+  "page": 9,
+  "before": "exclusion overlap",
+  "deleted": "",
+  "inserted": " were as follows",
+  "after": ": 4,843 models declare"
+ },
+ {
+  "page": 9,
+  "before": ": 4,843 models declare",
+  "deleted": "",
+  "inserted": "d",
+  "after": " no parent,  1,637 "
+ },
+ {
+  "page": 9,
+  "before": " no parent,  1,637 ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re merges and 776 more descend"
+ },
+ {
+  "page": 9,
+  "before": "re merges and 776 more descend",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " through one, 1,209 "
+ },
+ {
+  "page": 9,
+  "before": " through one, 1,209 ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re no  longer on the "
+ },
+ {
+  "page": 9,
+  "before": "re no  longer on the ",
+  "deleted": "H",
+  "inserted": "h",
+  "after": "ub, 385 "
+ },
+ {
+  "page": 9,
+  "before": "ub, 385 ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re adapter or delta weights, 339 chains end"
+ },
+ {
+  "page": 9,
+  "before": "re adapter or delta weights, 339 chains end",
+  "deleted": "",
+  "inserted": "ed",
+  "after": "  at a fine-tune with no declared parent, and 56 reach"
+ },
+ {
+  "page": 9,
+  "before": "  at a fine-tune with no declared parent, and 56 reach",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " a deleted ancestor.  For the 2,978 models excluded only for"
+ },
+ {
+  "page": 9,
+  "before": " for lacking a declared parent, the  configuration file name",
+  "deleted": "s",
+  "inserted": "d",
+  "after": " an existing repository in 1,073 cases (in the  others"
+ },
+ {
+  "page": 9,
+  "before": " an existing repository in 1,073 cases (in the  others",
+  "deleted": "",
+  "inserted": ",",
+  "after": " it name"
+ },
+ {
+  "page": 9,
+  "before": " it name",
+  "deleted": "s",
+  "inserted": "d",
+  "after": " a local path, a non-repository string, the model itself, a "
+ },
+ {
+  "page": 9,
+  "before": "the model itself, a  deleted repository or a merge tool, or ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s missing). Of the 1,073, 574 "
+ },
+ {
+  "page": 9,
+  "before": "s missing). Of the 1,073, 574 ",
+  "deleted": "",
+  "inserted": "were ",
+  "after": " resolve"
+ },
+ {
+  "page": 9,
+  "before": " resolve",
+  "deleted": "",
+  "inserted": "d",
+  "after": " to an eligible root and join"
+ },
+ {
+  "page": 9,
+  "before": " to an eligible root and join",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " the expanded population (1,295  models). "
+ },
+ {
+  "page": 9,
+  "before": " the expanded population (1,295  models). ",
+  "deleted": "U",
+  "inserted": "The u",
+  "after": "pload month is the "
+ },
+ {
+  "page": 9,
+  "before": "pload month is the ",
+  "deleted": "H",
+  "inserted": "h",
+  "after": "ub creation month of a model's  repository (27 populated mon"
+ },
+ {
+  "page": 9,
+  "before": "itory (27 populated months between March 2022 and July 2024)",
+  "deleted": ";  ",
+  "inserted": ", and  the ",
+  "after": "root release month is that of its root. C. SAMPLES Each popu"
+ },
+ {
+  "page": 9,
+  "before": "swers supply the answer key for the newest storage layout,  ",
+  "deleted": "hadbeen",
+  "inserted": "was ",
+  "after": " fetched earlier (Fig. 1). Of the 1,018 models in the two "
+ },
+ {
+  "page": 10,
+  "before": "overlapping samples, 977 passed ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "validation"
+ },
+ {
+  "page": 10,
+  "before": "validation",
+  "deleted": ";",
+  "inserted": ",",
+  "after": " 41 were excluded and  logged, and none "
+ },
+ {
+  "page": 10,
+  "before": " 41 were excluded and  logged, and none ",
+  "deleted": "was",
+  "inserted": "were",
+  "after": " replaced. The analy"
+ },
+ {
+  "page": 10,
+  "before": " replaced. The analy",
+  "deleted": "s",
+  "inserted": "z",
+  "after": "ed primary sample ha"
+ },
+ {
+  "page": 10,
+  "before": "ed primary sample ha",
+  "deleted": "s",
+  "inserted": "d",
+  "after": "  590 models from 351 roots (63 with two or more models) and"
+ },
+ {
+  "page": 10,
+  "before": "o or more models) and 173,755 pairs;  the expanded sample ha",
+  "deleted": "s",
+  "inserted": "d",
+  "after": " 928 models from 422 roots (108) and 430,128  pairs. "
+ },
+ {
+  "page": 10,
+  "before": " 928 models from 422 roots (108) and 430,128  pairs. ",
+  "deleted": "Countsof",
+  "inserted": " The",
+  "after": " models are leaderboard entries: a few repositories are  lis"
+ },
+ {
+  "page": 10,
+  "before": "3 distinct  repositories; Section III-D). The largest roots ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re Llama-3-8B and Mistral- 7B-v0.1 (39 and 37 primary models"
+ },
+ {
+  "page": 10,
+  "before": "re Llama-3-8B and Mistral- 7B-v0.1 (39 and 37 primary models",
+  "deleted": "",
+  "inserted": ", respectively",
+  "after": "). "
+ },
+ {
+  "page": 10,
+  "before": "). ",
+  "deleted": "M",
+  "inserted": "The m",
+  "after": "edian accuracy  "
+ },
+ {
+  "page": 10,
+  "before": "edian accuracy  ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s 0.415, and 247 primary models score"
+ },
+ {
+  "page": 10,
+  "before": "s 0.415, and 247 primary models score",
+  "deleted": "",
+  "inserted": "d",
+  "after": " below 0.30, "
+ },
+ {
+  "page": 10,
+  "before": " below 0.30, ",
+  "deleted": "",
+  "inserted": "which was ",
+  "after": "close to  chance for "
+ },
+ {
+  "page": 10,
+  "before": "close to  chance for ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "four options (Fig. 2a). TABLE II describes the four analy"
+ },
+ {
+  "page": 10,
+  "before": "four options (Fig. 2a). TABLE II describes the four analy",
+  "deleted": "s",
+  "inserted": "z",
+  "after": "ed  samples. TABLE II: Analysed samples. S2: models with acc"
+ },
+ {
+  "page": 11,
+  "before": " 20261026). D. DATA QUALITY Two leaderboard problems affect ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "pairwise analyses. First, some models  are listed more than "
+ },
+ {
+  "page": 11,
+  "before": "n the primary sample, 50 leaderboard entries resolve on the ",
+  "deleted": "H",
+  "inserted": "h",
+  "after": "ub to only  23 repositories (renamed or moved), and most suc"
+ },
+ {
+  "page": 11,
+  "before": "y  23 repositories (renamed or moved), and most such pairs g",
+  "deleted": "i",
+  "inserted": "a",
+  "after": "ve identical  predictions "
+ },
+ {
+  "page": 11,
+  "before": "ve identical  predictions ",
+  "deleted": "on",
+  "inserted": "for",
+  "after": " every item; 193 primary pairs agree"
+ },
+ {
+  "page": 11,
+  "before": " every item; 193 primary pairs agree",
+  "deleted": "",
+  "inserted": "d",
+  "after": " on at least 99.9% of  "
+ },
+ {
+  "page": 11,
+  "before": " on at least 99.9% of  ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "items. Second, 21 primary models cho"
+ },
+ {
+  "page": 11,
+  "before": "items. Second, 21 primary models cho",
+  "deleted": "o",
+  "inserted": "",
+  "after": "se one answer letter "
+ },
+ {
+  "page": 11,
+  "before": "se one answer letter ",
+  "deleted": "on",
+  "inserted": "for",
+  "after": " at  least 95% of "
+ },
+ {
+  "page": 11,
+  "before": " at  least 95% of ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "items; all score"
+ },
+ {
+  "page": 11,
+  "before": "items; all score",
+  "deleted": " ",
+  "inserted": "s were ",
+  "after": "below 0.30. Both inflate agreement  for some pairs"
+ },
+ {
+  "page": 11,
+  "before": "below 0.30. Both inflate agreement  for some pairs",
+  "deleted": ",",
+  "inserted": "",
+  "after": " in opposite directions for the lineage contrast; neither wa"
+ },
+ {
+  "page": 11,
+  "before": "ut them. E. HOW LINEAGE AND RELEASE  TIMING OVERLAP Fig. 2b ",
+  "deleted": "places",
+  "inserted": "shows",
+  "after": " the 28 roots with at least three models on a grid of  root"
+ },
+ {
+  "page": 11,
+  "before": " the 28 roots with at least three models on a grid of  root",
+  "deleted": "",
+  "inserted": "s",
+  "after": " by upload month, clustered by release-time profile, and pan"
+ },
+ {
+  "page": 11,
+  "before": " profile, and panel c ranks  all 351 roots by size; together",
+  "deleted": "",
+  "inserted": ",",
+  "after": " they show what the data can identify. Most  roots contribut"
+ },
+ {
+  "page": 11,
+  "before": "hey show what the data can identify. Most  roots contribute ",
+  "deleted": "",
+  "inserted": "to ",
+  "after": "one model (288 of 351); such models enter only different-"
+ },
+ {
+  "page": 12,
+  "before": "t pairs are concentrated at short gaps (711, 1,004,  259, 45",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and 1 pair"
+ },
+ {
+  "page": 12,
+  "before": " and 1 pair",
+  "deleted": "s",
+  "inserted": "",
+  "after": " at 0, 1-2, 3-5, 6-11 and 12 or more months), and gaps of  a"
+ },
+ {
+  "page": 12,
+  "before": "f  a year or more are populated almost entirely by different",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "root pairs. Fig. 3 displays the raw pairwise error-dependenc"
+ },
+ {
+  "page": 12,
+  "before": "displays the raw pairwise error-dependence landscape across ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": " models before "
+ },
+ {
+  "page": 12,
+  "before": " models before ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "regression adjustment. Panel a orders the models by  average"
+ },
+ {
+  "page": 12,
+  "before": "he agreement itself, with the seven largest  roots, accuracy",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and upload month"
+ },
+ {
+  "page": 12,
+  "before": " and upload month",
+  "deleted": "",
+  "inserted": "s",
+  "after": " as annotation tracks. Pairs of more  accurate models agree "
+ },
+ {
+  "page": 12,
+  "before": "ks. Pairs of more  accurate models agree more frequently on ",
+  "deleted": "wrong",
+  "inserted": "incorrect",
+  "after": " options (panel d),  as "
+ },
+ {
+  "page": 12,
+  "before": " options (panel d),  as ",
+  "deleted": "",
+  "inserted": "observed by ",
+  "after": "Kim et al. [1]"
+ },
+ {
+  "page": 12,
+  "before": "Kim et al. [1]",
+  "deleted": "observe",
+  "inserted": " ",
+  "after": ". Models of the seven largest roots  agree with each other o"
+ },
+ {
+  "page": 12,
+  "before": "ith models outside their own root on 41-48%, an excess of 20",
+  "deleted": "to",
+  "inserted": "–  ",
+  "after": "43  points"
+ },
+ {
+  "page": 12,
+  "before": "43  points",
+  "deleted": "; a",
+  "inserted": ". A",
+  "after": "greement between two different large roots (43-68%) also  ex"
+ },
+ {
+  "page": 12,
+  "before": "ment between two different large roots (43-68%) also  exceed",
+  "deleted": "s",
+  "inserted": "ed",
+  "after": " agreement with the remaining models (40-45%), a pattern we "
+ },
+ {
+  "page": 12,
+  "before": "the 302 models in roots with at least two  models, 297 agree",
+  "deleted": "",
+  "inserted": "d",
+  "after": " more with their own"
+ },
+ {
+  "page": 12,
+  "before": " more with their own",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "root models than with all others  ("
+ },
+ {
+  "page": 12,
+  "before": "root models than with all others  (",
+  "deleted": "p",
+  "inserted": "P",
+  "after": "anel c). Roots also differ in accuracy, which is why subsequ"
+ },
+ {
+  "page": 12,
+  "before": "ich is why subsequent analyses  evaluate lineage and timing ",
+  "deleted": "at",
+  "inserted": "with",
+  "after": " equal capability. IV. STUDY DESIGN Drafted with AI assistan"
+ },
+ {
+  "page": 12,
+  "before": "capability. IV. STUDY DESIGN Drafted with AI assistance [4].",
+  "deleted": "",
+  "inserted": " ",
+  "after": " Fig. 1 summarizes the study from "
+ },
+ {
+  "page": 12,
+  "before": " Fig. 1 summarizes the study from ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "source data to "
+ },
+ {
+  "page": 12,
+  "before": "source data to ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "checks, and which  steps were fixed before any pair outcome "
+ },
+ {
+  "page": 14,
+  "before": "ounts are in TABLE II. A. WHY PAIRS RATHER THAN  MODELS The ",
+  "deleted": "",
+  "inserted": "first ",
+  "after": "natural"
+ },
+ {
+  "page": 14,
+  "before": "natural",
+  "deleted": "first",
+  "inserted": " ",
+  "after": " design treats each model's accuracy as the outcome  and dec"
+ },
+ {
+  "page": 14,
+  "before": "components are  identified but cannot be estimated precisely",
+  "deleted": ":",
+  "inserted": ",",
+  "after": " with five to seven families, as  real populations of pretra"
+ },
+ {
+  "page": 14,
+  "before": "e is at least 0.18, and  bringing both within 0.10 requires ",
+  "deleted": "about",
+  "inserted": "approximately",
+  "after": " 60 families and 14  release quarters (Supplementary Section"
+ },
+ {
+  "page": 14,
+  "before": "d 14  release quarters (Supplementary Section S1, Fig. S1). ",
+  "deleted": "M",
+  "inserted": "However, m",
+  "after": "ore  models do not "
+ },
+ {
+  "page": 14,
+  "before": "ore  models do not ",
+  "deleted": "supply",
+  "inserted": "provide",
+  "after": " more levels. Pairs avoid it: shared errors are a  pair-leve"
+ },
+ {
+  "page": 15,
+  "before": "option on item k and tk the  correct option. The outcome is ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "conditional agreement [1]"
+ },
+ {
+  "page": 15,
+  "before": "conditional agreement [1]",
+  "deleted": "",
+  "inserted": ".",
+  "after": " ∑k    1[cik = cjk ≠tk] aij =, ∑k    1[cik ≠tk]1[cjk ≠tk] th"
+ },
+ {
+  "page": 15,
+  "before": "lity of choosing the same wrong option given that both are  ",
+  "deleted": "wrong",
+  "inserted": "incorrect",
+  "after": ". Every pair contribute"
+ },
+ {
+  "page": 15,
+  "before": ". Every pair contribute",
+  "deleted": "s",
+  "inserted": "d",
+  "after": " all items on which both models  "
+ },
+ {
+  "page": 15,
+  "before": " all items on which both models  ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re wrong: between 1,166 and 10,820 items (median 4,109). Eac"
+ },
+ {
+  "page": 15,
+  "before": "820 items (median 4,109). Each item  has three wrong options",
+  "deleted": ", so",
+  "inserted": "; therefore,  ",
+  "after": "two models choosing among them  independently and uniformly "
+ },
+ {
+  "page": 15,
+  "before": "d uniformly would give aij = 1/3. The outcome measures  how ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "two models fail when they both fail; whether they fail on th"
+ },
+ {
+  "page": 15,
+  "before": "| ∈h] h  + γ1(acci + accj) + γ2|acci−accj| + εij, estimated ",
+  "deleted": "by",
+  "inserted": "using",
+  "after": " ordinary least squares (OLS), where sij indicates a shared "
+ },
+ {
+  "page": 17,
+  "before": "in the same month and pairs uploaded 12 or more months apart",
+  "deleted": ",",
+  "inserted": "",
+  "after": " at equal  lineage status and accuracies. Coefficients are d"
+ },
+ {
+  "page": 17,
+  "before": " and accuracies. Coefficients are differences in probability",
+  "deleted": "; i",
+  "inserted": ". I",
+  "after": "n  the text"
+ },
+ {
+  "page": 17,
+  "before": "n  the text",
+  "deleted": "",
+  "inserted": ",",
+  "after": " we report them in percentage points. Both are conditional"
+ },
+ {
+  "page": 17,
+  "before": " we report them in percentage points. Both are conditional",
+  "deleted": " associations",
+  "inserted": "  ",
+  "after": ", not causal"
+ },
+ {
+  "page": 17,
+  "before": ", not causal",
+  "deleted": "effects",
+  "inserted": ", associations ",
+  "after": ". A worked example with  hypothetical models (Supplementary "
+ },
+ {
+  "page": 17,
+  "before": " one value of each, so sameroot pairs occur at  several gaps",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and same-month pairs occur with and without a shared root. "
+ },
+ {
+  "page": 17,
+  "before": "ilar  accuracy tend to fail on similar items, and the items ",
+  "deleted": "",
+  "inserted": "with ",
+  "after": "strong models fail  are the hardest, which may have more att"
+ },
+ {
+  "page": 17,
+  "before": "or release timing affects agreement partly through  accuracy",
+  "deleted": ",",
+  "inserted": "",
+  "after": ""
+ },
+ {
+  "page": 20,
+  "before": "Five ",
+  "deleted": "further",
+  "inserted": "additional",
+  "after": " quantities are used, each as the outcome of Eq. (2)  "
+ },
+ {
+  "page": 20,
+  "before": " quantities are used, each as the outcome of Eq. (2)  ",
+  "deleted": "inplace",
+  "inserted": "instead ",
+  "after": " of aij. With wik = 1[cik ≠tk] the error indicator of model "
+ },
+ {
+  "page": 20,
+  "before": " wik = 1[cik ≠tk] the error indicator of model i on  item k ",
+  "deleted": ":",
+  "inserted": "is.",
+  "after": " -Phi coefficient (pre-specified secondary): "
+ },
+ {
+  "page": 20,
+  "before": " -Phi coefficient (pre-specified secondary): ",
+  "deleted": "t",
+  "inserted": "T",
+  "after": "he Pearson correlation of  wik and wjk over items, which mea"
+ },
+ {
+  "page": 20,
+  "before": "relation of  wik and wjk over items, which measures whether ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "two models fail  the same items. -Option-distribution chance"
+ },
+ {
+  "page": 20,
+  "before": " of model i 's wrong answers that are option o;  it removes ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "agreement expected from "
+ },
+ {
+  "page": 20,
+  "before": "agreement expected from ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "two models' preferences  for answer letters. -CAPA from chos"
+ },
+ {
+  "page": 20,
+  "before": " from chosen options (post hoc): κij = (oij− eij)/(1−eij),  ",
+  "deleted": "with",
+  "inserted": "where",
+  "after": " oij "
+ },
+ {
+  "page": 20,
+  "before": " oij ",
+  "deleted": "",
+  "inserted": "is ",
+  "after": "the share of items on which the two choose the same  option "
+ },
+ {
+  "page": 20,
+  "before": "k = ∑o  pk(o)2,pk(o) is the  share of wrong models choosing ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "wrong option o on item k, and qij  averages qk over the pair"
+ },
+ {
+  "page": 20,
+  "before": "n o on item k, and qij  averages qk over the pair's jointly ",
+  "deleted": "wrong",
+  "inserted": "incorrect",
+  "after": " items. N1a  computes pk from all models; N1b weigh"
+ },
+ {
+  "page": 20,
+  "before": " items. N1a  computes pk from all models; N1b weigh",
+  "deleted": "t",
+  "inserted": "",
+  "after": "s every root equally"
+ },
+ {
+  "page": 20,
+  "before": "s every root equally",
+  "deleted": ",",
+  "inserted": "",
+  "after": " so that  a large family does not define the null. -Rasch nu"
+ },
+ {
+  "page": 20,
+  "before": "by joint maximum likelihood; it measures co-failure beyond  ",
+  "deleted": "what",
+  "inserted": " ",
+  "after": "item difficulty and model ability predict"
+ },
+ {
+  "page": 20,
+  "before": "item difficulty and model ability predict",
+  "deleted": "",
+  "inserted": "ion",
+  "after": ". The S1 covariate is defined in "
+ },
+ {
+  "page": 20,
+  "before": ". The S1 covariate is defined in ",
+  "deleted": "S",
+  "inserted": "s",
+  "after": "ection"
+ },
+ {
+  "page": 20,
+  "before": "ection",
+  "deleted": "",
+  "inserted": "s",
+  "after": " IV-F. For "
+ },
+ {
+  "page": 20,
+  "before": " IV-F. For ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "release timing"
+ },
+ {
+  "page": 20,
+  "before": "release timing",
+  "deleted": "",
+  "inserted": ",",
+  "after": " we also  report, post hoc, a 90% bound: the largest absolut"
+ },
+ {
+  "page": 20,
+  "before": "% jackknife interval. It is not an equivalence test,  which ",
+  "deleted": "needs",
+  "inserted": "requires",
+  "after": " a margin fixed in advance on subject-matter grounds  (two o"
+ },
+ {
+  "page": 20,
+  "before": " describes how large an association the data rule out under ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "linear  accuracy control. E. INFERENCE Every model enters ma"
+ },
+ {
+  "page": 20,
+  "before": "curacy control. E. INFERENCE Every model enters many pairs, ",
+  "deleted": "so",
+  "inserted": "and thus, the",
+  "after": " pair residuals are  dependent. The pre-specified standard e"
+ },
+ {
+  "page": 20,
+  "before": "are dyadic cluster-robust  [30]-[32]: with xp the covariates",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and ep the residual of pair p, V(b) = (X⊤X)−1(q)(X⊤X)−1, ∑ "
+ },
+ {
+  "page": 21,
+  "before": "cedures that treat the root as the unit of  dependence: root",
+  "deleted": "",
+  "inserted": " ",
+  "after": "level dyadic clustering (Eq. (3) with \"share a root\") and a "
+ },
+ {
+  "page": 21,
+  "before": "mates the variance as GG− 1∑r   2. Of these three estimators",
+  "deleted": "",
+  "inserted": ",",
+  "after": " the jackknife "
+ },
+ {
+  "page": 21,
+  "before": " the jackknife ",
+  "deleted": "gives",
+  "inserted": "provides",
+  "after": " the widest  (b(r)−b) 95% confidence intervals (CIs) in ever"
+ },
+ {
+  "page": 21,
+  "before": ".4-19.6 with 999 draws,  11.4-18.8 with 20,000; Section V-E)",
+  "deleted": "; t",
+  "inserted": ". T",
+  "after": "he jackknife was added after the  "
+ },
+ {
+  "page": 21,
+  "before": "he jackknife was added after the  ",
+  "deleted": "twelve",
+  "inserted": "12",
+  "after": " pre-specified analyses "
+ },
+ {
+  "page": 21,
+  "before": " pre-specified analyses ",
+  "deleted": "hadbeen",
+  "inserted": "were ",
+  "after": " computed (the repository's  first jackknife code and output"
+ },
+ {
+  "page": 22,
+  "before": " gives 10.7-15.9 points. Neither  estimator applies a finite",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "sample "
+ },
+ {
+  "page": 22,
+  "before": "sample ",
+  "deleted": "",
+  "inserted": "n",
+  "after": "or positive-semidefinite correction. F. ANALYSIS PLAN AND  D"
+ },
+ {
+  "page": 22,
+  "before": "AN AND  DEVIATIONS The plan, written before any pair outcome",
+  "deleted": "",
+  "inserted": ",",
+  "after": " was computed, "
+ },
+ {
+  "page": 22,
+  "before": " was computed, ",
+  "deleted": "fixed",
+  "inserted": "and",
+  "after": " the  outcome"
+ },
+ {
+  "page": 22,
+  "before": " the  outcome",
+  "deleted": ", Eq",
+  "inserted": " was fixed",
+  "after": ". (2), the model-level SEs, the phi outcome as  secondary, a"
+ },
+ {
+  "page": 22,
+  "before": "ee-distance lineage predictor as secondary, the sample rules",
+  "deleted": "",
+  "inserted": ",",
+  "after": "  and a simulation check (Section IV-G). Three dated amendme"
+ },
+ {
+  "page": 22,
+  "before": "e total-variation distance 1 2∑o  |πi(o)−πj(o)| between the ",
+  "deleted": "twomodels'",
+  "inserted": "  ",
+  "after": " distributions π "
+ },
+ {
+  "page": 22,
+  "before": " distributions π ",
+  "deleted": "",
+  "inserted": "of the two models ",
+  "after": "over chosen answer options as a covariate,  because two mode"
+ },
+ {
+  "page": 22,
+  "before": "osen answer options as a covariate,  because two models favo",
+  "deleted": "u",
+  "inserted": "",
+  "after": "ring the same letters agree more for that reason  alone [44]"
+ },
+ {
+  "page": 22,
+  "before": "same letters agree more for that reason  alone [44], and S2 ",
+  "deleted": "keeps",
+  "inserted": "maintains",
+  "after": " models with "
+ },
+ {
+  "page": 22,
+  "before": " models with ",
+  "deleted": "",
+  "inserted": "an ",
+  "after": "accuracy "
+ },
+ {
+  "page": 22,
+  "before": "accuracy ",
+  "deleted": "",
+  "inserted": "of ",
+  "after": "at least 0.30.  Amendment 3 is the one data-informed decisio"
+ },
+ {
+  "page": 22,
+  "before": "the one data-informed decision, though by per-model  accurac",
+  "deleted": "ies, ",
+  "inserted": "y, and ",
+  "after": "not pair outcomes. The plan, the three amendments and  the f"
+ },
+ {
+  "page": 22,
+  "before": "utcomes. The plan, the three amendments and  the first pair ",
+  "deleted": "",
+  "inserted": "of ",
+  "after": "outcomes were committed on "
+ },
+ {
+  "page": 22,
+  "before": "outcomes were committed on ",
+  "deleted": "9",
+  "inserted": " ",
+  "after": "October"
+ },
+ {
+  "page": 22,
+  "before": "October",
+  "deleted": "",
+  "inserted": " 9,",
+  "after": " 2026, within  about four and a half hours (11:27 to 15:55 I"
+ },
+ {
+  "page": 22,
+  "before": "half hours (11:27 to 15:55 IST). The history was rewritten  ",
+  "deleted": "that",
+  "inserted": "as",
+  "after": " evening solely to remove one unlicensed metadata file; the "
+ },
+ {
+  "page": 22,
+  "before": "move one unlicensed metadata file; the pre- rewrite history ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s kept in the branch backup/pre-history-rewrite, commit  dat"
+ },
+ {
+  "page": 22,
+  "before": "ept in the branch backup/pre-history-rewrite, commit  dates ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re unchanged"
+ },
+ {
+  "page": 22,
+  "before": "re unchanged",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and no other file differ"
+ },
+ {
+  "page": 22,
+  "before": " and no other file differ",
+  "deleted": "s",
+  "inserted": "ed",
+  "after": ". The first push to GitHub  (20:13 IST) followed the first o"
+ },
+ {
+  "page": 22,
+  "before": "st outcomes, so the order rests on commit dates  and is not ",
+  "deleted": "",
+  "inserted": "timestamped ",
+  "after": "independently"
+ },
+ {
+  "page": 22,
+  "before": "independently",
+  "deleted": "timestamped",
+  "inserted": " ",
+  "after": ". An earlier plan  paragraph, written about "
+ },
+ {
+  "page": 22,
+  "before": ". An earlier plan  paragraph, written about ",
+  "deleted": "forty",
+  "inserted": "40",
+  "after": " minutes before the fixed specification,  proposed crossed r"
+ },
+ {
+  "page": 22,
+  "before": "ation marked as fixed before  data (OLS with dyadic SEs) is ",
+  "deleted": "theone",
+  "inserted": "  ",
+  "after": "used. The plan was not deposited with  an independent regist"
+ },
+ {
+  "page": 22,
+  "before": "plan was not deposited with  an independent registry, so we ",
+  "deleted": "call",
+  "inserted": "refer to",
+  "after": " it "
+ },
+ {
+  "page": 22,
+  "before": " it ",
+  "deleted": "",
+  "inserted": "as ",
+  "after": "pre-specified rather than  pre-registered. TABLE III "
+ },
+ {
+  "page": 22,
+  "before": "pre-specified rather than  pre-registered. TABLE III ",
+  "deleted": "gives",
+  "inserted": "provides",
+  "after": " the status of every analysis,  including planned analyses t"
+ },
+ {
+  "page": 22,
+  "before": "effect could leak into the lineage coefficient or vice versa",
+  "deleted": "; b",
+  "inserted": ". B",
+  "after": "efore any  pair outcome was computed, we simulated item-leve"
+ },
+ {
+  "page": 22,
+  "before": "bability logit−1(θi− dk), with θi ∼N(0.3,1) and dk ∼N(0,1); ",
+  "deleted": "w",
+  "inserted": "W",
+  "after": "hen wrong, it "
+ },
+ {
+  "page": 22,
+  "before": "hen wrong, it ",
+  "deleted": "picks",
+  "inserted": "selects",
+  "after": " a root-specific  preferred option with probability λL, a mo"
+ },
+ {
+  "page": 22,
+  "before": "ty λA = 0.15, and otherwise a  uniform wrong option. Eq. (2)",
+  "deleted": "",
+  "inserted": ",",
+  "after": " with dyadic SEs"
+ },
+ {
+  "page": 22,
+  "before": " with dyadic SEs",
+  "deleted": "",
+  "inserted": ",",
+  "after": " was "
+ },
+ {
+  "page": 22,
+  "before": " was ",
+  "deleted": "re",
+  "inserted": "",
+  "after": "fitted to each "
+ },
+ {
+  "page": 23,
+  "before": "simulated data",
+  "deleted": "",
+  "inserted": " ",
+  "after": "set. The criteria were"
+ },
+ {
+  "page": 23,
+  "before": "set. The criteria were",
+  "deleted": ":",
+  "inserted": "",
+  "after": " false rejection under no effect at most  10%; leakage, the "
+ },
+ {
+  "page": 23,
+  "before": "r at least 80% at λ = 0.05. With 20 replicates  per scenario",
+  "deleted": "",
+  "inserted": ",",
+  "after": " the cap of 40 met all three; "
+ },
+ {
+  "page": 23,
+  "before": " the cap of 40 met all three; ",
+  "deleted": "because",
+  "inserted": " ",
+  "after": "rejection rates "
+ },
+ {
+  "page": 23,
+  "before": "rejection rates ",
+  "deleted": "",
+  "inserted": "were ",
+  "after": "then  move"
+ },
+ {
+  "page": 23,
+  "before": "then  move",
+  "deleted": "",
+  "inserted": "d",
+  "after": " in steps of five points, "
+ },
+ {
+  "page": 23,
+  "before": " in steps of five points, ",
+  "deleted": "",
+  "inserted": "and ",
+  "after": "after the results were known"
+ },
+ {
+  "page": 23,
+  "before": "after the results were known",
+  "deleted": "",
+  "inserted": ",",
+  "after": " we repeated  the check with 500 replicates (Supplementary S"
+ },
+ {
+  "page": 23,
+  "before": "or both coefficients. Leakage into the lineage  coefficient ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s 10.8% (95% CI 8.4-13.8) at the strongest release-time effe"
+ },
+ {
+  "page": 24,
+  "before": "ame-root-organisation predictor 12.6% in the expanded design",
+  "deleted": ",",
+  "inserted": "",
+  "after": " against the 10% criterion; every other  leakage rate lies b"
+ },
+ {
+  "page": 24,
+  "before": "Monte Carlo SE 0.13 × 10−4 ), about 2% of the simulated same",
+  "deleted": "",
+  "inserted": "-",
+  "after": "month  coefficient at λE = 0.10(6.45 × 10−3); extrapolated t"
+ },
+ {
+  "page": 24,
+  "before": "extrapolated to the largest observed  same-month coefficient",
+  "deleted": " t",
+  "inserted": ", w",
+  "after": "hi"
+ },
+ {
+  "page": 24,
+  "before": "hi",
+  "deleted": "s",
+  "inserted": "ch",
+  "after": " is about 3 × 10−4 on an estimate of 0.133,  not a measured "
+ },
+ {
+  "page": 24,
+  "before": "was the dated choice. Both checks drew abilities independent",
+  "deleted": "ly",
+  "inserted": "",
+  "after": " of root and month, whereas in the  data accuracy clusters w"
+ },
+ {
+  "page": 24,
+  "before": "ereas in the  data accuracy clusters within roots and months",
+  "deleted": ";",
+  "inserted": ",",
+  "after": " a second post-hoc re-run  sets each simulated model's abili"
+ },
+ {
+  "page": 24,
+  "before": "second post-hoc re-run  sets each simulated model's ability ",
+  "deleted": "so",
+  "inserted": "such",
+  "after": " that its expected accuracy equals  its observed accuracy (2"
+ },
+ {
+  "page": 24,
+  "before": "t, and leakage into the  lineage coefficient is at most 7.5%",
+  "deleted": ",",
+  "inserted": "",
+  "after": " within the 10% criterion. "
+ },
+ {
+  "page": 24,
+  "before": " within the 10% criterion. ",
+  "deleted": "A",
+  "inserted": "In a",
+  "after": " further  scenario with no effect, "
+ },
+ {
+  "page": 24,
+  "before": " further  scenario with no effect, ",
+  "deleted": "inwhich",
+  "inserted": "  ",
+  "after": "the probability of choosing a common  distractor "
+ },
+ {
+  "page": 24,
+  "before": "the probability of choosing a common  distractor ",
+  "deleted": "rises",
+  "inserted": "increases",
+  "after": " with ability"
+ },
+ {
+  "page": 24,
+  "before": " with ability",
+  "deleted": ",",
+  "inserted": ".",
+  "after": ""
+ },
+ {
+  "page": 25,
+  "before": ": 1/3. exposes the cost of the linear accuracy control: the ",
+  "deleted": "s",
+  "inserted": "S",
+  "after": "ha"
+ },
+ {
+  "page": 25,
+  "before": "ha",
+  "deleted": "re",
+  "inserted": "",
+  "after": "droot coefficient  is rejected in 27% of replicates and the "
+ },
+ {
+  "page": 25,
+  "before": "rejected in 27% of replicates and the 1-2-month coefficient ",
+  "deleted": "",
+  "inserted": "is rejected ",
+  "after": "in  31%, although the induced bias is small (-0.15 points fo"
+ },
+ {
+  "page": 26,
+  "before": "A. THE RAW PATTERN Fig. 4 shows the finding",
+  "deleted": "",
+  "inserted": "s",
+  "after": " before "
+ },
+ {
+  "page": 26,
+  "before": " before ",
+  "deleted": "any",
+  "inserted": " ",
+  "after": "modelling. At every release gap at  which both kinds of pair"
+ },
+ {
+  "page": 26,
+  "before": "modelling. At every release gap at  which both kinds of pair",
+  "deleted": "",
+  "inserted": "s",
+  "after": " occur, same-root pairs choose the same wrong  option "
+ },
+ {
+  "page": 26,
+  "before": " occur, same-root pairs choose the same wrong  option ",
+  "deleted": "on",
+  "inserted": "for",
+  "after": " 71-75% of jointly wrong items and different-root pairs "
+ },
+ {
+  "page": 26,
+  "before": " 71-75% of jointly wrong items and different-root pairs ",
+  "deleted": "on",
+  "inserted": "for",
+  "after": " 40- 45% (overall 73.1% and 42.0%, mean 42.3%). Among differ"
+ },
+ {
+  "page": 26,
+  "before": ".38 (2,471 pairs at a year or more). Same-root pairs  exceed",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " different-root pairs by 18-30 points in every cell"
+ },
+ {
+  "page": 26,
+  "before": " different-root pairs by 18-30 points in every cell",
+  "deleted": "",
+  "inserted": ",",
+  "after": " with at least 20  same-root pairs (Fig. 4c). Kim et al. rep"
+ },
+ {
+  "page": 26,
+  "before": "th at least 20  same-root pairs (Fig. 4c). Kim et al. report",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " the same mean for a later  leaderboard snapshot [1], but on"
+ },
+ {
+  "page": 26,
+  "before": " on a different question set with mostly ten  answer options",
+  "deleted": ", so",
+  "inserted": "; therefore,  ",
+  "after": "the coincidence is not evidence of validity. B. PRIMARY RESU"
+ },
+ {
+  "page": 26,
+  "before": "ED ANALYSES In the primary analysis, sharing a lineage root ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s associated with a 13.3- point higher probability of choosi"
+ },
+ {
+  "page": 26,
+  "before": "CI 11.8-14.8). Two models uploaded in the same  month agree ",
+  "deleted": "",
+  "inserted": "by ",
+  "after": "0.4 points more than two uploaded a year or more apart  (jac"
+ },
+ {
+  "page": 27,
+  "before": "ckknife CI 11.0-14.5; modellevel CI 11.5-14.0). Across the  ",
+  "deleted": "twelve",
+  "inserted": "12",
+  "after": " analyses fixed before any pair outcome was computed (TABLE "
+ },
+ {
+  "page": 27,
+  "before": "cation curve  of Supplementary Section S4; the populations, ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "cap"
+ },
+ {
+  "page": 27,
+  "before": "cap",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and S1-S2 come from  dated amendments, TABLE III)"
+ },
+ {
+  "page": 27,
+  "before": " and S1-S2 come from  dated amendments, TABLE III)",
+  "deleted": "",
+  "inserted": ",",
+  "after": " the sharedroot coefficient ranges from 11.7  to 13.4 points"
+ },
+ {
+  "page": 27,
+  "before": "ficient ranges from 11.7  to 13.4 points. The estimate weigh",
+  "deleted": "t",
+  "inserted": "",
+  "after": "s every pair equally, so roots contribute  in proportion to "
+ },
+ {
+  "page": 28,
+  "before": "stable. Before adjustment, two fine-tunes of one base model ",
+  "deleted": "that",
+  "inserted": "in which",
+  "after": "  both fail an item pick the same distractor about three tim"
+ },
+ {
+  "page": 28,
+  "before": "that gap reflects accuracy,  and the adjusted difference is ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "13.3 points above. C. ADJUSTING FOR ACCURACY Accuracy can me"
+ },
+ {
+  "page": 28,
+  "before": "s: fine-tunes of one root tend to have  similar accuracies, ",
+  "deleted": "andso",
+  "inserted": "as ",
+  "after": " do models of one period. Accuracy rose steeply  over the pe"
+ },
+ {
+  "page": 28,
+  "before": "  (Spearman correlation with upload month 0.41), and models ",
+  "deleted": "of",
+  "inserted": "with",
+  "after": " similar  accuracy agree more (in the pre-specified model, a"
+ },
+ {
+  "page": 28,
+  "before": "d coefficients are total associations and the adjusted ones ",
+  "deleted": "the part",
+  "inserted": "do  ",
+  "after": " not run"
+ },
+ {
+  "page": 28,
+  "before": " not run",
+  "deleted": "ning",
+  "inserted": "",
+  "after": " through accuracy; if accuracy and the predictor share a  ca"
+ },
+ {
+  "page": 28,
+  "before": "or share a  cause, adjustment removes a confounded component",
+  "deleted": ";",
+  "inserted": " and",
+  "after": " the data cannot  distinguish these readings. Under either, "
+ },
+ {
+  "page": 28,
+  "before": "th accuracies are known,  release proximity adds nothing of ",
+  "deleted": "",
+  "inserted": "a ",
+  "after": "stable sign in the prespecified model,  while a shared root "
+ },
+ {
+  "page": 28,
+  "before": "n density with binned means;  Supplementary Section S6) show",
+  "deleted": "s",
+  "inserted": "ed",
+  "after": " th"
+ },
+ {
+  "page": 28,
+  "before": " th",
+  "deleted": "e",
+  "inserted": "is",
+  "after": " relation"
+ },
+ {
+  "page": 28,
+  "before": " relation",
+  "deleted": "",
+  "inserted": "ship",
+  "after": ". Within deciles of the  pair's accuracy sum, same-root pair"
+ },
+ {
+  "page": 28,
+  "before": "among all primary models, and by 10-18 points among models  ",
+  "deleted": "above",
+  "inserted": "with",
+  "after": " 0.30 accuracy (deciles with at least 100 same-root pairs). "
+ },
+ {
+  "page": 28,
+  "before": "for the release gap, and several  same-root deciles rest on ",
+  "deleted": "",
+  "inserted": "a ",
+  "after": "few pairs and "
+ },
+ {
+  "page": 28,
+  "before": "few pairs and ",
+  "deleted": "few",
+  "inserted": " ",
+  "after": "roots, as their wide jackknife  intervals show. D. RELEASE T"
+ },
+ {
+  "page": 28,
+  "before": "ETAIL RQ2 asks whether release proximity is associated with ",
+  "deleted": "",
+  "inserted": "an ",
+  "after": "agreement at "
+ },
+ {
+  "page": 28,
+  "before": "agreement at ",
+  "deleted": "",
+  "inserted": "an ",
+  "after": " equal lineage and accuracy. Fig. 5 shows how well the relea"
+ },
+ {
+  "page": 28,
+  "before": "y. Fig. 5 shows how well the release gap is  identified and ",
+  "deleted": "how stable",
+  "inserted": "the stability of",
+  "after": " the same-month coefficient "
+ },
+ {
+  "page": 28,
+  "before": " the same-month coefficient ",
+  "deleted": "is",
+  "inserted": " ",
+  "after": " (release-gap coefficients under both timing measures: Suppl"
+ },
+ {
+  "page": 29,
+  "before": "Section S4). With upload months, all four gap bins ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re within 0.6 points of  zero in both populations in the pre"
+ },
+ {
+  "page": 29,
+  "before": " in the pre-specified model. With the roots' release  months",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "closer to when the base model's data were assembled, and 12,"
+ },
+ {
+  "page": 29,
+  "before": " the base model's data were assembled, and 12,271  different",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "root primary pairs ha"
+ },
+ {
+  "page": 29,
+  "before": "root primary pairs ha",
+  "deleted": "ve",
+  "inserted": "d",
+  "after": " roots released in the same "
+ },
+ {
+  "page": 29,
+  "before": " roots released in the same ",
+  "deleted": "month-",
+  "inserted": "month, ",
+  "after": " the coefficients "
+ },
+ {
+  "page": 29,
+  "before": " the coefficients ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re again near zero in the primary and expanded samples  and "
+ },
+ {
+  "page": 29,
+  "before": "5d). In the pre- specified model, neither measure alone show",
+  "deleted": "s",
+  "inserted": "ed",
+  "after": " a positive association.  Entered together, they split in th"
+ },
+ {
+  "page": 29,
+  "before": "for lineage. These bounds were not specified in advance and ",
+  "deleted": " hold",
+  "inserted": "were  held",
+  "after": " only under "
+ },
+ {
+  "page": 29,
+  "before": " only under ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "linear accuracy control; the accuracy-matched  coefficient ("
+ },
+ {
+  "page": 29,
+  "before": "acy control; the accuracy-matched  coefficient (+3.3) exceed",
+  "deleted": "s",
+  "inserted": "ed",
+  "after": " them. Release proximity may relate weakly to  which items f"
+ },
+ {
+  "page": 29,
+  "before": "-month associations  (+0.018 and +0.013 on their own scales)",
+  "deleted": ", and",
+  "inserted": ". ",
+  "after": " FIGURE 4c: Mean agreement by capability tertile and gap bin"
+ },
+ {
+  "page": 30,
+  "before": "tions and less among models  above 0.30 accuracy (Fig. 5d). ",
+  "deleted": "Wet",
+  "inserted": " T",
+  "after": "herefore"
+ },
+ {
+  "page": 30,
+  "before": "herefore",
+  "deleted": "",
+  "inserted": ", we",
+  "after": " found no stable evidence  that release proximity is associa"
+ },
+ {
+  "page": 30,
+  "before": "accuracy sum is 0.96 against 1.09-1.18 in the shorter bins. ",
+  "deleted": " L",
+  "inserted": "Therefore,  l",
+  "after": "ineage and timing are "
+ },
+ {
+  "page": 30,
+  "before": "ineage and timing are ",
+  "deleted": "therefore",
+  "inserted": " mainly ",
+  "after": "separated"
+ },
+ {
+  "page": 30,
+  "before": "separated",
+  "deleted": "mainly",
+  "inserted": " ",
+  "after": " among different"
+ },
+ {
+  "page": 30,
+  "before": " among different",
+  "deleted": "-",
+  "inserted": " ",
+  "after": " root pairs. Among those models the same-month coefficient r"
+ },
+ {
+  "page": 31,
+  "before": "s include zero (Fig. 5e). E. ROBUSTNESS TABLE V and Fig. 6a ",
+  "deleted": "collect",
+  "inserted": "show",
+  "after": " the main robustness checks for the  primary sample (all sam"
+ },
+ {
+  "page": 33,
+  "before": "ays above 0.09; only the S2 same-month coefficient  changes ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "conclusion (Fig. 6f). The jackknife relies on 63 roots with "
+ },
+ {
+  "page": 33,
+  "before": " or  more models, and its variance is concentrated in a few ",
+  "deleted": "",
+  "inserted": "cases ",
+  "after": "(Fig. 6e,g).  Removing both largest roots raises the coeffic"
+ },
+ {
+  "page": 33,
+  "before": "Fig. 6a), so their influence is on the width of the interval",
+  "deleted": ",",
+  "inserted": " and",
+  "after": "  not on the existence of the association. A cluster bootstr"
+ },
+ {
+  "page": 33,
+  "before": "mallest  attainable). Item difficulty. Conditioning on items",
+  "deleted": "",
+  "inserted": ",",
+  "after": " both models get wrong compare"
+ },
+ {
+  "page": 33,
+  "before": " both models get wrong compare",
+  "deleted": "s  ",
+  "inserted": "d  with ",
+  "after": "strong pairs on harder items than weak pairs. A pair × item "
+ },
+ {
+  "page": 33,
+  "before": "the  agreement expected from each model's distribution over ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "answer options  gives 12.5 points. The phi coefficient and "
+ },
+ {
+  "page": 33,
+  "before": "answer options  gives 12.5 points. The phi coefficient and ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "CAPA-style agreement, which  also "
+ },
+ {
+  "page": 33,
+  "before": "CAPA-style agreement, which  also ",
+  "deleted": "count",
+  "inserted": "determine",
+  "after": " whether the same items fail, show lineage associations  of "
+ },
+ {
+  "page": 35,
+  "before": "; grey band: |SMD| ≤0.25, the usual balance  threshold. Item",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "difficulty-aware nulls. With the nulls "
+ },
+ {
+  "page": 35,
+  "before": "difficulty-aware nulls. With the nulls ",
+  "deleted": "of",
+  "inserted": "in",
+  "after": " Section IV-D, the average  outcome"
+ },
+ {
+  "page": 35,
+  "before": " Section IV-D, the average  outcome",
+  "deleted": "",
+  "inserted": "s",
+  "after": " fall"
+ },
+ {
+  "page": 35,
+  "before": " fall",
+  "deleted": "s",
+  "inserted": "",
+  "after": " from 0.423 to 0.002 (N1a) and 0.019 (N1b). For N1a"
+ },
+ {
+  "page": 35,
+  "before": " from 0.423 to 0.002 (N1a) and 0.019 (N1b). For N1a",
+  "deleted": "",
+  "inserted": ",",
+  "after": " this is  close to zero largely by construction; the informa"
+ },
+ {
+  "page": 35,
+  "before": "fication. Agreement need not be linear in the two accuracies",
+  "deleted": ",",
+  "inserted": "",
+  "after": "  and accuracy clusters within roots and upload months, so a"
+ },
+ {
+  "page": 35,
+  "before": "post hoc; Supplementary  Section S6). Quadratic, decile-cell",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and 20-bin accuracy controls"
+ },
+ {
+  "page": 36,
+  "before": "to 14.9 across samples (Fig. 6a). Without any accuracy terms",
+  "deleted": "",
+  "inserted": ",",
+  "after": " the  coefficient is 28.3 points, so "
+ },
+ {
+  "page": 36,
+  "before": " the  coefficient is 28.3 points, so ",
+  "deleted": "about",
+  "inserted": "approximately",
+  "after": " half of the raw lineage  contrast is shared with accuracy ("
+ },
+ {
+  "page": 36,
+  "before": "agree somewhat more; whether that reflects a  shared era or ",
+  "deleted": "",
+  "inserted": "an ",
+  "after": "accuracy structure finer than the matching removes, the  dat"
+ },
+ {
+  "page": 36,
+  "before": "acy structure finer than the matching removes, the  data can",
+  "deleted": "not",
+  "inserted": "not be",
+  "after": " sa"
+ },
+ {
+  "page": 36,
+  "before": " sa",
+  "deleted": "y",
+  "inserted": "id",
+  "after": ". Most matched pairs (74%, primary) join two near- chance mo"
+ },
+ {
+  "page": 36,
+  "before": "efficient stays positive above 0.30 accuracy (+3.4,  CI -0.6",
+  "deleted": "to",
+  "inserted": ", ",
+  "after": " +7.4)"
+ },
+ {
+  "page": 36,
+  "before": " +7.4)",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and "
+ },
+ {
+  "page": 36,
+  "before": " and ",
+  "deleted": "with",
+  "inserted": " ",
+  "after": "S1 (+3.1, +1.6 to +4.7). Controls, timing measure"
+ },
+ {
+  "page": 36,
+  "before": "S1 (+3.1, +1.6 to +4.7). Controls, timing measure",
+  "deleted": "",
+  "inserted": "s,",
+  "after": " and data quality. Adding model size and a same- architectur"
+ },
+ {
+  "page": 36,
+  "before": "neage and architecture are  nested here, so this partitions ",
+  "deleted": "",
+  "inserted": "into ",
+  "after": "one association. Two models uploaded by  the same "
+ },
+ {
+  "page": 36,
+  "before": "one association. Two models uploaded by  the same ",
+  "deleted": "H",
+  "inserted": "h",
+  "after": "ub account agree 6.7 points more (jackknife CI 4.0-9.5; post"
+ },
+ {
+  "page": 37,
+  "before": "hoc), but controlling for it",
+  "deleted": ",",
+  "inserted": "",
+  "after": " or excluding the 140 sameroot pairs that share  an uploader"
+ },
+ {
+  "page": 37,
+  "before": "e, dataquality exclusions, configuration-consistent models, ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": " cap-15 subset"
+ },
+ {
+  "page": 37,
+  "before": " cap-15 subset",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and every leave-one-root-out refit give 12.8"
+ },
+ {
+  "page": 37,
+  "before": " and every leave-one-root-out refit give 12.8",
+  "deleted": "to",
+  "inserted": "–  ",
+  "after": "14.6 points  (Fig. 6a,e). Removing the 369 items that MMLU-R"
+ },
+ {
+  "page": 37,
+  "before": "wer-key errors do not drive the estimate. Independent check ",
+  "deleted": "of",
+  "inserted": "for",
+  "after": " lineage. For 191 primary models, the configuration  file na"
+ },
+ {
+  "page": 37,
+  "before": "r 191 primary models, the configuration  file names another ",
+  "deleted": "H",
+  "inserted": "h",
+  "after": "ub repository; "
+ },
+ {
+  "page": 37,
+  "before": "ub repository; ",
+  "deleted": "following",
+  "inserted": " ",
+  "after": "th"
+ },
+ {
+  "page": 37,
+  "before": "th",
+  "deleted": "at",
+  "inserted": "e",
+  "after": " link reaches the  declared root in 142 cases (74%), another"
+ },
+ {
+  "page": 37,
+  "before": "es the  declared root in 142 cases (74%), another root in 48",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and none in 1. The  disagreements mix declaration errors wi"
+ },
+ {
+  "page": 37,
+  "before": "ix declaration errors with configuration files copied from  ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "other models. F. LINEAGE DOSE-RESPONSE If shared errors are "
+ },
+ {
+  "page": 37,
+  "before": "f shared errors are inherited, closer relatives should agree",
+  "deleted": "more",
+  "inserted": " ",
+  "after": ". The tree"
+ },
+ {
+  "page": 37,
+  "before": ". The tree",
+  "deleted": "-",
+  "inserted": " ",
+  "after": " distance predictor "
+ },
+ {
+  "page": 37,
+  "before": " distance predictor ",
+  "deleted": "wa",
+  "inserted": "i",
+  "after": "s specified in the analy"
+ },
+ {
+  "page": 37,
+  "before": "s specified in the analy",
+  "deleted": "-",
+  "inserted": "tical",
+  "after": " FIGURE 5d: Same-month coefficient across specifications, sa"
+ },
+ {
+  "page": 38,
+  "before": "ght: the eight most influential roots. sis plan as secondary",
+  "deleted": "",
+  "inserted": ",",
+  "after": " but first run after review, when the main results were  kno"
+ },
+ {
+  "page": 38,
+  "before": "resent.  Two roots supply 950 of the 1,112 distance-3+ pairs",
+  "deleted": "; ",
+  "inserted": ", and ",
+  "after": "in each of the five  roots with at least 10 pairs in every c"
+ },
+ {
+  "page": 38,
+  "before": " least 10 pairs in every class, parent-child pairs agree 4.6",
+  "deleted": "to",
+  "inserted": "–  ",
+  "after": " 11.8 points more than distance-3+ pairs (raw means, supplem"
+ },
+ {
+  "page": 38,
+  "before": "n lineage distance, Section S6), whereas distance-two pairs ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re higher in  four roots and lower in gemma-2b (-3.2). Close"
+ },
+ {
+  "page": 38,
+  "before": "airs overall, so the gradient is consistent with inheritance",
+  "deleted": "",
+  "inserted": ",",
+  "after": " but does  not isolate it."
+ },
+ {
+  "page": 39,
+  "before": "G. WHERE THE LINEAGE  ASSOCIATION COMES FROM The contrast ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s identified by 63 roots, two of which contribute"
+ },
+ {
+  "page": 39,
+  "before": "s identified by 63 roots, two of which contribute",
+  "deleted": " ",
+  "inserted": "d to ",
+  "after": "39 and  37 models, so we examined how it "
+ },
+ {
+  "page": 39,
+  "before": "39 and  37 models, so we examined how it ",
+  "deleted": "is",
+  "inserted": " ",
+  "after": "spread (Fig. 6b,c; Supplementary  Section S6). By root, each"
+ },
+ {
+  "page": 39,
+  "before": "ot, each of the seven roots with at least eight models  show",
+  "deleted": "s",
+  "inserted": "ed",
+  "after": " its own coefficient (10.3 to FIGURE 6f: Uncertainty by depe"
+ },
+ {
+  "page": 42,
+  "before": " 46 roots with fewer than 10 such pairs share an  uploader (",
+  "deleted": "H",
+  "inserted": "h",
+  "after": "ub namespace), against 109 of 1,943 in the larger roots. The"
+ },
+ {
+  "page": 42,
+  "before": "43 in the larger roots. The  pre-specified coefficient weigh",
+  "deleted": "t",
+  "inserted": "",
+  "after": "s roots by their same-root pairs, so the two  largest roots "
+ },
+ {
+  "page": 42,
+  "before": "mallest coefficients)  dominate it. Counting each root once ",
+  "deleted": "gives",
+  "inserted": "yielded",
+  "after": " larger estimates (post  hoc; Supplementary Section S6): 25."
+ },
+ {
+  "page": 42,
+  "before": ". 6b). The  13.3 points describe the population as sampled, ",
+  "deleted": "",
+  "inserted": "which is ",
+  "after": "not a typical root.  By capability, the coefficient is 13.3 "
+ },
+ {
+  "page": 42,
+  "before": "odel  scores at least 0.60 and 11.6 at 0.50-0.60; below 0.50",
+  "deleted": "",
+  "inserted": ",",
+  "after": " the few same-root  pairs give imprecise estimates. By subje"
+ },
+ {
+  "page": 42,
+  "before": "he subject), the coefficient's model-level  interval exclude",
+  "deleted": "s",
+  "inserted": "d",
+  "after": " zero in all 57 MMLU subjects (median 12.2 points, range  7."
+ },
+ {
+  "page": 42,
+  "before": "7.0 to 18.0; Fig. 6c). The same analysis gives a median same",
+  "deleted": "",
+  "inserted": "-",
+  "after": "month  coefficient of +0.6 points, with model-level interval"
+ },
+ {
+  "page": 44,
+  "before": "ciation in some  subjects cannot be excluded, although model",
+  "deleted": "",
+  "inserted": "-",
+  "after": "level intervals tend to be too  narrow here (Supplementary S"
+ },
+ {
+  "page": 44,
+  "before": "loratory analysis of how well agreement separates same-root ",
+  "deleted": "",
+  "inserted": "pairs ",
+  "after": " from different-root pairs is "
+ },
+ {
+  "page": 44,
+  "before": " from different-root pairs is ",
+  "deleted": "",
+  "inserted": "presented ",
+  "after": "in Supplementary Section S5; it is  descriptive and not a va"
+ },
+ {
+  "page": 45,
+  "before": "Drafted with AI assistance [4].",
+  "deleted": "",
+  "inserted": " ",
+  "after": " What the results say. In this population, which base model "
+ },
+ {
+  "page": 45,
+  "before": "ich base model a fine-tune  descends from is associated, by ",
+  "deleted": "about",
+  "inserted": "approximately",
+  "after": " 13 points, with which  wrong answers it gives: a 31% increa"
+ },
+ {
+  "page": 45,
+  "before": "rease over the mean, and, in an analysis  run after review, ",
+  "deleted": "more",
+  "inserted": " ",
+  "after": "the closer the relation. "
+ },
+ {
+  "page": 45,
+  "before": "the closer the relation. ",
+  "deleted": "For ",
+  "inserted": "During the ",
+  "after": "release month"
+ },
+ {
+  "page": 45,
+  "before": "release month",
+  "deleted": "",
+  "inserted": ",",
+  "after": "  we found no stable evidence"
+ },
+ {
+  "page": 45,
+  "before": "  we found no stable evidence",
+  "deleted": "",
+  "inserted": ".",
+  "after": " FIGURE 6d: Dose-response by closeness of descent. Primary s"
+ },
+ {
+  "page": 46,
+  "before": "ts or less, and their sign depends on the specification and ",
+  "deleted": "on  how well",
+  "inserted": "extent  to which",
+  "after": " the long-gap comparison group overlaps "
+ },
+ {
+  "page": 46,
+  "before": " the long-gap comparison group overlaps ",
+  "deleted": "",
+  "inserted": "with ",
+  "after": "the others.  The lineage association "
+ },
+ {
+  "page": 46,
+  "before": "the others.  The lineage association ",
+  "deleted": "stays",
+  "inserted": "remains",
+  "after": " positive in every same-estimand check  we ran (all on one d"
+ },
+ {
+  "page": 46,
+  "before": "ck  we ran (all on one dataset), while the timing estimates ",
+  "deleted": "a",
+  "inserted": "we",
+  "after": "re small and  change"
+ },
+ {
+  "page": 46,
+  "before": "re small and  change",
+  "deleted": "",
+  "inserted": "d",
+  "after": " sign with the specification; they c"
+ },
+ {
+  "page": 46,
+  "before": " sign with the specification; they c",
+  "deleted": "o",
+  "inserted": "a",
+  "after": "me from different comparison  populations (timing mostly amo"
+ },
+ {
+  "page": 46,
+  "before": " do not  rank the two explanations. What they do not say. Th",
+  "deleted": "e",
+  "inserted": "is",
+  "after": " association "
+ },
+ {
+  "page": 46,
+  "before": " association ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s observational"
+ },
+ {
+  "page": 46,
+  "before": "s observational",
+  "deleted": "",
+  "inserted": " in nature",
+  "after": ". Fine- tunes of one base share its parameters, tokenizer"
+ },
+ {
+  "page": 46,
+  "before": ". Fine- tunes of one base share its parameters, tokenizer",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and pretraining data, and  often similar fine-tuning data"
+ },
+ {
+  "page": 46,
+  "before": " and pretraining data, and  often similar fine-tuning data",
+  "deleted": "; ",
+  "inserted": ", and ",
+  "after": "the design does not separate these "
+ },
+ {
+  "page": 47,
+  "before": "routes or show",
+  "deleted": "",
+  "inserted": "s",
+  "after": " that fine-tuning causes inherited errors. "
+ },
+ {
+  "page": 47,
+  "before": " that fine-tuning causes inherited errors. ",
+  "deleted": "Nordoesit show",
+  "inserted": "Note    ",
+  "after": " that "
+ },
+ {
+  "page": 47,
+  "before": " that ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "release timing is FIGURE 6c: Per-subject coefficients. Prima"
+ },
+ {
+  "page": 47,
+  "before": "5% intervals; dashed line: all  subjects, 13.3. irrelevant: ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "pretraining era is nested in lineage here, contemporaneous  "
+ },
+ {
+  "page": 47,
+  "before": "ve same-month association. Why lineage may matter more than ",
+  "deleted": "release",
+  "inserted": "the",
+  "after": " timing"
+ },
+ {
+  "page": 47,
+  "before": " timing",
+  "deleted": ".",
+  "inserted": " of release",
+  "after": " A fine-tune  starts from its base model's weights and is ty"
+ },
+ {
+  "page": 47,
+  "before": "less data  than its base; much of the base model's knowledge",
+  "deleted": ",",
+  "inserted": "",
+  "after": " and "
+ },
+ {
+  "page": 47,
+  "before": " and ",
+  "deleted": "its",
+  "inserted": " ",
+  "after": "gaps"
+ },
+ {
+  "page": 47,
+  "before": "gaps",
+  "deleted": ",",
+  "inserted": "",
+  "after": " plausibly  survive. Three post-review features fit this rea"
+ },
+ {
+  "page": 47,
+  "before": ", it is present in every MMLU subject, and it  survives item",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "difficulty-aware nulls. Models uploaded in the same month  s"
+ },
+ {
+  "page": 47,
+  "before": "iculty-aware nulls. Models uploaded in the same month  share",
+  "deleted": "",
+  "inserted": "d",
+  "after": " only what was common at the time, largely captured here by "
+ },
+ {
+  "page": 47,
+  "before": "ating  inherited weights from shared fine-tuning data would ",
+  "deleted": "need",
+  "inserted": "require",
+  "after": " models "
+ },
+ {
+  "page": 47,
+  "before": " models ",
+  "deleted": " ",
+  "inserted": "to  be ",
+  "after": "fine-tuned from one base on controlled data. How "
+ },
+ {
+  "page": 47,
+  "before": "fine-tuned from one base on controlled data. How ",
+  "deleted": "far",
+  "inserted": "generalizable are",
+  "after": " the results"
+ },
+ {
+  "page": 47,
+  "before": " the results",
+  "deleted": "generalize.",
+  "inserted": "? ",
+  "after": " The population "
+ },
+ {
+  "page": 47,
+  "before": " The population ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s the  first Open LLM Leaderboard (Section VII). Within it"
+ },
+ {
+  "page": 47,
+  "before": "s the  first Open LLM Leaderboard (Section VII). Within it",
+  "deleted": "",
+  "inserted": ",",
+  "after": " the lineage result is  consistent across re-analyses (every"
+ },
+ {
+  "page": 47,
+  "before": "large root, every subject, capability  above 0.50 accuracy, ",
+  "deleted": "",
+  "inserted": "and ",
+  "after": "outcomes on which items fail), but these are post- hoc analy"
+ },
+ {
+  "page": 47,
+  "before": " and the 29-month  period limits the timing result. Relation",
+  "deleted": "",
+  "inserted": "ship",
+  "after": " to "
+ },
+ {
+  "page": 47,
+  "before": " to ",
+  "deleted": "e",
+  "inserted": "E",
+  "after": "arlier "
+ },
+ {
+  "page": 47,
+  "before": "arlier ",
+  "deleted": "e",
+  "inserted": "E",
+  "after": "vidence. Kim et al. [1] found that a shared  provider and ba"
+ },
+ {
+  "page": 47,
+  "before": "tecture predict agreement; resolving lineage per  model show",
+  "deleted": "s",
+  "inserted": "ed",
+  "after": " that descent from the same declared checkpoint is  associat"
+ },
+ {
+  "page": 47,
+  "before": "is  associated with agreement at equal accuracy, and more so",
+  "deleted": "",
+  "inserted": ",",
+  "after": " the closer the  descent (post hoc). "
+ },
+ {
+  "page": 47,
+  "before": " the closer the  descent (post hoc). ",
+  "deleted": "P",
+  "inserted": "The p",
+  "after": "rovider was controlled only through the uploading  "
+ },
+ {
+  "page": 47,
+  "before": "rovider was controlled only through the uploading  ",
+  "deleted": "H",
+  "inserted": "h",
+  "after": "ub account (post hoc; 12.9 points with it), and architecture"
+ },
+ {
+  "page": 47,
+  "before": "hitecture is nested in  lineage here. Goel et al. [9] report",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " that mistakes become more similar as  capability rises; our"
+ },
+ {
+  "page": 48,
+  "before": "ime gradient such a trend would produce. Jo et al. [15] warn",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " that  levels of excess agreement depend on the null; our it"
+ },
+ {
+  "page": 48,
+  "before": "evels but leave the lineage contrast essentially unchanged. ",
+  "deleted": "Whatwouldchanget",
+  "inserted": "   T",
+  "after": "hese conclusions"
+ },
+ {
+  "page": 48,
+  "before": "hese conclusions",
+  "deleted": "",
+  "inserted": " can be changed",
+  "after": ". Three findings  would weaken them: a lineage contrast that"
+ },
+ {
+  "page": 48,
+  "before": "age contrast that vanishes on other benchmarks  or pipelines",
+  "deleted": ";",
+  "inserted": ",",
+  "after": " lineage inferred from weights that often disagree"
+ },
+ {
+  "page": 48,
+  "before": " lineage inferred from weights that often disagree",
+  "deleted": "s",
+  "inserted": "",
+  "after": " with  declarations"
+ },
+ {
+  "page": 48,
+  "before": " with  declarations",
+  "deleted": ";",
+  "inserted": ",",
+  "after": " and a release-time association among independently  pretrai"
+ },
+ {
+  "page": 48,
+  "before": "odels) and flag degenerate outputs (21 primary models answer",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " one  letter on almost every item); hubs could encourage mac"
+ },
+ {
+  "page": 48,
+  "before": ". Agreement between related models is more likely to be over",
+  "deleted": "-",
+  "inserted": "",
+  "after": " counted as independent confirmation than agreement between "
+ },
+ {
+  "page": 48,
+  "before": "fferent times;  this observational design does not answer th",
+  "deleted": "at",
+  "inserted": "e",
+  "after": " question about intervention. VII. LIMITATIONS Drafted with "
+ },
+ {
+  "page": 48,
+  "before": "1) Population and design. The associations are observational",
+  "deleted": ",",
+  "inserted": "",
+  "after": " in a self- selected population of community finetunes of a "
+ },
+ {
+  "page": 48,
+  "before": " at the same time. 2) Lineage measurement. Declared parents ",
+  "deleted": "can",
+  "inserted": "may",
+  "after": " be wrong or missing.  Random misclassification would bias t"
+ },
+ {
+  "page": 48,
+  "before": "ints), but lineage was not verified from weights. 3) Release",
+  "deleted": "-t",
+  "inserted": " T",
+  "after": "iming "
+ },
+ {
+  "page": 48,
+  "before": "iming ",
+  "deleted": "m",
+  "inserted": "M",
+  "after": "easurement. Upload and root release months are  proxies for "
+ },
+ {
+  "page": 48,
+  "before": "and root release months are  proxies for when training data ",
+  "deleted": "we",
+  "inserted": "a",
+  "after": "re assembled, and for same-root  pairs"
+ },
+ {
+  "page": 48,
+  "before": "re assembled, and for same-root  pairs",
+  "deleted": "",
+  "inserted": ",",
+  "after": " the pre"
+ },
+ {
+  "page": 48,
+  "before": " the pre",
+  "deleted": "",
+  "inserted": "-",
+  "after": "training era is shared by construction, so "
+ },
+ {
+  "page": 48,
+  "before": "training era is shared by construction, so ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "pre"
+ },
+ {
+  "page": 48,
+  "before": "pre",
+  "deleted": "",
+  "inserted": "-",
+  "after": " training era cannot be separated from lineage. The noisy "
+ },
+ {
+  "page": 48,
+  "before": " training era cannot be separated from lineage. The noisy ",
+  "deleted": "H",
+  "inserted": "h",
+  "after": "ub  creation month biases "
+ },
+ {
+  "page": 48,
+  "before": "ub  creation month biases ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "release"
+ },
+ {
+  "page": 48,
+  "before": "release",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "time coefficients towards zero.  Timing is identified mainly"
+ },
+ {
+  "page": 48,
+  "before": "s towards zero.  Timing is identified mainly among different",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "root pairs, and the long- gap reference group is small and d"
+ },
+ {
+  "page": 48,
+  "before": " 4) Benchmark and pipeline. One benchmark with four options ",
+  "deleted": "i",
+  "inserted": "wa",
+  "after": "s used,  and all predictions "
+ },
+ {
+  "page": 48,
+  "before": "s used,  and all predictions ",
+  "deleted": "come",
+  "inserted": "were obtained",
+  "after": " from the leaderboard"
+ },
+ {
+  "page": 48,
+  "before": " from the leaderboard",
+  "deleted": "'s",
+  "inserted": "",
+  "after": "  evaluation pipeline. Configuration errors cannot be ruled "
+ },
+ {
+  "page": 48,
+  "before": "valuation pipeline. Configuration errors cannot be ruled out",
+  "deleted": ";",
+  "inserted": ":",
+  "after": " 339 of "
+ },
+ {
+  "page": 49,
+  "before": "the 977 validated models (247 of 590 primary) score",
+  "deleted": "",
+  "inserted": "d",
+  "after": " below 0.30,  which S1 and S2 address"
+ },
+ {
+  "page": 49,
+  "before": " below 0.30,  which S1 and S2 address",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " only in part. Contamination could "
+ },
+ {
+  "page": 49,
+  "before": " only in part. Contamination could ",
+  "deleted": "make agreement",
+  "inserted": "   ",
+  "after": "partly reflect shared memorization; removing the items  that"
+ },
+ {
+  "page": 49,
+  "before": "d memorization; removing the items  that MMLU-Redux annotate",
+  "deleted": "s",
+  "inserted": "d",
+  "after": " as erroneous does not change the  estimate, but that check "
+ },
+ {
+  "page": 49,
+  "before": ",042 items. 5) Outcome scope. The outcome counts only items ",
+  "deleted": "",
+  "inserted": "that ",
+  "after": "both models get  wrong; it does not measure ensemble perform"
+ },
+ {
+  "page": 49,
+  "before": "thin a year of each  other, so the data cannot show whether ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "lineage association  persists between fine-tunes released fa"
+ },
+ {
+  "page": 49,
+  "before": " The contrast comes  from 63 roots, two of which contribute ",
+  "deleted": "",
+  "inserted": "to ",
+  "after": "39 and 37 models; every  large root shows it, but one root d"
+ },
+ {
+  "page": 49,
+  "before": "age criterion at the strongest simulated release-time effect",
+  "deleted": ",",
+  "inserted": ";",
+  "after": "  model-level SEs were 3-5% too small in simulation (hence r"
+ },
+ {
+  "page": 49,
+  "before": "nce of agreement on ability inflated  false rejection under ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "linear accuracy control (hence flexible  controls). The plan"
+ },
+ {
+  "page": 49,
+  "before": "TABLE III). VIII. CONCLUSION Drafted with AI assistance [4].",
+  "deleted": "",
+  "inserted": " ",
+  "after": " Among open-weight models on the first Open LLM Leaderboard,"
+ },
+ {
+  "page": 49,
+  "before": "kknife -0.5 to +1.3).  The pre-specified secondary outcome, ",
+  "deleted": "",
+  "inserted": "in ",
+  "after": "which items fail"
+ },
+ {
+  "page": 49,
+  "before": "which items fail",
+  "deleted": "",
+  "inserted": "ed",
+  "after": " together (phi),  was small and positive, as were accuracy-m"
+ },
+ {
+  "page": 49,
+  "before": "to test whether lineage diversity  improves ensemble, voting",
+  "deleted": "",
+  "inserted": ",",
+  "after": " or review performance on other benchmarks,  evaluation pipe"
+ },
+ {
+  "page": 49,
+  "before": "eview performance on other benchmarks,  evaluation pipelines",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and independently pre"
+ },
+ {
+  "page": 49,
+  "before": " and independently pre",
+  "deleted": "",
+  "inserted": "-",
+  "after": "trained models. DATA AVAILABILITY"
+ },
+ {
+  "page": 50,
+  "before": "Code, frozen model lists with SHA-256 hashes, Hugging",
+  "deleted": "",
+  "inserted": "- ",
+  "after": "Face metadata  caches, validation reports"
+ },
+ {
+  "page": 50,
+  "before": "Face metadata  caches, validation reports",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and all analysis outputs are available at  https://github.c"
+ },
+ {
+  "page": 50,
+  "before": "nce-Decomposition- of-Correlated-Errors-in-Foundation-Models",
+  "deleted": "; t",
+  "inserted": " T",
+  "after": "he README lists the  commands that rebuild every table, and"
+ },
+ {
+  "page": 50,
+  "before": "he README lists the  commands that rebuild every table, and",
+  "deleted": ",",
+  "inserted": "",
+  "after": " after the scripts re-download the  item-level answer files "
+ },
+ {
+  "page": 50,
+  "before": "iles and three copied metadata fields are not  redistributed",
+  "deleted": ";released scripts",
+  "inserted": ",  which",
+  "after": " regenerate"
+ },
+ {
+  "page": 50,
+  "before": " regenerate",
+  "deleted": "",
+  "inserted": "s",
+  "after": " them from the public  source and verif"
+ },
+ {
+  "page": 50,
+  "before": " them from the public  source and verif",
+  "deleted": "y",
+  "inserted": "ies",
+  "after": " them against the recorded hashes. The analysis plan, its  a"
+ },
+ {
+  "page": 50,
+  "before": "inst the recorded hashes. The analysis plan, its  amendments",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and "
+ },
+ {
+  "page": 50,
+  "before": " and ",
+  "deleted": "the",
+  "inserted": " ",
+  "after": "records of the earlier per-model evaluation  (Supplementary "
+ },
+ {
+  "page": 50,
+  "before": "ion  (Supplementary Section S7; not used for inference) are ",
+  "deleted": "",
+  "inserted": "available ",
+  "after": "in the  repository. Supplementary material accompanies this "
+ },
+ {
+  "page": 50,
+  "before": "in the  repository. Supplementary material accompanies this ",
+  "deleted": "article",
+  "inserted": "study",
+  "after": ". ACKNOWLEDGMENT This work was supported in part by the Depa"
+ },
+ {
+  "page": 50,
+  "before": "Institute of Science and Technology, Tiruchirappalli,  India",
+  "deleted": ",",
+  "inserted": "",
+  "after": " and in part by the Research Institute of IoT Cybersecurity,"
+ },
+ {
+  "page": 50,
+  "before": " 2026 (work on the earlier per-model version of this  study)",
+  "deleted": "and",
+  "inserted": ", ",
+  "after": " Claude Opus 5.5"
+ },
+ {
+  "page": 50,
+  "before": " Claude Opus 5.5",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and Claude Sonnet 5.5 in October 2026. The  assistant imple"
+ },
+ {
+  "page": 50,
+  "before": "tober 2026. The  assistant implemented and debugged the data",
+  "deleted": "-",
+  "inserted": " ",
+  "after": "extraction, analysis,  simulation"
+ },
+ {
+  "page": 50,
+  "before": "extraction, analysis,  simulation",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and figure- and table-generation code"
+ },
+ {
+  "page": 50,
+  "before": " and figure- and table-generation code",
+  "deleted": "",
+  "inserted": "s",
+  "after": "; drafted Sections I-VIII  and the supplementary material, w"
+ },
+ {
+  "page": 50,
+  "before": "t followed). The sections  drafted with AI assistance carry ",
+  "deleted": "a",
+  "inserted": " ",
+  "after": "citation"
+ },
+ {
+  "page": 50,
+  "before": "citation",
+  "deleted": "",
+  "inserted": "s",
+  "after": " to the system. The authors  directed the study, approved ea"
+ },
+ {
+  "page": 50,
+  "before": "rs  directed the study, approved each analysis decision and ",
+  "deleted": "analysis-",
+  "inserted": "",
+  "after": "plan  amendment, checked the outputs, revised the text, and "
+ },
+ {
+  "page": 50,
+  "before": "plan  amendment, checked the outputs, revised the text, and ",
+  "deleted": "take",
+  "inserted": "took",
+  "after": " full  responsibility for the methods, results"
+ },
+ {
+  "page": 50,
+  "before": " full  responsibility for the methods, results",
+  "deleted": "",
+  "inserted": ",",
+  "after": " and conclusions. REFERENCES [1] E. Kim, A. Garg, K. Peng, a"
+ },
+ {
+  "page": 53,
+  "before": "3/v1/2025.naacl-long.262. Sudharsan S is currently pursuing ",
+  "deleted": "the",
+  "inserted": "a",
+  "after": " B."
+ },
+ {
+  "page": 53,
+  "before": " B.",
+  "deleted": "",
+  "inserted": " ",
+  "after": "Tech. degree in Computer Science  and Engineering at the SRM"
+ },
+ {
+  "page": 53,
+  "before": "guage model evaluation, and variance decomposition  methods.",
+  "deleted": "",
+  "inserted": " ",
+  "after": " S. Kanaga Suba Raja received the B.E. and M.E. degrees in C"
+ },
+ {
+  "page": 54,
+  "before": "rning, natural language processing, and statistical methods ",
+  "deleted": "for",
+  "inserted": "of",
+  "after": " AI evaluation. Shree Harish V received the degree from the "
+ },
+ {
+  "page": 54,
+  "before": "the degree from the SRM Institute of Science and  Technology",
+  "deleted": ",",
+  "inserted": " in",
+  "after": " Tiruchirappalli, India. He is currently with the Department"
+ },
+ {
+  "page": 54,
+  "before": " of  Computer Science and Engineering (Big Data Analytics), ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "SRM Institute  of Science and Technology, Tiruchirappalli, I"
+ },
+ {
+  "page": 54,
+  "before": "alli, India. His research interests  include cybersecurity, ",
+  "deleted": "",
+  "inserted": "the ",
+  "after": "IoT, and AI systems. Chin-Shiuh Shieh received the Ph.D. "
+ },
+ {
+  "page": 54,
+  "before": "IoT, and AI systems. Chin-Shiuh Shieh received the Ph.D. ",
+  "deleted": "degree",
+  "inserted": " ",
+  "after": "in Electrical Engineering. He is  currently "
+ },
+ {
+  "page": 54,
+  "before": "in Electrical Engineering. He is  currently ",
+  "deleted": "",
+  "inserted": "working ",
+  "after": "with the Research Institute of IoT Cybersecurity,  Departmen"
+ },
+ {
+  "page": 54,
+  "before": "ch interests include  wireless networks, cybersecurity, and ",
+  "deleted": "IoT",
+  "inserted": "Internet of Things",
+  "after": " systems. Mong-Fong Horng received the Ph.D. "
+ },
+ {
+  "page": 54,
+  "before": " systems. Mong-Fong Horng received the Ph.D. ",
+  "deleted": "degree",
+  "inserted": " ",
+  "after": "in Electrical Engineering. He is  currently "
+ },
+ {
+  "page": 54,
+  "before": "in Electrical Engineering. He is  currently ",
+  "deleted": "",
+  "inserted": "working ",
+  "after": "with the Research Institute of IoT Cybersecurity,  Departmen"
+ },
+ {
+  "page": 54,
+  "before": "e and  Technology, Tiruchirappalli, India. She is currently ",
+  "deleted": "with",
+  "inserted": "at",
+  "after": " the Department of  Computer Science and Engineering, SRM In"
+ }
+]

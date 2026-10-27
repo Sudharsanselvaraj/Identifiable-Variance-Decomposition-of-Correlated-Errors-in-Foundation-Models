@@ -190,8 +190,6 @@ On case-insensitive filesystems the 977 validated models occupy 973 answer files
 | [`datasets/ollb/frozen/`](datasets/ollb/frozen) | Frozen model lists (public versions) |
 | [`docs/05_Experiments/`](docs/05_Experiments) | Analysis plan and its three dated amendments |
 | [`docs/08_Reviews/`](docs/08_Reviews) | Revision log, including errata |
-| [`master/`](master) | Publisher-neutral single-column version, generated from the IEEE source (`make -C master`) |
-| [`paper/src/archive/`](paper/src/archive), [`master/archive/`](master/archive) | Superseded 16-model version (withdrawn) |
 </details>
 
 ---

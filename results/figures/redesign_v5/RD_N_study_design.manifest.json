@@ -1,0 +1,21 @@
+{
+  "figure_id": "RD_N_study_design",
+  "script": "analysis/figures/redesign/rd_n_study_design.py",
+  "status": "pilot; review pending",
+  "inputs": [
+    {
+      "path": "results/exp04_final/model_flow.csv",
+      "sha256": "4ab1a88b6185655ee483cfb3365a22c1b16cdc075fd8478ae0683bbbde07b362"
+    },
+    {
+      "path": "results/exp04_final/sample_exclusions.csv",
+      "sha256": "f0221a7cec98d59655b81af1481afe51c305264a2d06fff17f606c1daea84eb1"
+    },
+    {
+      "path": "results/exp04_final/inference_audit.csv",
+      "sha256": "3180b1004ca49edb7d14d7bd51515406e3427e8a999e987db03e3fdb2c5b3ab8"
+    }
+  ],
+  "git_commit": "e8c4e5d",
+  "note": "reconstruction"
+}

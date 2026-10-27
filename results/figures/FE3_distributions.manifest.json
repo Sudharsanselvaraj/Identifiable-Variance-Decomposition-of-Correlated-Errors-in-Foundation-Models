@@ -1,0 +1,26 @@
+{
+  "figure_id": "FE3_distributions",
+  "script": "analysis/figures/fe3_distributions.py",
+  "method": "descriptive ECDF; delete-one-root jackknife of mean difference",
+  "seed": null,
+  "inputs": [
+    {
+      "path": "results/exp04_final/outcome_audit.csv",
+      "sha256": "447f97d63df3b41e155584cf5207876be7e256c25f3996faf03c8bb76eb58e07"
+    },
+    {
+      "path": "results/figures/data/fe3_gap_agreement.csv",
+      "sha256": "aa60d64f34679428cfc6b78b77eedc4e9eb592dfbc4a730d3e8e3948e84c6e93"
+    }
+  ],
+  "outputs": [
+    "results/figures/FE3_distributions.pdf",
+    "results/figures/FE3_distributions.png"
+  ],
+  "output_sha256": {
+    "pdf": "c4c0f76d54c736cb2c2ba48309f98b1a5b1d191ad947552acd846e6b2b8a2162"
+  },
+  "git_commit": "9c57d98",
+  "created_utc": "2026-10-26T06:46:07+00:00",
+  "validation_status": "generated; not yet validated"
+}

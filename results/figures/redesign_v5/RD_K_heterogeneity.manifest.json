@@ -1,0 +1,25 @@
+{
+  "figure_id": "RD_K_heterogeneity",
+  "script": "analysis/figures/redesign/rd_k_heterogeneity.py",
+  "status": "pilot; review pending",
+  "inputs": [
+    {
+      "path": "results/figures/redesign_v3/data/rd_a_cells.csv",
+      "sha256": "bf3ce382d449d7875eaba0a76a846b03bdac375ccd5f52f0c3cad1f7b752fc8e"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_a_groups.csv",
+      "sha256": "be332c3ad448c0061098649ee12c9524bdb3e04bf755f2d7dfe44c451b177d74"
+    },
+    {
+      "path": "results/figures/data/fe6_per_root.csv",
+      "sha256": "ecc2d0d723253510a870604504c1cfea1b26e1c2b5f77e376a2bd9c7b54ad039"
+    }
+  ],
+  "git_commit": "e8c4e5d",
+  "summary": {
+    "n_cells": 456,
+    "n_masked": 12,
+    "n_roots_volcano": 17
+  }
+}

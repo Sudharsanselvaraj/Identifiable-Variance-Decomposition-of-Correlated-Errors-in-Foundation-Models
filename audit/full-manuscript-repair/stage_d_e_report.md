@@ -1,0 +1,22 @@
+# Stages D and E: inference and release-timing results
+
+All analyses below are post hoc sensitivity checks added after the main results; they are not part of the pre-specified plan. Scripts: `scripts/audit_stage_d_inference.py`, `scripts/audit_stage_e_timing.py`, `scripts/audit_stage_e_sim.py`. Outputs: `stage_d/`, `stage_e/`. Data: frozen files in the repository; committed results untouched.
+
+## D: inference for the shared-root coefficient (primary sample, 13.29 points)
+
+- Jackknife implementation: G = 351 roots, each deletion removes every pair touching the root, variance (G-1)/G x sum of squared deviations (standard delete-one-cluster form). Accuracy covariates and gap bins are not recomputed (they depend on models, not on which pairs remain). Only 63 roots contribute same-root pairs; 17 contribute 10 or more. The dyadic estimator has no positive-semidefinite repair or finite-sample correction (negative diagonal variances are clipped).
+- Concentration: one root (Mistral-7B-v0.1) carries 68.6% of the jackknife variance, five roots 86.4%, ten 92.9%. The inverse-Herfindahl effective number of clusters is 2.07 (expanded: 5.22).
+- Intervals: jackknife normal [10.78, 15.80]; t with 62 df [10.73, 15.85]; t with 16 df (roots with >=10 same-root pairs) [10.58, 16.01]; percentile root bootstrap (B=999) [11.49, 18.21], which is wider on the upper side as the committed run found (11.4-19.6; 11.4-18.8 at B=20,000). A bootstrap-t using root-dyadic SEs gives [11.25, 15.01]; it is narrower because the root-dyadic SE (0.98 pts) is smaller than the jackknife SE (1.28), so it is not evidence of a tighter interval. A t interval on the "effective cluster" count (1.07 df) is [-0.7, 27.2]; that df rule is a heuristic, not a validated reference distribution, and is shown only to illustrate that the headline interval depends on very few independent clusters.
+- Wild-cluster bootstrap: not run. A pair belongs to two root clusters, so there is no cluster-level score to reweight; the available root-level resampling is the pigeonhole-style bootstrap already in the repository.
+- Estimands: pair-weighted 13.29 [10.78, 15.80]; random-effects over 16 roots with >=10 same-root pairs 16.62 [12.47, 20.78]; unweighted mean over 63 roots 25.32 [21.11, 29.53].
+- Leave-two-largest-roots-out: 15.95 [12.79, 19.11].
+- Same-uploader indicator (namespace of the model name): same-month 0.17 [-0.66, 1.00]; the 12.9-point lineage estimate with an uploader control is from an earlier post hoc run. No same-organization or shared-training-data metadata exist in the repository.
+
+## E: release timing
+
+- Support: same-root pairs by bin 711/1,004/259/45/1. The reference group (>=12 months) has 27,623 primary pairs but only 1,470 pairs and no same-root pairs once models below 0.30 accuracy are removed (S2). In S2 the reference group has mean accuracy-sum 0.96 against 1.17-1.18 in the short bins and mean |accuracy difference| 0.24 against 0.13.
+- Same-month coefficient, primary (points): pre-specified 0.39 [-0.48, 1.25]; accuracy cells 0.26 [-0.49, 1.00]; common support -0.66 [-1.39, 0.06]; reference 6-11 months 0.51 [-0.08, 1.10]; overlap-weighted 0.13 [-1.45, 1.72]; no accuracy terms 8.66 [5.10, 12.22].
+- Same-month coefficient, S2: pre-specified -1.45 [-3.03, 0.13]; accuracy cells 0.05 [-1.16, 1.26]; common support -2.33 [-4.21, -0.44]; reference 6-11 months 0.52 [-0.14, 1.19]; overlap-weighted -1.03 [-8.12, 6.06] (effective n of the reference group 1,118).
+- Sign flip: the negative S2 sign under the linear accuracy control vanishes with accuracy cells or an alternative reference but persists under common-support restriction. It is neither shown to be a reference-category artifact nor a stable negative association; the S2 reference group lacks support.
+- Simulation: the committed R11 run reproduces exactly (seed 11). The attractor scenario rejects the shared-root and 1-2-month coefficients in 27% and 31% of replicates. The strongest simulated same-month effect (lam_E = 0.10) maps to 0.64 points; extending the grid, lam_E = 0.15 and 0.20 give 1.44 and 2.56 points. Observed coefficients above about 0.6 points (accuracy-matched +3.3) therefore lie outside the committed simulation grid. The extension is a new post hoc run (seed 111).
+- Calibrated conclusion supported by these results: no stable evidence of an association with release proximity under the pre-specified model; estimates change sign or size with the accuracy control and with comparison-group support.

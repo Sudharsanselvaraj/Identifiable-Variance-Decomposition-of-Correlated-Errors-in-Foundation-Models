@@ -1,0 +1,26 @@
+{
+  "figure_id": "FE1_overview",
+  "script": "analysis/figures/fe1_overview.py",
+  "method": "descriptive counts",
+  "seed": null,
+  "inputs": [
+    {
+      "path": "results/exp04_final/model_flow.csv",
+      "sha256": "4ab1a88b6185655ee483cfb3365a22c1b16cdc075fd8478ae0683bbbde07b362"
+    },
+    {
+      "path": "results/exp04_final/sample_exclusions.csv",
+      "sha256": "f0221a7cec98d59655b81af1481afe51c305264a2d06fff17f606c1daea84eb1"
+    }
+  ],
+  "outputs": [
+    "results/figures/FE1_overview.pdf",
+    "results/figures/FE1_overview.png"
+  ],
+  "output_sha256": {
+    "pdf": "6f525bd1a1303ffdfec063de5123a6edfad3d811968ab10ce5e4a5507292ca42"
+  },
+  "git_commit": "9c57d98",
+  "created_utc": "2026-10-26T06:45:58+00:00",
+  "validation_status": "generated; not yet validated"
+}

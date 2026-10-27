@@ -1,0 +1,34 @@
+{
+  "panel": "v7_fig4c",
+  "script": "analysis/figures/redesign/rd7_descriptive.py",
+  "width_in": 7.01558013888889,
+  "height_in": 2.8,
+  "column": "double",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [
+    [
+      "90",
+      "\u221240"
+    ]
+  ],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/figures/redesign_v3/data/rd_d_cells.csv",
+      "sha256": "b218fa5bd0fa50e2a6bab1d8f01f920a2dbe9371ac1b863994d18f7bc519e81a"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_d_cuts.json",
+      "sha256": "6372c3d109d7a94e7e7db228405c9416999378bf83963ec46b20ad701e670397"
+    }
+  ],
+  "outputs": [
+    "paper/figures/v7_fig4c.pdf",
+    "paper/figures/v7_fig4c.png",
+    "paper/figures/v7_fig4c.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

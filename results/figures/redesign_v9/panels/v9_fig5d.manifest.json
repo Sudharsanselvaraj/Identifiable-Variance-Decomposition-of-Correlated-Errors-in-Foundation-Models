@@ -1,0 +1,114 @@
+{
+  "panel": "v9_fig5d",
+  "script": "analysis/figures/redesign/rd9_remediation.py",
+  "width_in": 7.01558013888889,
+  "height_in": 3.1,
+  "column": "double",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [
+    [
+      "d",
+      "15"
+    ],
+    [
+      "pre-specified (linear accuracy",
+      "accuracy-cell fixed effects"
+    ],
+    [
+      "pre-specified (linear accuracy",
+      "reference-group accuracy range"
+    ],
+    [
+      "pre-specified (linear accuracy",
+      "\u221210"
+    ],
+    [
+      "accuracy-cell fixed effects",
+      "reference-group accuracy range"
+    ],
+    [
+      "accuracy-cell fixed effects",
+      "\u221210"
+    ],
+    [
+      "reference-group accuracy range",
+      "reference = 6-11 months"
+    ],
+    [
+      "reference = 6-11 months",
+      "overlap weighting"
+    ],
+    [
+      "reference = 6-11 months",
+      "+ same-uploader indicator"
+    ],
+    [
+      "overlap weighting",
+      "+ same-uploader indicator"
+    ],
+    [
+      "+ same-uploader indicator",
+      "different-root pairs only"
+    ],
+    [
+      "different-root pairs only",
+      "accuracy-matched pairs"
+    ],
+    [
+      "different-root pairs only",
+      "root release month instead"
+    ],
+    [
+      "accuracy-matched pairs",
+      "root release month instead"
+    ],
+    [
+      "root release month instead",
+      "joint model: upload month"
+    ],
+    [
+      "root release month instead",
+      "joint model: root release mont"
+    ],
+    [
+      "joint model: upload month",
+      "joint model: root release mont"
+    ],
+    [
+      "joint model: root release mont",
+      "WLS outcome*"
+    ]
+  ],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/figures/data/fe5_gap0_specs.csv",
+      "sha256": "5035ea75be311549a2cf2003fb2f25b8b60b55010d42ecb2e1007ca75a30aace"
+    },
+    {
+      "path": "results/exp04_revision3/R13.csv",
+      "sha256": "bbced18deffdbc4b28df78874cf642ec47969dae1484b2defce0c0d1572e46b6"
+    },
+    {
+      "path": "results/exp04_revision2/revision2.csv",
+      "sha256": "15f29270fc167170b6964094a06c2c296f7af7e728b67032e059b00d82b974a6"
+    },
+    {
+      "path": "results/exp04_final/outcome_audit.csv",
+      "sha256": "447f97d63df3b41e155584cf5207876be7e256c25f3996faf03c8bb76eb58e07"
+    },
+    {
+      "path": "results/exp04_bootstrap_unified/outcome_jackknife.csv",
+      "sha256": "a553cd2ce6cfec87428da5ef918ca4668699df1416dd4b9282ac177ac5f2e92c"
+    }
+  ],
+  "outputs": [
+    "paper/figures/v9_fig5d.pdf",
+    "paper/figures/v9_fig5d.png",
+    "paper/figures/v9_fig5d.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

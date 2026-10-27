@@ -1,0 +1,26 @@
+{
+  "figure_id": "FE4_accuracy",
+  "script": "analysis/figures/fe4_accuracy.py",
+  "method": "hexbin; decile-binned means with delete-one-root jackknife",
+  "seed": null,
+  "inputs": [
+    {
+      "path": "results/figures/data/fe4_bins_primary.csv",
+      "sha256": "813ac24e39485ce64c1e2c9b5e7b08a3a74c13a2ef5810c4a58632d4621a8f8a"
+    },
+    {
+      "path": "results/figures/data/fe4_bins_primary_S2.csv",
+      "sha256": "3058d4e7b3f6836d9376b0f8f9d6bd0cb7a8595ed4a71638857e135991fdb380"
+    }
+  ],
+  "outputs": [
+    "results/figures/FE4_accuracy.pdf",
+    "results/figures/FE4_accuracy.png"
+  ],
+  "output_sha256": {
+    "pdf": "18083418c686bb50a4de0ba4e55bfa82f4be07410cdcfea34057ab52c90b04bf"
+  },
+  "git_commit": "0406eb9",
+  "created_utc": "2026-10-27T09:55:44+00:00",
+  "validation_status": "generated; not yet validated"
+}

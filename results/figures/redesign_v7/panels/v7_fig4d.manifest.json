@@ -1,0 +1,78 @@
+{
+  "panel": "v7_fig4d",
+  "script": "analysis/figures/redesign/rd7_descriptive.py",
+  "width_in": 7.01558013888889,
+  "height_in": 4.0,
+  "column": "double",
+  "all_artists_inside_canvas": true,
+  "min_font_pt": 6.5,
+  "text_overlaps": [
+    [
+      "0.0",
+      "1.0"
+    ],
+    [
+      "0.0",
+      "1.0"
+    ],
+    [
+      "$\\mathdefault{10^{-3}}$",
+      "$\\mathdefault{10^{3}}$"
+    ],
+    [
+      "$\\mathdefault{10^{-1}}$",
+      "$\\mathdefault{10^{5}}$"
+    ],
+    [
+      "$\\mathdefault{10^{1}}$",
+      "$\\mathdefault{10^{7}}$"
+    ],
+    [
+      "0.0",
+      "12.5"
+    ],
+    [
+      "0.0",
+      "1.0"
+    ],
+    [
+      "0.0",
+      "1.0"
+    ],
+    [
+      "$\\mathdefault{10^{-3}}$",
+      "$\\mathdefault{10^{3}}$"
+    ],
+    [
+      "$\\mathdefault{10^{-1}}$",
+      "$\\mathdefault{10^{5}}$"
+    ],
+    [
+      "$\\mathdefault{10^{1}}$",
+      "$\\mathdefault{10^{7}}$"
+    ],
+    [
+      "0.0",
+      "12.5"
+    ]
+  ],
+  "font_scale": 1.25,
+  "font_floor_pt": 6.5,
+  "note": "",
+  "inputs": [
+    {
+      "path": "results/figures/redesign_v3/data/rd_d_cells.csv",
+      "sha256": "b218fa5bd0fa50e2a6bab1d8f01f920a2dbe9371ac1b863994d18f7bc519e81a"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_d_cuts.json",
+      "sha256": "6372c3d109d7a94e7e7db228405c9416999378bf83963ec46b20ad701e670397"
+    }
+  ],
+  "outputs": [
+    "paper/figures/v7_fig4d.pdf",
+    "paper/figures/v7_fig4d.png",
+    "paper/figures/v7_fig4d.tiff"
+  ],
+  "git_commit": "e8c4e5d"
+}

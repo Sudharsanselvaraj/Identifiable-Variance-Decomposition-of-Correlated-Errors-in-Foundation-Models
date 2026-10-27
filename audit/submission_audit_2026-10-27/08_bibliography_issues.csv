@@ -1,0 +1,13 @@
+Key,Issue type,Detail
+kim2025,none,Cited 9 times; sole 'closest work'. OK.
+claude2026,incomplete,"No version string for the model, no stable identifier; 3 model names in one entry."
+phylolm2024,year,Key says 2024 but the entry (ICLR 2025) is correct; rename the key (cosmetic).
+horwitz2025,title,Published title is 'Unsupervised Model Tree Heritage Recovery' (matches); arXiv v1 title differs; no DOI.
+choi2026,title,PMLR title differs from arXiv title; the PMLR title is used: OK.
+kuai2026,version,Cites arXiv v2 explicitly; v1 and v2 differ (revised 9 Aug 2026); keep v2.
+beeching2023,identifier,Web page citation to a Space whose URL is 'open-llm-leaderboard-old'; no archive/DOI; the leaderboard may change or disappear.
+gao2021,version,"Zenodo 'all versions' DOI cited, with latest release stated; pin the version actually used."
+gema2025,not checked,DOI given; identity not re-checked in this audit.
+hendrycks2021,not checked,ICLR 2021 entry; no arXiv id or pages; fine for ICLR.
+all arXiv 2026 entries,recency,Eleven 2026 arXiv preprints are cited as peer evidence; several are not peer reviewed. State 'preprint' (done) and avoid relying on them for conclusions.
+bibliography order,check,`scripts/check_bibliography_order.py` exists; citation-order numbering not re-run here.

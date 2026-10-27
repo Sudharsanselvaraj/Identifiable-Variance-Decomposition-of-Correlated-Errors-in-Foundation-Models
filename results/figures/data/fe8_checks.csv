@@ -1,0 +1,8 @@
+check,estimate,lo,hi,source
+Full primary sample,0.1329289550099128,0.1078187776761787,0.1580391323436469,"pre-specified model, jackknife CI"
+Omit the two roots with most same-root pairs,0.1595047440984969,0.127929870098505,0.1910796180984888,"FE2, jackknife over remaining roots"
+Control for same uploader,0.129340336725608,0.1079672496343765,0.1507134238168394,audit follow-up
+Exclude same-root pairs by one uploader,0.1229539790204067,0.1050098681953451,0.1408980898454682,audit follow-up
+MMLU-Redux: flagged items removed (all others kept),0.1349912872782235,0.1099385530941373,0.1600440214623097,R12
+"MMLU-Redux: items annotated correct only (5,329)",0.1337511689221408,0.1070389825831289,0.1604633552611527,R12
+"MMLU-Redux: all re-annotated items (5,700)",0.1286716590826627,0.1020075777324077,0.1553357404329176,R12

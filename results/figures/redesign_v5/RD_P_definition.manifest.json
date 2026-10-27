@@ -1,0 +1,17 @@
+{
+  "figure_id": "RD_P_definition",
+  "script": "analysis/figures/redesign/rd_p_definition.py",
+  "status": "pilot; review pending",
+  "inputs": [],
+  "git_commit": "0406eb9",
+  "note": "hypothetical",
+  "toy_key": "BADCABCDAB",
+  "toy_models": {
+    "A1": "BCBCDACADD",
+    "A2": "BCBADACBAD",
+    "A3": "ACBCDACDAB",
+    "B1": "CDBCCACDBB",
+    "B2": "CDBCCACDAA",
+    "C1": "BADDACBDCB"
+  }
+}

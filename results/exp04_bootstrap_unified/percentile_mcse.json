@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "same_root": {
+      "lo_mcse_points": 0.07295876652979887,
+      "hi_mcse_points": 0.37273644591997274
+    },
+    "gap0": {
+      "lo_mcse_points": 0.03226393732009093,
+      "hi_mcse_points": 0.047401939109735405
+    }
+  },
+  "expanded": {
+    "same_root": {
+      "lo_mcse_points": 0.10652621685622649,
+      "hi_mcse_points": 0.1880390568883319
+    },
+    "gap0": {
+      "lo_mcse_points": 0.026426366062639657,
+      "hi_mcse_points": 0.02969242369608089
+    }
+  },
+  "primary_S2": {
+    "same_root": {
+      "lo_mcse_points": 0.0884274960960354,
+      "hi_mcse_points": 0.3803365875324805
+    },
+    "gap0": {
+      "lo_mcse_points": 0.06273227148671667,
+      "hi_mcse_points": 0.11213108048656695
+    }
+  },
+  "method": "resampling the saved 999 draws 2,000 times and taking the SD of each percentile; this is the Monte Carlo error of the percentile given B = 999, not the sampling error of the estimate"
+}

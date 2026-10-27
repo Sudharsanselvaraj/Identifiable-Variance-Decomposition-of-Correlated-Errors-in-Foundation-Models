@@ -1,0 +1,32 @@
+Section,Current purpose,Evidence provided,Problem,Recommended action,Priority
+Title,"state question, method, scope",n/a,'Pair-Level Study' fine; no overstated novelty,keep,-
+Abstract,"problem, method, results, limits","13.3 (10.8-15.8), 11.4-19.6, 28.3, 12.7, 69% variance; timing sentence",omits the pre-specified phi same-month result; 'holds across twelve analyses' variants on one sample,add one clause on phi and on effective clusters; keep 150-250 words,MAJOR
+Keywords,discoverability,7 keywords,'dyadic regression' and 'error agreement' fine,keep,-
+Introduction,"problem, gap, RQ, contributions",Kim et al.; two explanations,long digression on withdrawn study; contributions 1-2 are methods claims; no hypotheses,shorten; state hypotheses and estimand,MAJOR
+Related Work,position vs prior work,"Table I, 20+ sources",paper-by-paper summaries; Kim's release covariate not acknowledged in the gap statement,restructure around the three prior-work questions; verify Table I rows,MAJOR
+Data and Lineage: Source and Validation,describe item-level validation,"14,042 items, three checks, 977 accepted",very long paragraph; critical detail (check ii) is buried,split into protocol list,MINOR
+Data and Lineage: Lineage and Release Timing,"root definition, populations, exclusions","721/6,896 eligible; reasons overlap",only 10.5% of leaderboard eligible: selection not discussed as a threat in the Results,move eligibility counts to Table I/II; discuss selection in Limitations (exists),MAJOR
+Samples,"freeze, cap 40, counts","Fig. 1, Table II",fine,keep,-
+Data Quality,"duplicates, degenerate models",50 entries -> 23 repos; 21 constant-letter models,good,keep,-
+How Lineage and Release Timing Overlap,show identifiability,"Figs. 2-3; 711/1,004/259/45/1 same-root pairs",strong point; very few long-gap same-root pairs,keep; this is the main identification limit,-
+Study Design: Why Pairs,motivate the design,Supp. S1,depends on the supplement,keep short,MINOR
+Study Design: Outcome and Pair Model,"define a_ij, Eq. 2",Eq. 1-2,accuracy terms are conditional; stated,add one-line estimand box,MAJOR
+Study Design: Secondary Outcomes and Null Models,five alternative outcomes,definitions only,order of importance unclear; Rasch and distractor nulls uncited,table of outcomes with status and citation,MINOR
+Study Design: Inference,"dyadic SE, jackknife, bootstrap",Eq. 3,few-cluster issue acknowledged; no citation for bootstrap with few clusters; 'equivalence bound' defined post hoc,add citations; rename bound,MAJOR
+Study Design: Analysis Plan and Deviations,chronology and status,Table III; commit times,evidence is git dates only,add independent timestamp; disclose any history rewrite,MAJOR
+Study Design: Simulation Check,show lineage and timing separable,20 and 500 replicates; leakage 10.8%/12.6% vs 10%,long (570 words); criterion narrowly missed,condense; keep the miss visible,MINOR
+Results: Raw Pattern,descriptive finding,Fig. 4; 71-75% vs 40-45%,no uncertainty on the range,add intervals or call them descriptive,MINOR
+Results: Primary Result,central estimate,Table IV; Fig. 6a,fine,keep,-
+Results: Adjusting for Accuracy,accuracy dependence,28.3 vs 13.3; flexible controls,fine; accuracy-matched timing result belongs with timing,keep,-
+Results: Release Timing in Detail,RQ2,Fig. 5; Table V,phi and WLS positive results are in prose only; bounds called equivalence,bring phi/WLS rows into Fig. 5d; rename bound,MAJOR
+Results: Robustness,threat-by-threat checks,"Fig. 6a, Table V","numbers now duplicated in text, figure, table",cite figure; trim text (done partly),MINOR
+Results: Lineage Dose-Response,graded association,Fig. 6d,post hoc; confounded with root composition (stated),keep wording as 'consistent with',MINOR
+Results: Where the Association Comes From,heterogeneity,"Figs. 6b, 6c, 6e, 6g","long paragraph; mixes root, capability, subject",split into three short paragraphs,MINOR
+Discussion,interpretation,eight paragraphs,repeats Results; mechanisms speculative but labelled,cut by about one third,MAJOR
+Limitations,threats to validity,seven items,complete and honest; add 'two independent bootstraps differ',extend slightly,MINOR
+Conclusion,answer RQ1/RQ2,one paragraph,'stable across the analyses',align with limitations,MINOR
+Data Availability,what is released,"GitHub URL, hashes, scripts",no licence file; derived item-level files not redistributed (explained),add LICENSE; state data DOI plan,MAJOR
+Acknowledgment / AI disclosure,IEEE policy,three model versions named,fine,keep,-
+References,40 entries,all cited,18 unverified in this audit; claude2026 lacks version,verify; add version,MAJOR
+Biographies,IEEE requirement,6,two lack degrees,author input,MINOR
+Supplement (31 pp.),carry detail,S1-S8,not read in this audit; some figures in older style; built 26 Oct,audit and rebuild,MAJOR

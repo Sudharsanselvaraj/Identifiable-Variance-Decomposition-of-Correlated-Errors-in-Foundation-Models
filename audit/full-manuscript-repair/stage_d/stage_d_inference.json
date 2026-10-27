@@ -1,0 +1,212 @@
+{
+  "primary": {
+    "population": "primary",
+    "models": 590,
+    "roots": 351,
+    "pairs": 173755,
+    "estimate": 0.13292895500991286,
+    "se_model": 0.007869634845501098,
+    "se_root": 0.009783720066016537,
+    "se_jackknife": 0.012811314966190859,
+    "roots_with_same_root_pairs": 63,
+    "roots_with_ge10_same_root_pairs": 17,
+    "same_root_pairs": 2020,
+    "psd_adjustment_in_dyadic_estimator": false,
+    "jk_variance_share_top1": 0.6855742759178595,
+    "jk_variance_share_top5": 0.8639422840022161,
+    "jk_variance_share_top10": 0.9290202930378062,
+    "jk_top_roots": [
+      [
+        "mistralai/Mistral-7B-v0.1",
+        0.6855742759178595,
+        666
+      ],
+      [
+        "meta-llama/Meta-Llama-3-8B",
+        0.09733987022695259,
+        741
+      ],
+      [
+        "mistral-community/Mistral-7B-v0.2",
+        0.03522184628971789,
+        45
+      ],
+      [
+        "meta-llama/Meta-Llama-3-70B",
+        0.02381563845509694,
+        28
+      ],
+      [
+        "google/gemma-7b",
+        0.021990653112589215,
+        105
+      ]
+    ],
+    "effective_clusters_1_over_sum_share_sq": 2.070613637222997,
+    "t_intervals": {
+      "df=roots with same-root pairs-1": [
+        0.1073195012967539,
+        0.15853840872307184,
+        62.0
+      ],
+      "df=roots with >=10 same-root pairs-1": [
+        0.1057701805230923,
+        0.16008772949673344,
+        16.0
+      ],
+      "df=effective clusters-1": [
+        -0.006551214762120394,
+        0.2724091247819461,
+        1.0706136372229969
+      ],
+      "df=all roots-1": [
+        0.10773210909374535,
+        0.15812580092608036,
+        350.0
+      ]
+    },
+    "normal_jackknife": [
+      0.10781877767617878,
+      0.15803913234364694
+    ],
+    "normal_model": [
+      0.11750447071273071,
+      0.14835343930709502
+    ],
+    "normal_root_dyadic": [
+      0.11375286368052046,
+      0.15210504633930527
+    ],
+    "leave_two_largest": {
+      "roots": [
+        "meta-llama/Meta-Llama-3-8B",
+        "mistralai/Mistral-7B-v0.1"
+      ],
+      "pairs": 131841,
+      "estimate": 0.15950474409849694,
+      "ci_low": 0.12792987009850496,
+      "ci_high": 0.19107961809848892
+    },
+    "bootstrap_t": {
+      "B_used": 999,
+      "interval_with_root_dyadic_se": [
+        0.11247407110263136,
+        0.1501494527161498
+      ],
+      "t_quantiles": [
+        -1.7601175820689954,
+        2.0907061699701472
+      ],
+      "percentile_interval": [
+        0.11494201906312819,
+        0.18205354542672333
+      ],
+      "seed": 20261026
+    }
+  },
+  "expanded": {
+    "population": "expanded",
+    "models": 928,
+    "roots": 422,
+    "pairs": 430128,
+    "estimate": 0.1274456946332485,
+    "se_model": 0.006474684684440153,
+    "se_root": 0.00801802530592401,
+    "se_jackknife": 0.009013830464467154,
+    "roots_with_same_root_pairs": 108,
+    "roots_with_ge10_same_root_pairs": 31,
+    "same_root_pairs": 4836,
+    "psd_adjustment_in_dyadic_estimator": false,
+    "jk_variance_share_top1": 0.3777616013559317,
+    "jk_variance_share_top5": 0.7717750600932229,
+    "jk_variance_share_top10": 0.8926488625347555,
+    "jk_top_roots": [
+      [
+        "mistralai/Mistral-7B-v0.1",
+        0.3777616013559317,
+        741
+      ],
+      [
+        "google/gemma-7b",
+        0.15744302935227728,
+        378
+      ],
+      [
+        "meta-llama/Meta-Llama-3-8B",
+        0.11497432925531662,
+        780
+      ],
+      [
+        "meta-llama/Llama-2-7b-hf",
+        0.06205151308708063,
+        630
+      ],
+      [
+        "openlm-research/open_llama_3b_v2",
+        0.059544587042616726,
+        105
+      ]
+    ],
+    "effective_clusters_1_over_sum_share_sq": 5.215898317241785,
+    "t_intervals": {
+      "df=roots with same-root pairs-1": [
+        0.1095768270189058,
+        0.1453145622475912,
+        107.0
+      ],
+      "df=roots with >=10 same-root pairs-1": [
+        0.10903699694989824,
+        0.14585439231659877,
+        30.0
+      ],
+      "df=effective clusters-1": [
+        0.10291671943492696,
+        0.15197466983157004,
+        4.215898317241785
+      ],
+      "df=all roots-1": [
+        0.10972797613963825,
+        0.14516341312685876,
+        421.0
+      ]
+    },
+    "normal_jackknife": [
+      0.10977858692289288,
+      0.14511280234360413
+    ],
+    "normal_model": [
+      0.11475531265174581,
+      0.1401360766147512
+    ],
+    "normal_root_dyadic": [
+      0.11173036503363745,
+      0.14316102423285956
+    ],
+    "leave_two_largest": {
+      "roots": [
+        "meta-llama/Meta-Llama-3-8B",
+        "mistralai/Mistral-7B-v0.1"
+      ],
+      "pairs": 359976,
+      "estimate": 0.13785168402882628,
+      "ci_low": 0.11608483465145743,
+      "ci_high": 0.15961853340619514
+    },
+    "bootstrap_t": {
+      "B_used": 999,
+      "interval_with_root_dyadic_se": [
+        0.10901157074210867,
+        0.1450975494174974
+      ],
+      "t_quantiles": [
+        -2.2015214608024545,
+        2.299085271970897
+      ],
+      "percentile_interval": [
+        0.10724838320170074,
+        0.16564434143245138
+      ],
+      "seed": 20261026
+    }
+  }
+}

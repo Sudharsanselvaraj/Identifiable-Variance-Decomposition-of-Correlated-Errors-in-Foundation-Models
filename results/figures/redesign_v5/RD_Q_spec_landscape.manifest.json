@@ -1,0 +1,17 @@
+{
+  "figure_id": "RD_Q_spec_landscape",
+  "script": "analysis/figures/redesign/rd_q_spec_landscape.py",
+  "status": "pilot; review pending",
+  "inputs": [
+    {
+      "path": "results/figures/data/fe7_specs.csv",
+      "sha256": "2a9267250e744c94698d5a37655ec81925777aaab914683fc3c947391e5fee45"
+    },
+    {
+      "path": "results/exp04_final/prereg_12.csv",
+      "sha256": "8134545ba9177fbb9114def72f290ccf3996f2bcfa684c68f268193a36024ba0"
+    }
+  ],
+  "git_commit": "e8c4e5d",
+  "note": "post hoc sensitivity analyses"
+}

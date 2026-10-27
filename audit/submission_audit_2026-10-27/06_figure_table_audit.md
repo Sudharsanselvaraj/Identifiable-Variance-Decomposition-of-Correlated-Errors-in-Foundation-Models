@@ -1,0 +1,25 @@
+# 06 Figure and table audit
+
+Scope: the 25 main-text float environments (Fig. 1, 24 panels in Figs. 2-6) and Tables I-V. The supplementary figures (22 PDFs, several in the older style) were **not audited in this pass** (outstanding). Basis: the placed widths in the LaTeX source, the per-panel manifests (`results/figures/redesign_v6|v7|v8/panels/*.manifest.json`), the figure scripts, and rendered pages.
+
+## What the figures show well
+- The pair loader and the committed result files feed every panel; `analysis/figures/test_*.py` (60 tests pass) check plotted values against source rows, including the 29 rows of Fig. 6a, the 28+ rows of Fig. 5d and the bootstrap percentiles in Fig. 5e. Every manifest records input hashes.
+- Coefficients are now drawn with intervals (Figs. 5d, 6a, 6d, 6f), counts as heatmaps (5a, 5c), and distributions as violins, ECDFs or density scatters.
+- Status (pre-specified, post hoc) is visible in Figs. 5d and 6a.
+
+## Findings
+1. **Legibility at placed size (MAJOR).** Panel text was designed at >= 6.5 pt at native size but the panels are placed at 0.60-0.75 of the available width to reach 20 pages. Computed minimum text size at placed size: 4.55 pt for the round-6 panels at 0.70, 4.87-4.88 pt for the round-7 and round-8 panels at 0.75, 3.9 pt for Fig. 3e at 0.60. This is small for print; reviewers commonly object below about 6-7 pt (a convention, not an IEEE Access rule verified in this audit). Dense panels (6a with six annotation columns, 5d, 5e, 3b) are the most affected.
+2. **Redundancy (MAJOR).** Three pairs of panels answer the same question: 3b and 3e (agreement between the largest roots), 4a and 4b (gap versus agreement), 5a and 5c (support). 6e and 6g both show influence of roots; 6a and Table IV and part of Table V show the same estimates in three forms. Merging or removing them frees about one page without losing information.
+3. **Encoding problems fixed this week; one remains.** The box-style forest in Figs. 5d and 6f draws an interval as a hatched box with a line at the estimate. It is not a box plot, and says so on the panel and in the caption, but readers conditioned by box plots may still read the box as an interquartile range. Points with interval bars (as in Figs. 6a and 6d) are the safer encoding for coefficients. In Fig. 6f the box is the R10 bootstrap interval while the violin is a different 999-draw bootstrap (D-01).
+4. **Uncertainty gaps.** Figs. 3, 4a, 4b are descriptive with no uncertainty; acceptable, but the text uses them as "the finding before any modelling" and quotes ranges (for example 71-75% same-root agreement per gap) without intervals.
+5. **Sample sizes.** Stated in most captions; Figs. 3c-3e do not give pair counts per block; 4d and 6c state ranges only in the text.
+6. **Caption length.** Captions are long (Fig. 5d, 6a, 6f each 6-8 lines) because panels are split into separate floats and must be self-contained; this uses space comparable to the figure heights.
+7. **Fig. 3e (network).** Added at the author's request in a reference style. Hub positions come from classical MDS; model positions inside a root carry no meaning; between-root edges show only the top 2% of 7,918 pairs (threshold a_ij >= 0.74). The panel adds no new quantity relative to 3b; the caption says what is and is not meaningful.
+8. **Fig. 6 as a whole.** Seven panels, one question each (estimate and robustness; heterogeneity by root; by subject; dose-response; influence; inference; variance shares). Together they carry the paper's central claim. Risk: 6a packs 29 rows and six annotation columns; a reviewer may call it dense. The six columns (difference, interval width, pairs, status) are arithmetic on the plotted rows and are test-checked.
+9. **Fig. 5 as a whole.** 5d shows that 25 of 28 specification cells include zero and where the exceptions are; 5e shows bootstrap and influence for the pre-specified coefficient. It does not show the pre-specified phi outcome or the accuracy-matched estimates apart from the 5d rows, so the strongest evidence against a pure null is visible only in 5d's accuracy-matched row and Table V.
+10. **Tables.** Table I (prior work) was not checked row by row against sources; Table IV duplicates Fig. 6a's blue rows. Table III is the key transparency table and should stay in the main text.
+11. **Cross-references.** All `\ref` labels resolve (0 undefined in the log). The previously dangling "Fig. 1c" was repointed to Fig. 4d (pairs per gap bin by relation); the new reference should be re-read in context.
+
+## Verdict on the two redesign questions
+- Does Fig. 6 communicate the primary estimate, pre-specified analyses, robustness, heterogeneity, dose-response and influence without overwhelming the reader? **Mostly yes**: each claim has a panel with intervals; the cost is density and small text. Merging 6e and 6g and trimming 6a's annotation columns would improve legibility.
+- Does Fig. 5 make the timing conclusion and uncertainty clear? **Partly**: 5d and 5e show the instability; the pre-specified phi result (D-03) is not visible in the figure.

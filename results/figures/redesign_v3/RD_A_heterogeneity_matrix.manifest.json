@@ -1,0 +1,26 @@
+{
+  "figure_id": "RD_A_heterogeneity_matrix",
+  "script": "analysis/figures/redesign/rd_a_matrix.py",
+  "status": "generated; review pending",
+  "inputs": [
+    {
+      "path": "results/figures/redesign_v3/data/rd_a_cells.csv",
+      "sha256": "bf3ce382d449d7875eaba0a76a846b03bdac375ccd5f52f0c3cad1f7b752fc8e"
+    },
+    {
+      "path": "results/figures/redesign_v3/data/rd_a_groups.csv",
+      "sha256": "be332c3ad448c0061098649ee12c9524bdb3e04bf755f2d7dfe44c451b177d74"
+    },
+    {
+      "path": "results/exp04_heterogeneity/per_subject.csv",
+      "sha256": "1663ebafb92a5186f58e2e6d00d12bd64cbabe4fb17381fe03e55618389dc4b4"
+    },
+    {
+      "path": "results/exp04_final/inference_audit.csv",
+      "sha256": "3180b1004ca49edb7d14d7bd51515406e3427e8a999e987db03e3fdb2c5b3ab8"
+    }
+  ],
+  "git_commit": "9c57d98",
+  "min_cell_pairs": 20,
+  "min_joint_wrong": 10
+}

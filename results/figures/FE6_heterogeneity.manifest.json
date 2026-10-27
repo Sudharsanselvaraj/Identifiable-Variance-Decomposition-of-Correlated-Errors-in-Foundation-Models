@@ -1,0 +1,39 @@
+{
+  "figure_id": "FE6_heterogeneity",
+  "script": "analysis/figures/fe6_heterogeneity.py",
+  "method": "joint per-root regression; DerSimonian-Laird pooling; per-subject regressions (committed)",
+  "seed": null,
+  "inputs": [
+    {
+      "path": "results/exp04_heterogeneity/heterogeneity.csv",
+      "sha256": "798d6b036f43d7a251a8fc62df09f83bcf7b77a65a14598eb6b7599c373e1182"
+    },
+    {
+      "path": "results/exp04_heterogeneity/per_subject.csv",
+      "sha256": "1663ebafb92a5186f58e2e6d00d12bd64cbabe4fb17381fe03e55618389dc4b4"
+    },
+    {
+      "path": "results/figures/data/fe6_per_root.csv",
+      "sha256": "ecc2d0d723253510a870604504c1cfea1b26e1c2b5f77e376a2bd9c7b54ad039"
+    }
+  ],
+  "outputs": [
+    "results/figures/FE6_heterogeneity.pdf",
+    "results/figures/FE6_heterogeneity.png"
+  ],
+  "output_sha256": {
+    "pdf": "bc554df8b8c42503fdaf8af112f321b8fdf87fdc4ecd9631f475e2f1ab5a152e"
+  },
+  "git_commit": "9c57d98",
+  "created_utc": "2026-10-26T06:46:21+00:00",
+  "validation_status": "generated; not yet validated",
+  "pooled": {
+    "pooled": 0.16622473323511286,
+    "pooled_se": 0.021196157116725282,
+    "tau": 0.07889551676222542,
+    "n_pooled": 16,
+    "n_ge10": 17,
+    "unweighted_mean": 0.25320118070268305,
+    "n_roots": 63
+  }
+}

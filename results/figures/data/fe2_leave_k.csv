@@ -1,0 +1,13 @@
+population,k,dropped,estimate,se,pairs,same_root_pairs
+primary,0,,0.13292895500979182,0.012811314966190859,173755,2020
+primary,1,meta-llama/Meta-Llama-3-8B,0.13694346522644327,0.02375958413524496,151525,1279
+primary,2,meta-llama/Meta-Llama-3-8B;mistralai/Mistral-7B-v0.1,0.15950474409849694,0.01610962959183264,131841,613
+primary,3,meta-llama/Meta-Llama-3-8B;mistralai/Mistral-7B-v0.1;google/gemma-2b,0.16221383301631126,0.021674650659355334,123256,477
+primary,4,meta-llama/Meta-Llama-3-8B;mistralai/Mistral-7B-v0.1;google/gemma-2b;google/gemma-7b,0.17381792295587312,0.028085111741816618,115921,372
+primary,5,meta-llama/Meta-Llama-3-8B;mistralai/Mistral-7B-v0.1;google/gemma-2b;google/gemma-7b;mistralai/Mixtral-8x7B-v0.1,0.1947152849053337,0.026426742688317052,109278,281
+expanded,0,,0.12744569463292382,0.009013830464467154,430128,4836
+expanded,1,meta-llama/Meta-Llama-3-8B,0.1305075987888406,0.010947250475383566,393828,4056
+expanded,2,meta-llama/Meta-Llama-3-8B;mistralai/Mistral-7B-v0.1,0.13785168402882628,0.011105535396616762,359976,3315
+expanded,3,meta-llama/Meta-Llama-3-8B;mistralai/Mistral-7B-v0.1;meta-llama/Llama-2-13b-hf,0.14081093112267482,0.015641431374772335,327645,2574
+expanded,4,meta-llama/Meta-Llama-3-8B;mistralai/Mistral-7B-v0.1;meta-llama/Llama-2-13b-hf;meta-llama/Llama-2-7b-hf,0.1380762121538936,0.02059185878110424,299151,1944
+expanded,5,meta-llama/Meta-Llama-3-8B;mistralai/Mistral-7B-v0.1;meta-llama/Llama-2-13b-hf;meta-llama/Llama-2-7b-hf;mistralai/Mixtral-8x7B-v0.1,0.14727276373372408,0.02899035045376596,276396,1509

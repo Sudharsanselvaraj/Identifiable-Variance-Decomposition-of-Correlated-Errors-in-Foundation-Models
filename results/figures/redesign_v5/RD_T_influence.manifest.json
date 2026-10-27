@@ -1,0 +1,30 @@
+{
+  "figure_id": "RD_T_influence",
+  "script": "analysis/figures/redesign/rd_t_influence.py",
+  "status": "pilot; review pending",
+  "inputs": [
+    {
+      "path": "results/exp04_heterogeneity/delete_one_root.csv",
+      "sha256": "b6c7d40337308586df813efb796c5ef9907c75861871a95dd6858e465d06765f"
+    },
+    {
+      "path": "results/exp04_final/inference_audit.csv",
+      "sha256": "3180b1004ca49edb7d14d7bd51515406e3427e8a999e987db03e3fdb2c5b3ab8"
+    },
+    {
+      "path": "results/figures/data/fe2_leave_k.csv",
+      "sha256": "32143f10597ef70171766729c1989a58b84f74c559117ef70f47a70e137c9451"
+    },
+    {
+      "path": "results/exp04_audit_followup/followup.csv",
+      "sha256": "1e1ce553fdfeec740116345947ae2690b3c941dfea2262ddcd8a4f9e2faf319a"
+    },
+    {
+      "path": "results/exp04_revision3/R12.csv",
+      "sha256": "e02cf498b90492d1dd4e1fdc6e948a2f377b2b91d9216a0d2d1799d882dadc95"
+    }
+  ],
+  "git_commit": "e8c4e5d",
+  "note": "post hoc sensitivity checks",
+  "n_check_rows": 12
+}
