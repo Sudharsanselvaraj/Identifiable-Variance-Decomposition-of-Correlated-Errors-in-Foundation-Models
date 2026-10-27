@@ -4,10 +4,12 @@
 #   make test             quick-check plus the figure and text consistency tests (these need the manuscript source and frozen inputs; skipped when the manuscript is absent)
 #   make paper            clean build of the manuscript and supplement (needs the manuscript, which is not in this repository during the release review)
 #   make submission       regenerate submission/ieee_access (needs the manuscript)
+#   make figures          regenerate the current figures with the single driver (needs the frozen inputs; see docs/figure-pipeline.md)
+#   make source-zip       build the release source ZIP of HEAD (tracked files only) and check it against the release boundary
 #   make reproduce-full   the full chain from the public source (network, about 11 GB, hours); see README.md
 PYTHON ?= python3
 
-.PHONY: quick-check test paper submission reproduce-full clean-paper
+.PHONY: quick-check test paper submission reproduce-full clean-paper figures source-zip
 
 quick-check:
 	$(PYTHON) -m pytest -m "not slow" -q
@@ -24,6 +26,12 @@ paper: clean-paper
 	@test -f paper/src/ieee_access_manuscript.tex || { echo "manuscript not included in this repository (release boundary)"; exit 1; }
 	$(MAKE) -C paper pdf
 	$(MAKE) -C paper supplement
+
+figures:
+	$(PYTHON) scripts/figures/build_current_figures.py
+
+source-zip:
+	$(PYTHON) scripts/release/make_source_zip.py HEAD
 
 submission:
 	@test -f paper/src/ieee_access_manuscript.tex || { echo "manuscript not included in this repository (release boundary)"; exit 1; }

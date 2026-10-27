@@ -59,7 +59,7 @@ their tests document the extraction bug and the identifiability analysis.
 
 ## Open before a public research release
 
-- Licence: not yet chosen (`docs/release/LICENSING_NOTES.md`).
+- Licence: Apache-2.0 for the authors' original code and documents (2026-10-27); third-party material excluded (`THIRD_PARTY.md`). Co-author and institutional approvals are recorded in `docs/release/LICENSING_NOTES.md` as the authors' responsibility.
 - The analysis plan was versioned in this repository, not registered
   externally; its chronology rests on commit times.
 - Raw answer files and the leaderboard metadata copy are not redistributed;

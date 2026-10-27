@@ -27,3 +27,5 @@ paper/submission_package.zip
 *.fls
 *.docx
 master/tmp.txt
+# release archives built by scripts/release/make_source_zip.py
+dist/
