@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit Phase 0: programmatic inventory of every tracked file.
 
-Writes audit/PROJECT_INVENTORY.csv. Classification is by path rules (first match
+Writes audit/2026-10-10_research-audit/PROJECT_INVENTORY.csv. Classification is by path rules (first match
 wins) and is an audit judgement, verified for the key rows by the later phases;
 provenance (last commit, first commit date) comes from git.
 Read-only with respect to the repository.
@@ -36,7 +36,7 @@ R = [
     ("src/lineage_era/phase2_", "Earlier per-model evaluation pipeline", "LEGACY (earlier study)", "no", "manual", "n/a", "-"),
     ("src/lineage_era/test_", "Tests of legacy modules", "LEGACY tests", "no", "manual", "n/a", "-"),
     ("src/lineage_era/", "Earlier-study modules", "LEGACY (earlier study)", "no", "manual", "n/a", "-"),
-    ("src/results/", "Dry-run outputs of the earlier study (simulated data)", "OBSOLETE (earlier study, simulated)", "no", "generated", "no", "-"),
+    ("results/withdrawn_study_dryrun/", "Dry-run outputs of the earlier study (simulated data)", "OBSOLETE (earlier study, simulated)", "no", "generated", "no", "-"),
     ("src/", "Package scaffold", "CURRENT", "no", "manual", "n/a", "-"),
     ("scripts/run_exp04_", "Current-study analysis scripts", "CURRENT", "YES", "manual", "n/a", "datasets/ollb, results/"),
     ("scripts/validation_report.py", "Validation manifest (gate input)", "CURRENT", "YES (gate)", "manual", "n/a", "datasets/ollb/v1"),
@@ -85,7 +85,7 @@ R = [
     ("docs/REPRODUCIBILITY_CHECKLIST.md", "Reproduction runbook", "CURRENT", "no", "manual", "n/a", "-"),
     ("docs/release/", "Licensing notes", "CURRENT", "no", "manual", "n/a", "-"),
     ("docs/08_Reviews/", "Review and audit records", "CURRENT (records)", "no", "manual", "n/a", "-"),
-    ("docs/archive/", "Earlier-study runbook", "OBSOLETE (earlier study)", "no", "manual", "n/a", "-"),
+    ("docs/history/withdrawn-per-model-study/archive/", "Earlier-study runbook", "OBSOLETE (earlier study)", "no", "manual", "n/a", "-"),
     ("docs/assets/", "README images", "CURRENT (generated)", "plots results", "generated", "scripts/make_exp04_figures.py --readme", "results/"),
     ("docs/07_Paper/", "Old paper and IEEE support of the earlier study", "OBSOLETE (withdrawn)", "no", "manual", "n/a", "-"),
     ("docs/", "Earlier-study documents (superseded banner added)", "OBSOLETE (earlier study)", "no", "manual", "n/a", "-"),

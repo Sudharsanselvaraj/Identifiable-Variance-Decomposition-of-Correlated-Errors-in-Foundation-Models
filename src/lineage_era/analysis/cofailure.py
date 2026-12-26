@@ -15,7 +15,7 @@ replaced by a model from an unrepresented family: the swap removes s2_L from
 every pairwise latent covariance involving the replaced model and retains s2_E
 when the replacement shares the pool's era. This is the decision-layer number
 for RQ6 (is diversification a credible remedy) and the empirical content of
-Proposition C7b in ``docs/02_Theory/CoFailure_Ceiling.md``.
+Proposition C7b in ``docs/history/withdrawn-per-model-study/02_Theory/CoFailure_Ceiling.md``.
 
 All outputs are simulation output until Phase 2 real eval lands; the report
 block carries the same SIMULATED provenance banner as the rest of the dry-run.

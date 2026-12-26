@@ -5,7 +5,7 @@
 # Reviewer2
 
 Maintained log of real reviewer feedback per venue (when it exists). The
-pre-registered likely objections live in `docs/06_Results/Reviewer_Questions.md`.
+pre-registered likely objections live in `docs/history/withdrawn-per-model-study/06_Results/Reviewer_Questions.md`.
 
 ## ICML
 

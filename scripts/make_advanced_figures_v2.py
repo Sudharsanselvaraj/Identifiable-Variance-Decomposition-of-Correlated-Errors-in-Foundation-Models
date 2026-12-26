@@ -14,7 +14,7 @@ Generates high-information-density multi-panel figures:
 Strict rules:
   - Every plotted value is loaded from verified data in results/ or scripts/run_exp04_final.py
   - Output to paper/figures/fig_v2_*.pdf with pdf.fonttype=42 and no CreationDate
-  - Writes data provenance to audit/figure_v2_provenance.csv
+  - Writes data provenance to audit/2026-10-17_figure-redesign/figure_v2_provenance.csv
 
 Usage: python3 scripts/make_advanced_figures_v2.py
 """
@@ -1258,7 +1258,7 @@ def main():
     fig_v2_lineage_time_tree()
     fig_v2_item_null()
 
-    # Write provenance record to audit/figure_v2_provenance.csv
+    # Write provenance record to audit/2026-10-17_figure-redesign/figure_v2_provenance.csv
     prov_df = pd.DataFrame(PROVENANCE_RECORDS)
     prov_path = AUDIT / "figure_v2_provenance.csv"
     prov_df.to_csv(prov_path, index=False)

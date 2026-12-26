@@ -3,7 +3,7 @@
 # Novelty Audit
 
 Every novelty audit of the program. An audit re-checks novelty claims
-(`docs/00_Project/Novelty_Claims.md`) against the latest literature — because novelty is
+(`docs/history/withdrawn-per-model-study/00_Project/Novelty_Claims.md`) against the latest literature — because novelty is
 a moving target.
 
 ## Audit record

@@ -3,7 +3,7 @@
 
 Everything here is exploratory and added after the main results were known.
 It reads frozen data through run_exp04_final.prepared and writes only to
-audit/full-manuscript-repair/stage_d/.
+audit/2026-10-26_full-manuscript-repair/stage_d/.
 
   D2  audit of the delete-one-root jackknife (cluster count, informative roots)
   D3  t-reference intervals; studentized root bootstrap (bootstrap-t)

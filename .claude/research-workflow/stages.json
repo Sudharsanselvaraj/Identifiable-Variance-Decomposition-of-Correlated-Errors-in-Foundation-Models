@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Routing, prerequisites and handoff gates for /research-workflow. Single source of truth: the command, docs/research-workflow-architecture.md and scripts/scholar/check_integration.py all read or mirror this file.",
+  "description": "Routing, prerequisites and handoff gates for /research-workflow. Single source of truth: the command, docs/tooling/research-workflow-architecture.md and scripts/scholar/check_integration.py all read or mirror this file.",
   "deps": {
     "python3": {
       "kind": "binary",
@@ -150,8 +150,8 @@
         "agents": [],
         "commands": [],
         "project_artifacts": [
-          "docs/EVIDENCE_MATRIX.md",
-          "docs/CLAIM_AUDIT.md"
+          "docs/history/withdrawn-per-model-study/EVIDENCE_MATRIX.md",
+          "docs/history/withdrawn-per-model-study/CLAIM_AUDIT.md"
         ]
       },
       "requires": [

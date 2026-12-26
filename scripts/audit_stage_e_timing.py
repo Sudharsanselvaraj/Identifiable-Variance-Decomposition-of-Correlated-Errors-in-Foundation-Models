@@ -3,7 +3,7 @@
 
 All analyses are post hoc sensitivity analyses added after the main results
 were known. Reads frozen data via run_exp04_final.prepared; writes to
-audit/full-manuscript-repair/stage_e/. No committed result file is touched.
+audit/2026-10-26_full-manuscript-repair/stage_e/. No committed result file is touched.
 
 E1/E2  per-gap-bin pair counts and accuracy support, by sample
 E3/E4  same-month (gap0) coefficient under alternative specifications:

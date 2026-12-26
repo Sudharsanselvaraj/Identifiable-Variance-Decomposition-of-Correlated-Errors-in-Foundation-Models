@@ -1,6 +1,6 @@
 # Round-5 integration (Option D), 26 October 2026
 
-Backup before the edit: `audit/full-manuscript-repair/backup_before_round5/` (sources, built PDFs, replaced figure PDFs, previous `submission/ieee_access`).
+Backup before the edit: `audit/2026-10-26_full-manuscript-repair/backup_before_round5/` (sources, built PDFs, replaced figure PDFs, previous `submission/ieee_access`).
 
 ## Layout
 - Main text (6 figures): Fig. 1 RD_N (reconstruction), Fig. 2 RD_O, Fig. 3 RD_J, Fig. 4 RD_L, Fig. 5 RD_M, Fig. 6 RD_R. Numbers are assigned by LaTeX; these were Figs. 1, 2, 3, 5, 7 and 8 of the eleven-figure plan.

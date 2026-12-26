@@ -21,7 +21,7 @@ claim (RQ1, RQ2). Establish the LPM-REML vs. GLMM path for Phase 2.
 
 ## Data
 
-Synthetic only. Occupancy matrix sourced from `docs/03_Data/Model_Lineages.md`.
+Synthetic only. Occupancy matrix sourced from `docs/history/withdrawn-per-model-study/03_Data/Model_Lineages.md`.
 
 ## Metrics
 

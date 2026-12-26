@@ -74,7 +74,7 @@
     {
       "stage": "S09",
       "status": "open",
-      "text": "Manuscript revision (Stage H) applied on branch fix/manuscript-full-repair, uncommitted; figure regeneration blocked by missing generator (audit/full-manuscript-repair/issue_ledger.csv P-01, H-02)."
+      "text": "Manuscript revision (Stage H) applied on branch fix/manuscript-full-repair, uncommitted; figure regeneration blocked by missing generator (audit/2026-10-26_full-manuscript-repair/issue_ledger.csv P-01, H-02)."
     },
     {
       "stage": "S08",

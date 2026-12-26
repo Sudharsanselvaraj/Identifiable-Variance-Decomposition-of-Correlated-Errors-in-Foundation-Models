@@ -1,5 +1,5 @@
 """Co-failure ceiling beta: validation of the closed form and the claims of
-``analysis/cofailure.py`` / ``docs/02_Theory/CoFailure_Ceiling.md`` (C7).
+``analysis/cofailure.py`` / ``docs/history/withdrawn-per-model-study/02_Theory/CoFailure_Ceiling.md`` (C7).
 
 Simulation-first rule: the analytic closed form is checked against the exact
 logistic DGP (Monte Carlo), and the swap claims of Proposition C7b are pinned
