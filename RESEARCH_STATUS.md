@@ -1,6 +1,6 @@
 # Research status
 
-Last updated 2026-10-27 (previous update 2026-10-10). This page says which files in the repository are the
+Last updated 2026-12-26 (previous updates 2026-10-27 and 2026-10-10). This page says which files in the repository are the
 current study and which are history.
 
 ## Current study
@@ -12,7 +12,7 @@ that associated with shared declared lineage and with release timing?
 
 | What | Where |
 |---|---|
-| Manuscript and supplement (IEEE Access) | not included in this repository while the release scope is under review (decision of 2026-10-27; see `audit/repository-cleanup/release_scope_and_rights_review.md`) |
+| Manuscript and supplement (prepared for IEEE Latin America Transactions; an earlier version was prepared for IEEE Access) | not included in this repository while the release scope is under review (decision of 2026-10-27; see `audit/repository-cleanup/release_scope_and_rights_review.md`) |
 | Analysis plan and three amendments | `docs/05_Experiments/Exp04_Leaderboard_Lineage_Era.md` (chronology: `docs/REPRODUCIBILITY_CHECKLIST.md` §5) |
 | Reproduction runbook | `docs/REPRODUCIBILITY_CHECKLIST.md` |
 | Analysis code | `src/lineage_era/ollb/` and `scripts/*exp04*`, `scripts/validation_report.py`, `scripts/download_ollb_v1.py` |
@@ -34,6 +34,7 @@ The full table, with the script that produces each directory, is in [`results/RE
 | `results/exp04_analysis/` | the 12 analyses fixed before any pair outcome was computed |
 | `results/exp04_final/` | the 12 analyses reproduced and diffed (`prereg/`), plus inference and outcome audits added after the first results |
 | `results/exp04_item_null/`, `results/pair_gate_audit/`, `results/exp04_revision2/`, `results/exp04_heterogeneity/`, `results/exp04_revision3/` (R7–R13), `results/exp04_audit_followup/`, `results/exp04_bootstrap_unified/` | post hoc (review rounds); labelled as such in the manuscript |
+| `results/exp04_same_architecture/`, `results/exp04_fewcluster/` | post hoc (December 2026): same-architecture and size-matched comparisons; few-cluster *t* intervals and root variance shares |
 | `results/precision_gate/` | per-model precision analysis that motivates the pair-level design (Supplementary S1) |
 | `results/phase2_empirical/`, `results/design_space/` | earlier study (below); not evidence for the current one |
 
