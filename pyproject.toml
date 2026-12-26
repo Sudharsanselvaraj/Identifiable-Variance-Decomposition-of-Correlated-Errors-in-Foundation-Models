@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "lineage-era"
 version = "0.2.0"
 license = {text = "Apache-2.0"}
-description = "Identifiability/precision-gated analysis of lineage vs release-era structure in LLM errors"
+description = "Pair-level analysis of lineage and release timing in correlated errors of open-weight language models (Open LLM Leaderboard, MMLU)"
 requires-python = ">=3.11"
 dependencies = [
     "numpy==2.1.3",
