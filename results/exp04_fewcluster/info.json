@@ -1,0 +1,17 @@
+{
+  "status": "post hoc, exploratory (not in the analysis plan)",
+  "date_utc": "2026-12-23T04:36:37.035349+00:00",
+  "script": "scripts/run_fewcluster_intervals.py",
+  "git_commit": "3f028a353dea8f59c4b9dda0e3a6ca0fc32a79dd",
+  "scripts_or_src_uncommitted_changes": true,
+  "inputs_sha256": {
+    "download_union.csv": "4554babe6751df61ad3f1f0f131bd34f67bcce7fea467ab7124c478e47282c45",
+    "expanded.csv": "ef20c53e78ed311fc33c81e5392892effed20d6dfe6824fea4b19235c9d0e9b8",
+    "expanded_sample_cap40.csv": "45f5befbe1f92e339dd4757c80fe100d810c029b0391e208885dc9bc4a78913f",
+    "primary.csv": "51aafdff15c725182bd50d5a284da73925b36a48c357a6e0527a8e7eaf101d38",
+    "primary_sample_cap40.csv": "a710f501eb82d5ef66658be050d0f2ed460126c0669fa65a4c7a3012caf843e5"
+  },
+  "model": "pre-specified pair model (main-paper Eq. 1), OLS; delete-one-root jackknife over roots",
+  "effective_clusters": "1 / sum of squared shares of the jackknife variance",
+  "not_run": "CR2/Bell-McCaffrey and wild-cluster bootstrap (pairs belong to two root clusters)"
+}
