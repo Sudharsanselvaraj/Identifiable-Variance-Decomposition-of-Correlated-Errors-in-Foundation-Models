@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FORBIDDEN_PREFIXES = ("paper/src/", "paper/build/", "submission/", "datasets/eval_samples.sim/", "datasets/kim/")
-FORBIDDEN_PATTERNS = (r"(^|/)ieee_access_manuscript", r"(^|/)supplement\.tex$", r"audit/full-manuscript-repair/refs/.*\.txt$", r"\.docx$", r"\.fls$")
+FORBIDDEN_PATTERNS = (r"(^|/)ieee_access_manuscript", r"(^|/)supplement\.tex$", r"audit/2026-10-26_full-manuscript-repair/refs/.*\.txt$", r"\.docx$", r"\.fls$")
 REQUIRED = ("LICENSE", "README.md", "pyproject.toml", "CITATION.cff", "THIRD_PARTY.md")
 
 

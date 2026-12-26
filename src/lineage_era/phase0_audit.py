@@ -5,7 +5,7 @@ Phase 0 (2026-08-02) verified ~45 model cards via the HF API
 established that era = PUBLIC RELEASE DATE (not HF ``createdAt``).
 
 This module provides the audit functions used for periodic re-verification
-(see docs/09_Roadmap/Timeline.md: re-run Phase 0 occupancy annually). It is
+(see docs/history/withdrawn-per-model-study/09_Roadmap/Timeline.md: re-run Phase 0 occupancy annually). It is
 OFFLINE by default: importing it makes no network calls. Only the explicit
 CLI invocation ``python src/lineage_era/phase0_audit.py --verify <repo_id>``
 hits the HF API.

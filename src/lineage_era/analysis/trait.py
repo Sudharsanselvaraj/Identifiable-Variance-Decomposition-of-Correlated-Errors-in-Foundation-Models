@@ -8,7 +8,7 @@ per-model trait, not raw item-level binary responses). When question samples
 exist, a per-model trait SE (binomial) and a subject-level accuracy table are
 also produced.
 
-Outputs (under src/results/phase2/):
+Outputs (under results/withdrawn_study_dryrun/phase2/):
 - trait_table.csv : full_name, family, era, short_name, trait, trait_se,
   n_items, n_correct, source
 - subject_acc.csv : full_name, subject, n_items, n_correct, acc  (if samples)

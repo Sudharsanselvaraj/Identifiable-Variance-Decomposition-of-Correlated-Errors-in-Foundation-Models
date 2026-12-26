@@ -5,7 +5,7 @@
 # Kill Test
 
 Every rejection — of a claim, an experiment, or the program itself — with reason and
-status. Mirrors the Disconfirmability Register (`docs/06_Results/Negative_Results.md`).
+status. Mirrors the Disconfirmability Register (`docs/history/withdrawn-per-model-study/06_Results/Negative_Results.md`).
 
 | Date | Item killed | Reason | Status |
 |---|---|---|---|

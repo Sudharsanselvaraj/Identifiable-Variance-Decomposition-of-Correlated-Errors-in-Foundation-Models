@@ -20,9 +20,10 @@ Committed outputs from which every number in the paper is generated. Tables are 
 | `exp04_fewcluster/` | post hoc | Few-cluster t-reference intervals with df = G_eff and G_eff - 1, and per-root jackknife variance shares | `scripts/run_fewcluster_intervals.py` |
 | `exp04_bootstrap_unified/` | post hoc | One saved-draw root bootstrap (seed 20261010, 999 draws; reproduces `exp04_revision3/R10.csv`) and jackknife intervals for the WLS and phi outcomes | `python -m analysis.figures.unified_bootstrap`, `python -m analysis.figures.jackknife_outcomes` |
 | `precision_gate/` | simulation | Per-model precision analysis that motivates the pair-level design (Supplementary S1) | `scripts/run_precision_gate.py` |
-| `figures/` | generated | Figure outputs of the redesign rounds (`redesign_v3` to `redesign_v9`); only the panels referenced by the manuscript are canonical (see `audit/repository-cleanup/figure_asset_map.csv`) | `analysis/figures/` |
+| `figures/` | generated | Figure outputs of the redesign rounds (`redesign_v3` to `redesign_v9`); only the panels referenced by the manuscript are canonical (see `audit/2026-10-27_repository-cleanup/figure_asset_map.csv`) | `analysis/figures/` |
 | `design_space/` | **WITHDRAWN** | Design-space sweep of the earlier per-model study | `scripts/run_design_space_sweep.py` |
-| `phase2_empirical/`, `phase2_sim_dryrun/`, `runpod_audit/` | **WITHDRAWN** | Earlier per-model evaluation: every per-question output is invalid (extraction read only option A's log-likelihood) | not reproducible; kept as history |
+| `phase2_empirical/`, `runpod_audit/` | **WITHDRAWN** | Earlier per-model evaluation: every per-question output is invalid (extraction read only option A's log-likelihood) | not reproducible; kept as history |
+| `withdrawn_study_dryrun/` (`phase1/`, `phase2_sim_dryrun/`) | **WITHDRAWN** | Simulated dry-run outputs of the earlier per-model study (moved from `src/results/` on 26 Dec 2026) | `src/lineage_era/phase1_simulation.py`, `src/lineage_era/test_error_similarity.py` |
 
 **Do not cite the WITHDRAWN rows as evidence for the current paper.** `phase2_empirical/INVALID_DO_NOT_USE.md` and Supplementary Sections S2 and S7 explain why.
 

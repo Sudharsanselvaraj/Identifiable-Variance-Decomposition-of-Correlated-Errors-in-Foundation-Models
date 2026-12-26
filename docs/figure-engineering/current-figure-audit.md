@@ -1,6 +1,6 @@
 # Current figure audit (main manuscript, 11 figures)
 
-Source: `paper/src/ieee_access_manuscript.tex` and the working-tree PDFs in `paper/figures/` (rendered and inspected 2026-10-26). Provenance of each figure was tested by regenerating it from the repository scripts into a scratch directory and comparing the extracted text with the working-tree PDF (`audit/full-manuscript-repair/figure_regeneration_check.csv`). Unit of analysis everywhere: model pairs (primary sample 173,755 pairs from 590 entries and 351 roots; expanded 430,128 pairs from 928 entries and 422 roots). Dependence handling: jackknife over roots unless stated.
+Source: `paper/src/ieee_access_manuscript.tex` and the working-tree PDFs in `paper/figures/` (rendered and inspected 2026-10-26). Provenance of each figure was tested by regenerating it from the repository scripts into a scratch directory and comparing the extracted text with the working-tree PDF (`audit/2026-10-26_full-manuscript-repair/figure_regeneration_check.csv`). Unit of analysis everywhere: model pairs (primary sample 173,755 pairs from 590 entries and 351 roots; expanded 430,128 pairs from 928 entries and 422 roots). Dependence handling: jackknife over roots unless stated.
 
 ## Summary
 

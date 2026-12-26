@@ -2,7 +2,7 @@
 """Stage E5: re-run the committed R11 simulation (seed 11, 200 reps) into the audit directory
 and compare it with results/exp04_revision3/R11.csv, then add release-time effect sizes
 (lam_E = 0.15, 0.20) so the observed coefficients can be placed on the simulated scale.
-Output: audit/full-manuscript-repair/stage_e/sim_*.csv. Committed results are not touched.
+Output: audit/2026-10-26_full-manuscript-repair/stage_e/sim_*.csv. Committed results are not touched.
 """
 import sys
 from pathlib import Path

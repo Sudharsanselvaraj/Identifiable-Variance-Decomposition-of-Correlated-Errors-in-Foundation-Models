@@ -95,16 +95,18 @@ Environment, seeds and the chronology of the analysis plan: [`docs/REPRODUCIBILI
 ```text
 .
 ├── src/lineage_era/        Python package
-│   ├── ollb/               leaderboard pipeline: Hub metadata, lineage resolution, extraction, validation, analysis
+│   ├── ollb/               current study: Hub metadata, lineage resolution, extraction, validation, pair analysis
 │   └── analysis/           per-model precision analysis (withdrawn study; supplement S1)
-├── scripts/                entry points for every analysis, table and figure
+├── scripts/                entry points for every analysis, table and figure (index: scripts/README.md)
 ├── analysis/figures/       reproducible figure pipeline and figure/text consistency tests
 ├── results/                committed outputs behind every reported number (index: results/README.md)
 ├── datasets/               frozen model lists and data-source register (raw leaderboard files are regenerated)
 ├── paper/                  figure and table assets and their make targets (no manuscript source)
-├── docs/                   analysis plan and amendments, reproducibility checklist, revision log (index: docs/README.md)
-├── audit/                  dated audit and review records
+├── docs/                   analysis plan, reproducibility checklist, revision log (index: docs/README.md)
+│   └── history/            documents of the withdrawn per-model study
+├── audit/                  dated audit and review records, one folder per audit (index: audit/README.md)
 ├── .github/                CI, issue and pull request templates
+├── .claude/                optional Claude Code research tooling (not needed to reproduce)
 ├── CHANGELOG.md            release and repository history
 ├── CITATION.cff            how to cite this repository
 └── RESEARCH_STATUS.md      which files are the current study and which are history
@@ -116,6 +118,8 @@ Environment, seeds and the chronology of the analysis plan: [`docs/REPRODUCIBILI
 | [`docs/05_Experiments/Exp04_Leaderboard_Lineage_Era.md`](docs/05_Experiments/Exp04_Leaderboard_Lineage_Era.md) | Analysis plan and its three dated amendments |
 | [`docs/README.md`](docs/README.md) | Documentation index |
 | [`docs/08_Reviews/`](docs/08_Reviews) | Revision log, including errata |
+| [`scripts/README.md`](scripts/README.md) | Every script, its status and its output folder |
+| [`audit/README.md`](audit/README.md) | Index of the dated audit records |
 
 ## Status of the analyses
 

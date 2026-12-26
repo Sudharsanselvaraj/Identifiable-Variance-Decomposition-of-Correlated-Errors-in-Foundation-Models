@@ -46,7 +46,7 @@ What the figure tests check: FE2 estimates and SEs equal `inference_audit.csv`; 
 
 ## Manuscript integration status
 
-- Six figure blocks replaced, captions rewritten to name panels, n, interval methods and status; panel reference corrected (`fig:inference` b -> c); one paragraph added in Sec. V-B for FE4 (numbers from `fe4_bins_*.csv`); FE4 added to the supplement. Backup of the pre-integration source: `audit/full-manuscript-repair/backup_before_repair/ieee_access_manuscript_before_figure_integration.tex`.
+- Six figure blocks replaced, captions rewritten to name panels, n, interval methods and status; panel reference corrected (`fig:inference` b -> c); one paragraph added in Sec. V-B for FE4 (numbers from `fe4_bins_*.csv`); FE4 added to the supplement. Backup of the pre-integration source: `audit/2026-10-26_full-manuscript-repair/backup_before_repair/ieee_access_manuscript_before_figure_integration.tex`.
 - Compiled with `pdflatex` (twice) in a scratch directory: manuscript **20 pages** (was 18), supplement 27, no undefined references, same overfull-box count as before. The official IEEE Access page recommends fewer than 20 pages; 20 is at the limit. Options that cut it: move Fig. 6 or Fig. 10 to the supplement, or return Fig. 5 to a single-column figure.
 - `paper/build/` PDFs were not overwritten.
 
@@ -65,4 +65,4 @@ Claims that cannot be verified from this repository: effects on ensemble accurac
 
 ## Not done
 
-FE9 (lineage tree), integration of FE1, per-gap-bin counts in Table II, regeneration of Fig. 1, an automated label-overlap check, a print-size proof, and any new experiment. Items needing the authors are listed in `audit/full-manuscript-repair/final_readiness_report.md` (not yet written; Stages I and J of the earlier repair remain open).
+FE9 (lineage tree), integration of FE1, per-gap-bin counts in Table II, regeneration of Fig. 1, an automated label-overlap check, a print-size proof, and any new experiment. Items needing the authors are listed in `audit/2026-10-26_full-manuscript-repair/final_readiness_report.md` (not yet written; Stages I and J of the earlier repair remain open).

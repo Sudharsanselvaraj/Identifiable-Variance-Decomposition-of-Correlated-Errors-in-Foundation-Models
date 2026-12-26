@@ -2,7 +2,15 @@
 
 Notable changes to this repository. Dates are commit or merge dates (UTC+05:30). The manuscript itself is not part of the repository; tags named `manuscript-*` mark the code state behind each manuscript version.
 
-## Unreleased
+## Unreleased: repository structure
+
+- `audit/`: loose records gathered into one dated folder per audit (`2026-10-10_research-audit/`, `2026-10-16_master-audit/`, `2026-10-17_figure-redesign/`, `2026-10-17_runpod-verification/`, `2026-10-26_full-manuscript-repair/`, `2026-10-27_*`); `audit/tools/` and `audit/outputs/` unchanged because the supplement cites them. New `audit/README.md` index.
+- `docs/`: documents of the withdrawn per-model study moved to `docs/history/withdrawn-per-model-study/`; Claude Code tooling notes moved to `docs/tooling/`; `docs/README.md` rewritten. `docs/05_Experiments/` unchanged because the paper cites it.
+- `src/results/` (simulated dry-run outputs of the withdrawn study) moved to `results/withdrawn_study_dryrun/`, so `src/` holds only code.
+- New `scripts/README.md`, `src/README.md` and `analysis/README.md`; empty placeholder files removed (`notebooks/`, `src/.gitkeep`, `datasets/.gitkeep`).
+- References to the moved paths updated in documents and code; dated data records (`.csv`, `.json` under `audit/` and `results/`) keep the paths valid on their date.
+
+## 2026-12-26: front page and community files (pull request #20)
 
 - Repository organisation: new README layout, contributing guide, code of conduct, security policy, changelog, and issue and pull request templates. `CITATION.cff` and the README list the current four authors and the target journal (IEEE Latin America Transactions).
 

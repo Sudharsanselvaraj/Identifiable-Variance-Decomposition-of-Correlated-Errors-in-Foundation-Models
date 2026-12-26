@@ -1,6 +1,6 @@
 # Figure pipeline
 
-Generators of the figure assets used by the current manuscript and supplement (the manuscript itself is not in this repository; see `paper/README.md`). A generator is listed when a panel manifest names it or when a script mentions the output's file name. **There is no single driver:** the figures come from several rounds of scripts, and `make -C paper figures` runs only `scripts/make_exp04_figures.py`. Generators are matched by name and were not re-run for this table (the figure tests and manifests are the evidence); `fig_pipeline.pdf` is the original pipeline diagram kept as is, and a name match does not mean a script reproduces it. Consolidation is pending (`audit/repository-cleanup-plan.md`).
+Generators of the figure assets used by the current manuscript and supplement (the manuscript itself is not in this repository; see `paper/README.md`). A generator is listed when a panel manifest names it or when a script mentions the output's file name. **There is no single driver:** the figures come from several rounds of scripts, and `make -C paper figures` runs only `scripts/make_exp04_figures.py`. Generators are matched by name and were not re-run for this table (the figure tests and manifests are the evidence); `fig_pipeline.pdf` is the original pipeline diagram kept as is, and a name match does not mean a script reproduces it. Consolidation is pending (`audit/2026-10-27_repository-cleanup/repository-cleanup-plan.md`).
 
 | Asset (`paper/figures/`) | Used in | Generator |
 |---|---|---|
@@ -52,4 +52,4 @@ Generators of the figure assets used by the current manuscript and supplement (t
 | `v9_fig5e.pdf` | main paper | `analysis/figures/redesign/rd9_remediation.py` |
 | `v9_fig6f.pdf` | main paper | `analysis/figures/redesign/rd9_remediation.py` |
 
-Panel outputs of the redesign rounds are written with a manifest (script, input hashes, seed, size and font checks) under `results/figures/`. Older figures of superseded rounds are in `paper/figures/_archive/` or are still produced by the legacy scripts named in `audit/repository-cleanup/proposed_figure_moves.csv`.
+Panel outputs of the redesign rounds are written with a manifest (script, input hashes, seed, size and font checks) under `results/figures/`. Older figures of superseded rounds are in `paper/figures/_archive/` or are still produced by the legacy scripts named in `audit/2026-10-27_repository-cleanup/proposed_figure_moves.csv`.

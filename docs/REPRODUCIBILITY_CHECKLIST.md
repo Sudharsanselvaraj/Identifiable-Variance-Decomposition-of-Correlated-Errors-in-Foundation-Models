@@ -6,7 +6,7 @@ Pair-Level Study" and "... A Precision-Gated, Pre-Registered Study of 977 Models
 the plan was versioned in this repository, not externally registered, see Section 5)
 
 The checklist for the superseded 16-model study is archived in
-`docs/archive/REPRODUCIBILITY_CHECKLIST_v1_16model.md`.
+`docs/history/withdrawn-per-model-study/archive/REPRODUCIBILITY_CHECKLIST_v1_16model.md`.
 
 ## 1. Version
 

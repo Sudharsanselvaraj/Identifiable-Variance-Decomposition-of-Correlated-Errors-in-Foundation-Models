@@ -1,6 +1,6 @@
 # Research status
 
-Last updated 2026-12-26 (previous updates 2026-10-27 and 2026-10-10). This page says which files in the repository are the
+Last updated 2026-12-26 (previous updates 2026-10-27 and 2026-10-10); repository layout reorganised the same day. This page says which files in the repository are the
 current study and which are history.
 
 ## Current study
@@ -12,7 +12,7 @@ that associated with shared declared lineage and with release timing?
 
 | What | Where |
 |---|---|
-| Manuscript and supplement (prepared for IEEE Latin America Transactions; an earlier version was prepared for IEEE Access) | not included in this repository while the release scope is under review (decision of 2026-10-27; see `audit/repository-cleanup/release_scope_and_rights_review.md`) |
+| Manuscript and supplement (prepared for IEEE Latin America Transactions; an earlier version was prepared for IEEE Access) | not included in this repository while the release scope is under review (decision of 2026-10-27; see `audit/2026-10-27_repository-cleanup/release_scope_and_rights_review.md`) |
 | Analysis plan and three amendments | `docs/05_Experiments/Exp04_Leaderboard_Lineage_Era.md` (chronology: `docs/REPRODUCIBILITY_CHECKLIST.md` §5) |
 | Reproduction runbook | `docs/REPRODUCIBILITY_CHECKLIST.md` |
 | Analysis code | `src/lineage_era/ollb/` and `scripts/*exp04*`, `scripts/validation_report.py`, `scripts/download_ollb_v1.py` |
@@ -49,10 +49,9 @@ GPUs recorded 16 runs whose per-question outputs are all invalid
 (Supplementary Section S7, `docs/08_Reviews/RunPod_Phase2_Audit_2026-10-10.md`).
 
 Files of the earlier study are kept as research history and carry a
-"Superseded" notice: the documents under `docs/00_Project/` to `docs/10_Population/`
-dated August 2026, `docs/CLAIM_AUDIT.md`, `docs/EVIDENCE_MATRIX.md`,
-`docs/FINAL_EVIDENCE_MATRIX.md`, `docs/EMPIRICAL_EVALUATION_VALIDITY_AUDIT.md`,
-`docs/PEER_REVIEW*.md`. The earlier manuscript copies (`docs/07_Paper/`,
+"Superseded" notice. On 2026-12-26 they were gathered in
+[`docs/history/withdrawn-per-model-study/`](docs/history/withdrawn-per-model-study/README.md),
+and the study's simulated dry-run outputs moved from `src/results/` to `results/withdrawn_study_dryrun/`. The earlier manuscript copies (`docs/07_Paper/`,
 `paper/src/archive/`, `master/`) were removed from the working tree on
 2026-10-27, and the older manuscript, supplement and submission package were removed from the tree the same day; all remain in git history, and the withdrawn version in the tag `manuscript-v1-16model`. The code paths
 `src/lineage_era/analysis/` and `src/lineage_era/phase2_*` belong to it too;

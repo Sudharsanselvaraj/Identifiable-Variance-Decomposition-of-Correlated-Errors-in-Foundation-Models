@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exp04 post-hoc checks added after the pre-submission audit (audit/ISSUE_REGISTER.csv).
+"""Exp04 post-hoc checks added after the pre-submission audit (audit/2026-10-10_research-audit/ISSUE_REGISTER.csv).
 
 All post hoc; the main results were known. For the primary and expanded samples:
 

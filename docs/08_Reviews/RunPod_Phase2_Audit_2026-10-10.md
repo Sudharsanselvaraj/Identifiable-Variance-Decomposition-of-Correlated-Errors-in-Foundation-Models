@@ -17,7 +17,7 @@ Nothing in the manuscript, data or results was changed by this audit.
 | File / object | What it shows |
 |---|---|
 | `docs/05_Experiments/Exp02_GPU_Runbook.md` (addendum 2026-08-16) | Planned pod: A100-80GB SXM4, GPU disk >= 300 GB, Python 3.11 PyTorch template; ~604 GPU-min, ~10 h, ~$16-20 at ~$1.60/h; one model per invocation, verify 14,042 samples, commit, clear HF cache |
-| `docs/00_Project/Research_Decision_Log.md` (two 2026-08-16 entries) | Single-pod decision; fidelity ledger amended before any eval (Phi-2 pilot failed pre-measurement, wrote no data); DeepSeek-V3.1/V3.2 to be imputed (m = 5, seed 2026); three re-gate variants infeasible |
+| `docs/history/withdrawn-per-model-study/00_Project/Research_Decision_Log.md` (two 2026-08-16 entries) | Single-pod decision; fidelity ledger amended before any eval (Phi-2 pilot failed pre-measurement, wrote no data); DeepSeek-V3.1/V3.2 to be imputed (m = 5, seed 2026); three re-gate variants infeasible |
 | `datasets/coverage/trait_definition.csv` | Planned ledger: 17 bf16, 3 4-bit (Qwen1.5-72B, Llama-3.1-70B, Llama-3.3-70B), 2 imputed |
 | `datasets/coverage/a100_full_subset.csv` | Planned 20-model manifest |
 | `datasets/coverage/minimum_valid_population.csv`, `g3_report*.md` | 47 -> 22 selection and the three DeepSeek re-gate variants |
@@ -203,7 +203,7 @@ Kept, with a caption sentence saying so.
    further GPU time could not be funded. No decision-log entry records it.
 2. Mistral-Small-4: run from `Mistral-Small-4-119B-2603` in 4-bit (commit
    f553bcf). No decision-log entry; the only rationale on record is
-   `docs/archive/REPRODUCIBILITY_CHECKLIST_v1_16model.md` ("119B params, does
+   `docs/history/withdrawn-per-model-study/archive/REPRODUCIBILITY_CHECKLIST_v1_16model.md` ("119B params, does
    not fit BF16 in 80GB").
 3. Mistral-Small-3.1/3.2 reruns: commit 27886ef (quant kwargs, rope_parameters;
    2026-08-17 13:46 UTC) preceded the first runs (14:37, 15:24 UTC); commit

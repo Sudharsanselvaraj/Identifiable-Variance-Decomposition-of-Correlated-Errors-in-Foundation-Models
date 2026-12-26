@@ -21,7 +21,7 @@ All panels keep the round-5 pre-specified / post hoc status. New descriptive ele
 - `python3 -m pytest analysis/figures -q`: 49 passed (after the Fig. 1 change; adds `test_fig1_pipeline_regenerates_byte_identical_and_counts_match`); earlier 48 passed (adds `test_round6_manifests_fonts_width_and_paper_copies`, `test_round6_values_match_round5_and_sources`).
 - Native widths 6.87-7.08 in; no Type 3 fonts; every PNG inspected at full size; overlaps fixed.
 - Manuscript rebuilt: 20 pages; with the pipeline diagram as Fig. 1, figures fall on pages 3, 6, 7, 11, 13, 15; LaTeX warnings identical in kind and count to the round-5 build. Submission folder rebuilt with `scripts/build_submission_folder.py` (standalone compile, PDF text identical).
-- Backup of the round-5 sources, figures, PDFs and submission folder: `audit/full-manuscript-repair/backup_before_round6/`.
+- Backup of the round-5 sources, figures, PDFs and submission folder: `audit/2026-10-26_full-manuscript-repair/backup_before_round6/`.
 
 ## Not done
 Supplementary figures (RD_K, RD_P, RD_Q, RD_S, RD_T and the older `fig_*`, `runpod_*`, `exp04_forest`, `precision_scaling` files) keep their previous style. Nothing committed.

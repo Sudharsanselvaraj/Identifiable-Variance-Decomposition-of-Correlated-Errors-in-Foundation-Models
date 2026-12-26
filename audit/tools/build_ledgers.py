@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes audit/CLAIM_EVIDENCE_LEDGER.csv and audit/ISSUE_REGISTER.csv.
+"""Writes audit/2026-10-10_research-audit/CLAIM_EVIDENCE_LEDGER.csv and audit/2026-10-10_research-audit/ISSUE_REGISTER.csv.
 
 Status vocabulary (claim ledger):
   REPRODUCED          recomputed by the audit's independent code (audit/tools) from validated answer files
