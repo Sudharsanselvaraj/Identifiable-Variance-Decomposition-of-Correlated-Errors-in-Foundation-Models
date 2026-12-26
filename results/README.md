@@ -16,6 +16,8 @@ Committed outputs from which every number in the paper is generated. Tables are 
 | `exp04_heterogeneity/` | post hoc | Heterogeneity by root, capability and subject; lineage detection | `scripts/run_exp04_heterogeneity.py` |
 | `exp04_revision3/` | post hoc | R7-R13: flexible accuracy control, item fixed effects, bootstrap, permutation, MMLU-Redux, accuracy-matched pairs | `scripts/run_exp04_revision3.py`, `run_exp04_matched_followup.py` |
 | `exp04_audit_followup/` | post hoc | Largest-root influence, same-uploader control | `scripts/run_exp04_audit_followup.py` |
+| `exp04_same_architecture/` | post hoc | Shared-root coefficient among models of the same architecture and of similar size (main paper Table II) | `scripts/run_exp04_same_architecture.py` |
+| `exp04_fewcluster/` | post hoc | Few-cluster t-reference intervals with df = G_eff and G_eff - 1, and per-root jackknife variance shares | `scripts/run_fewcluster_intervals.py` |
 | `exp04_bootstrap_unified/` | post hoc | One saved-draw root bootstrap (seed 20261010, 999 draws; reproduces `exp04_revision3/R10.csv`) and jackknife intervals for the WLS and phi outcomes | `python -m analysis.figures.unified_bootstrap`, `python -m analysis.figures.jackknife_outcomes` |
 | `precision_gate/` | simulation | Per-model precision analysis that motivates the pair-level design (Supplementary S1) | `scripts/run_precision_gate.py` |
 | `figures/` | generated | Figure outputs of the redesign rounds (`redesign_v3` to `redesign_v9`); only the panels referenced by the manuscript are canonical (see `audit/repository-cleanup/figure_asset_map.csv`) | `analysis/figures/` |

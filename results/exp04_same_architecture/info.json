@@ -1,0 +1,81 @@
+{
+ "status": "post hoc, 2026-12-20",
+ "base_commit": "3f028a353dea8f59c4b9dda0e3a6ca0fc32a79dd",
+ "unit": "model pair",
+ "random_seed": "none (deterministic)",
+ "baseline_max_abs_diff": 1.633675833501158e-13,
+ "samples": {
+  "primary": {
+   "models": 590,
+   "unknown_arch_models": 31,
+   "same_arch_pairs": 28057,
+   "same_arch_diff_root": 26224,
+   "same_root_diff_arch": 19,
+   "same_root_unknown_arch": 168,
+   "missing_size_models": 114,
+   "near_pairs": 6081,
+   "near_diff_root": 4459,
+   "near_diff_root_agree_ge_070": 1493
+  },
+  "primary_S2": {
+   "models": 343,
+   "unknown_arch_models": 19,
+   "same_arch_pairs": 13288,
+   "same_arch_diff_root": 11548,
+   "same_root_diff_arch": 4,
+   "same_root_unknown_arch": 152,
+   "missing_size_models": 10,
+   "near_pairs": 4433,
+   "near_diff_root": 2872,
+   "near_diff_root_agree_ge_070": 1474
+  },
+  "primary_strict": {
+   "models": 554,
+   "unknown_arch_models": 31,
+   "same_arch_pairs": 23966,
+   "same_arch_diff_root": 22139,
+   "same_root_diff_arch": 19,
+   "same_root_unknown_arch": 168,
+   "missing_size_models": 108,
+   "near_pairs": 5276,
+   "near_diff_root": 3659,
+   "near_diff_root_agree_ge_070": 1123
+  },
+  "expanded": {
+   "models": 928,
+   "unknown_arch_models": 51,
+   "same_arch_pairs": 87225,
+   "same_arch_diff_root": 82997,
+   "same_root_diff_arch": 63,
+   "same_root_unknown_arch": 545,
+   "missing_size_models": 144,
+   "near_pairs": 14471,
+   "near_diff_root": 10964,
+   "near_diff_root_agree_ge_070": 3414
+  },
+  "expanded_S2": {
+   "models": 589,
+   "unknown_arch_models": 34,
+   "same_arch_pairs": 47972,
+   "same_arch_diff_root": 44447,
+   "same_root_diff_arch": 43,
+   "same_root_unknown_arch": 482,
+   "missing_size_models": 26,
+   "near_pairs": 11010,
+   "near_diff_root": 7964,
+   "near_diff_root_agree_ge_070": 3377
+  },
+  "expanded_strict": {
+   "models": 789,
+   "unknown_arch_models": 47,
+   "same_arch_pairs": 55144,
+   "same_arch_diff_root": 51006,
+   "same_root_diff_arch": 63,
+   "same_root_unknown_arch": 541,
+   "missing_size_models": 122,
+   "near_pairs": 10164,
+   "near_diff_root": 6703,
+   "near_diff_root_agree_ge_070": 1846
+  }
+ }
+}
