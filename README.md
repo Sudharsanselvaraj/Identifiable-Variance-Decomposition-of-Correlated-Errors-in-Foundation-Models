@@ -10,17 +10,11 @@
 [![Paper](https://img.shields.io/badge/paper-prepared%20for%20IEEE%20Latin%20America%20Transactions-00629B)](#citation)
 [![Analysis plan](https://img.shields.io/badge/analysis%20plan-pre--specified-6E56CF)](docs/05_Experiments/Exp04_Leaderboard_Lineage_Era.md)
 
-[News](#news) · [Key results](#key-results) · [Quick start](#quick-start) · [Reproduce](#full-reproduction) · [Layout](#repository-layout) · [Status of analyses](#status-of-the-analyses) · [Citation](#citation)
+[Key results](#key-results) · [Quick start](#quick-start) · [Reproduce](#full-reproduction) · [Layout](#repository-layout) · [Status of analyses](#status-of-the-analyses) · [Citation](#citation)
 
 </div>
 
 **TL;DR.** Across 173,755 pairs of open-weight language models, two models that share a declared base model pick the *same wrong answer* about 13 percentage points more often than unrelated models of equal accuracy; release timing shows no stable association.
-
-## News
-
-- **2026-12** Repository reorganised and renamed to `dyadic-lineage-error-concordance`; post hoc same-architecture and few-cluster analyses added.
-- **2026-12** Manuscript prepared for *IEEE Latin America Transactions*.
-- **2026-10** Code, results and documentation released under Apache-2.0 (`v1.0.0-code`).
 
 ## Why
 
@@ -144,17 +138,10 @@ A dated analysis plan in this repository fixed the outcome, the pair model, the 
 
 ## Limitations
 
-- Observational results in a self-selected population dominated by community fine-tunes released between 2022 and 2024.
-- One four-option English benchmark, scored by the leaderboard's evaluation pipeline.
-- Declared lineage may be wrong or missing, and it was not verified from weights.
-- The lineage interval rests on few independent roots (see [Key results](#key-results)).
-- Release timing is estimated mainly among different-root pairs; its sign depends on the accuracy control and on the comparison group.
-- The plan was not registered externally, and its timing rests on commit dates.
-- An earlier per-model evaluation (16 of 20 planned models on one rented GPU) is not used, because an extraction error invalidated its per-question outputs; supplement sections S2 and S7 document it.
-
-## AI-use disclosure
-
-As the paper discloses under IEEE policy, Claude (Anthropic), accessed through Claude Code, was used to write and debug analysis, simulation and figure code, to draft manuscript and supplement text, and to run pre-submission audits. The authors directed the study, approved each analysis decision, checked the outputs and take responsibility for the methods, results and conclusions.
+- Observational, on one four-option English benchmark (MMLU), in a self-selected population of mostly community fine-tunes released 2022–2024.
+- Lineage is taken from declared metadata (not verified from weights), and the lineage interval rests on few independent roots (see [Key results](#key-results)).
+- Release timing is estimated mainly among different-root pairs, and its sign depends on the specification.
+- The analysis plan was pre-specified in this repository but not registered externally.
 
 ## Contributing
 

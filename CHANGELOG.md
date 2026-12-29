@@ -5,9 +5,9 @@ Notable changes to this repository. Dates are commit or merge dates (UTC+05:30).
 ## Unreleased
 
 - Repository renamed from `Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models` to `dyadic-lineage-error-concordance` (29 Dec 2026); GitHub redirects the old URL. Links in the README, `CITATION.cff`, issue templates, reproducibility checklist and submission builder updated. Historical records keep the old URL.
-- Claude Code tooling (`.claude/`, `scripts/scholar/`, `docs/tooling/`) removed from the published repository; it is kept outside version control (`.gitignore`). The AI-use disclosure is unchanged.
+- Claude Code tooling (`.claude/`, `scripts/scholar/`, `docs/tooling/`) removed from the published repository; it is kept outside version control (`.gitignore`).
 - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` moved to `.github/` (GitHub still shows them).
-- README: TL;DR, news, headline figure; repository description and topics set on GitHub.
+- README: TL;DR, headline figure; news and AI-use sections removed, limitations shortened; repository description and topics set on GitHub.
 - Tags of manuscript versions (`manuscript-v1-16model`, `manuscript-v2-exp04`, `manuscript-v3`, `manuscript-v3-dev`, `manuscript-v5`, `manuscript-v6`, `submission-candidate`) deleted from GitHub on 29 Dec 2026; their commits remain in the history. `v1.0.0-code` is kept.
 
 ## 2026-12-26: repository structure (pull request #21)

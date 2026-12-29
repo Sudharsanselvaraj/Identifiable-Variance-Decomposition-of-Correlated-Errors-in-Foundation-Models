@@ -19,4 +19,4 @@ Dated snapshots of the audits and reviews run on this study. Each folder is a re
 | [`2026-10-27_voice-revision/`](2026-10-27_voice-revision) | 27 Oct 2026 | Voice and style revision log |
 | [`2026-10-27_ai-disclosure/`](2026-10-27_ai-disclosure) | 27 Oct 2026 | AI-use disclosure record |
 
-The audits were run with AI assistance (see the AI-use disclosure in the [README](../README.md#ai-use-disclosure)); simulated reviews are labelled as such and are not independent peer review.
+Simulated reviews are labelled as such and are not independent peer review.
