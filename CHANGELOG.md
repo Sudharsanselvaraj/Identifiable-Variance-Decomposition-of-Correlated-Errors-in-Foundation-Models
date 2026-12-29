@@ -1,10 +1,14 @@
 # Changelog
 
-Notable changes to this repository. Dates are commit or merge dates (UTC+05:30). The manuscript itself is not part of the repository; tags named `manuscript-*` mark the code state behind each manuscript version.
+Notable changes to this repository. Dates are commit or merge dates (UTC+05:30). The manuscript itself is not part of the repository; the commits named below mark the code state behind each manuscript version (their `manuscript-*` tags were removed on 29 Dec 2026).
 
 ## Unreleased
 
 - Repository renamed from `Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models` to `dyadic-lineage-error-concordance` (29 Dec 2026); GitHub redirects the old URL. Links in the README, `CITATION.cff`, issue templates, reproducibility checklist and submission builder updated. Historical records keep the old URL.
+- Claude Code tooling (`.claude/`, `scripts/scholar/`, `docs/tooling/`) removed from the published repository; it is kept outside version control (`.gitignore`). The AI-use disclosure is unchanged.
+- `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` moved to `.github/` (GitHub still shows them).
+- README: TL;DR, news, headline figure; repository description and topics set on GitHub.
+- Tags of manuscript versions (`manuscript-v1-16model`, `manuscript-v2-exp04`, `manuscript-v3`, `manuscript-v3-dev`, `manuscript-v5`, `manuscript-v6`, `submission-candidate`) deleted from GitHub on 29 Dec 2026; their commits remain in the history. `v1.0.0-code` is kept.
 
 ## 2026-12-26: repository structure (pull request #21)
 
@@ -30,13 +34,13 @@ Notable changes to this repository. Dates are commit or merge dates (UTC+05:30).
 
 ## 2026-10-10 to 2026-10-17: audits and corrections
 
-- Validation gate, precision analysis, figure review and audit fixes (pull requests #2 to #9). Tag `submission-candidate` (2026-10-11).
+- Validation gate, precision analysis, figure review and audit fixes (pull requests #2 to #9). Submission candidate: commit `b9dd314` (2026-10-11).
 
 ## 2026-10-09: pair-level study
 
-- Analysis plan and three dated amendments; download and validation of the Open LLM Leaderboard predictions; pre-specified pair-level analyses. Tags `manuscript-v2-exp04`, `manuscript-v3`, `manuscript-v5`, `manuscript-v6`.
+- Analysis plan and three dated amendments; download and validation of the Open LLM Leaderboard predictions; pre-specified pair-level analyses. Manuscript versions at commits `249f6d8`, `7f99217`, `a867266` and `2ae523e`.
 - The history was rewritten once on this day, only to remove one unlicensed metadata file; the earlier history is on the branch `backup/pre-history-rewrite`.
 
 ## 2026-08 to 2026-09: withdrawn per-model study
 
-- Earlier per-model variance-decomposition study, later withdrawn (see `RESEARCH_STATUS.md` and supplement sections S2 and S7). Tag `manuscript-v1-16model`.
+- Earlier per-model variance-decomposition study, later withdrawn (see `RESEARCH_STATUS.md` and supplement sections S2 and S7). Withdrawn version: commit `4749ad9`.

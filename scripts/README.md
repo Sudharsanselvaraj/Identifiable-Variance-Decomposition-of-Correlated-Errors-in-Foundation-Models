@@ -50,7 +50,6 @@ Run in this order (the [`Makefile`](../Makefile) target `reproduce-full` runs th
 | `make_runpod_audit.py`, `extract_runpod_audit_log.py` | Execution audit of the earlier rented-GPU evaluation (supplement S7), written to `results/runpod_audit/` |
 | `check_bibliography_order.py` | Checks that a manual bibliography follows first-citation order |
 | `release/make_source_zip.py` | Builds a release source ZIP and checks it against the release boundary (`make source-zip`) |
-| `scholar/` | Checks for the optional Claude Code research-workflow tooling (`.claude/`); not needed for reproduction |
 
 ## 5. Withdrawn per-model study (history)
 

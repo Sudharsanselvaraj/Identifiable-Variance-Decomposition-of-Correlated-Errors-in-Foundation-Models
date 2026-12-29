@@ -53,7 +53,7 @@ Files of the earlier study are kept as research history and carry a
 [`docs/history/withdrawn-per-model-study/`](docs/history/withdrawn-per-model-study/README.md),
 and the study's simulated dry-run outputs moved from `src/results/` to `results/withdrawn_study_dryrun/`. The earlier manuscript copies (`docs/07_Paper/`,
 `paper/src/archive/`, `master/`) were removed from the working tree on
-2026-10-27, and the older manuscript, supplement and submission package were removed from the tree the same day; all remain in git history, and the withdrawn version in the tag `manuscript-v1-16model`. The code paths
+2026-10-27, and the older manuscript, supplement and submission package were removed from the tree the same day; all remain in git history, and the withdrawn version at commit `4749ad9` (formerly tagged `manuscript-v1-16model`). The code paths
 `src/lineage_era/analysis/` and `src/lineage_era/phase2_*` belong to it too;
 their tests document the extraction bug and the identifiability analysis.
 

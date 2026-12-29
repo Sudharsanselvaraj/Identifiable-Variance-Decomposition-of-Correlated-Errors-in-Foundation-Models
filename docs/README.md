@@ -23,11 +23,7 @@ The current study is *Lineage and Release Timing in Correlated Errors of Open-We
 | [`history/withdrawn-per-model-study/`](history/withdrawn-per-model-study/README.md) | Documents of the earlier per-model study, whose findings were withdrawn. **Not evidence for the current paper.** |
 | `05_Experiments/Exp01`–`Exp03` | Analysis plans of the withdrawn study. They stay next to the current plan because the paper cites this folder |
 
-The earlier manuscript versions were removed from the working tree on 27 Oct 2026. They remain in git history and in the tag `manuscript-v1-16model`.
-
-## Tooling
-
-[`tooling/`](tooling) describes the optional Claude Code research-workflow tooling in `.claude/`, which is not needed to reproduce the study.
+The earlier manuscript versions were removed from the working tree on 27 Oct 2026. They remain in git history; the withdrawn version is commit `4749ad9` (formerly tagged `manuscript-v1-16model`).
 
 ## Audit records
 

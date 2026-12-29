@@ -29,3 +29,7 @@ paper/submission_package.zip
 master/tmp.txt
 # release archives built by scripts/release/make_source_zip.py
 dist/
+
+# Claude Code tooling: kept locally, not part of the published repository (removed 29 Dec 2026)
+.claude/
+CLAUDE.md

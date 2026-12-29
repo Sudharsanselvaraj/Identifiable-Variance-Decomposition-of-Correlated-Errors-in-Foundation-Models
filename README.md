@@ -10,11 +10,17 @@
 [![Paper](https://img.shields.io/badge/paper-prepared%20for%20IEEE%20Latin%20America%20Transactions-00629B)](#citation)
 [![Analysis plan](https://img.shields.io/badge/analysis%20plan-pre--specified-6E56CF)](docs/05_Experiments/Exp04_Leaderboard_Lineage_Era.md)
 
-[Key results](#key-results) · [Quick start](#quick-start) · [Reproduce](#full-reproduction) · [Layout](#repository-layout) · [Status of analyses](#status-of-the-analyses) · [Citation](#citation)
+[News](#news) · [Key results](#key-results) · [Quick start](#quick-start) · [Reproduce](#full-reproduction) · [Layout](#repository-layout) · [Status of analyses](#status-of-the-analyses) · [Citation](#citation)
 
 </div>
 
-> **Repository name.** Until 29 December 2026 the repository was called `Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models`, after an earlier per-model study whose findings were withdrawn. It now carries a name that describes the current study (*dyadic* = pair-level, *error concordance* = agreement on wrong answers); the old URL redirects here. [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) says which files belong to the current study and which are kept as history.
+**TL;DR.** Across 173,755 pairs of open-weight language models, two models that share a declared base model pick the *same wrong answer* about 13 percentage points more often than unrelated models of equal accuracy; release timing shows no stable association.
+
+## News
+
+- **2026-12** Repository reorganised and renamed to `dyadic-lineage-error-concordance`; post hoc same-architecture and few-cluster analyses added.
+- **2026-12** Manuscript prepared for *IEEE Latin America Transactions*.
+- **2026-10** Code, results and documentation released under Apache-2.0 (`v1.0.0-code`).
 
 ## Why
 
@@ -23,6 +29,11 @@ Systems that combine several open-weight language models, or use one model to ch
 We rebuilt and validated the item-level MMLU predictions of **977 models** from the first Open LLM Leaderboard, traced their lineage from Hugging Face metadata, and modelled agreement on wrong answers for every pair of models, with dependence-aware inference.
 
 ## Key results
+
+<p align="center">
+  <img src="results/figures/redesign_v8/v8_fig6a.png" width="88%" alt="Forest plot of the shared-root coefficient across 29 analyses: pre-specified estimates near 13 points, post hoc checks between about 12 and 16 points">
+  <br><sub><b>Shared-root coefficient across 29 analyses</b> (main paper figure). Blue: the twelve pre-specified analyses; squares: post hoc checks; gray: a model without accuracy terms (different estimand).</sub>
+</p>
 
 Primary sample: 590 models, 173,755 pairs. Percentage points of same-wrong-option agreement, at equal accuracy and release gap.
 
@@ -105,8 +116,7 @@ Environment, seeds and the chronology of the analysis plan: [`docs/REPRODUCIBILI
 ├── docs/                   analysis plan, reproducibility checklist, revision log (index: docs/README.md)
 │   └── history/            documents of the withdrawn per-model study
 ├── audit/                  dated audit and review records, one folder per audit (index: audit/README.md)
-├── .github/                CI, issue and pull request templates
-├── .claude/                optional Claude Code research tooling (not needed to reproduce)
+├── .github/                CI, issue and PR templates, contributing guide, code of conduct, security policy
 ├── CHANGELOG.md            release and repository history
 ├── CITATION.cff            how to cite this repository
 └── RESEARCH_STATUS.md      which files are the current study and which are history
@@ -148,7 +158,7 @@ As the paper discloses under IEEE policy, Claude (Anthropic), accessed through C
 
 ## Contributing
 
-Questions about the analysis, reproduction problems and corrections are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and the [security policy](SECURITY.md). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
+Questions about the analysis, reproduction problems and corrections are welcome. See the [contributing guide](.github/CONTRIBUTING.md), the [code of conduct](.github/CODE_OF_CONDUCT.md) and the [security policy](.github/SECURITY.md). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Citation
 
@@ -176,3 +186,5 @@ If you use this code or these results, please cite the paper (manuscript prepare
 | Shree Harish V | Department of Computer Science and Engineering, SRM Institute of Science and Technology, Tiruchirappalli, India | [0009-0003-8533-2302](https://orcid.org/0009-0003-8533-2302) |
 
 Correspondence: Usha Kiruthika S (usha@nitt.edu).
+
+<sub>Until 29 December 2026 this repository was called `Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models`, after an earlier per-model study whose findings were withdrawn ([`RESEARCH_STATUS.md`](RESEARCH_STATUS.md)); the old URL redirects here. *Dyadic* = pair-level; *error concordance* = agreement on wrong answers.</sub>
