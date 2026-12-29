@@ -18,6 +18,16 @@ authors:
     family-names: "V"
     affiliation: "Department of Computer Science and Engineering, SRM Institute of Science and Technology, Tiruchirappalli, India"
     orcid: "https://orcid.org/0009-0003-8533-2302"
+doi: "10.5281/zenodo.25747594"
+version: "v1.1.0"
+date-released: "2026-12-29"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25747593"
+    description: "Concept DOI: all versions"
+  - type: doi
+    value: "10.5281/zenodo.25747594"
+    description: "Version v1.1.0"
 repository-code: "https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance"
 license: Apache-2.0
 keywords:

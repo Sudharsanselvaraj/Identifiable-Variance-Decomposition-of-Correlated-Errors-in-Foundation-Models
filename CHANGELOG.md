@@ -2,8 +2,9 @@
 
 Notable changes to this repository. Dates are commit or merge dates (UTC+05:30). The manuscript itself is not part of the repository; the commits named below mark the code state behind each manuscript version (their `manuscript-*` tags were removed on 29 Dec 2026).
 
-## Unreleased
+## v1.1.0 (2026-12-29): Zenodo release
 
+- Archived on Zenodo: doi 10.5281/zenodo.25747594 (concept DOI for all versions: 10.5281/zenodo.25747593), built from commit `f9b95df` with `scripts/release/make_source_zip.py`.
 - Repository renamed from `Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models` to `dyadic-lineage-error-concordance` (29 Dec 2026); GitHub redirects the old URL. Links in the README, `CITATION.cff`, issue templates, reproducibility checklist and submission builder updated. Historical records keep the old URL.
 - Claude Code tooling (`.claude/`, `scripts/scholar/`, `docs/tooling/`) removed from the published repository; it is kept outside version control (`.gitignore`).
 - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` moved to `.github/` (GitHub still shows them).
