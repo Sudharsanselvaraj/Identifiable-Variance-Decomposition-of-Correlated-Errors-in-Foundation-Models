@@ -5,6 +5,7 @@
 **A pair-level study of when open-weight language models make the same mistakes**
 
 [![CI](https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance/actions/workflows/ci.yml/badge.svg)](https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25747593.svg)](https://doi.org/10.5281/zenodo.25747593)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](pyproject.toml)
 [![Paper](https://img.shields.io/badge/paper-prepared%20for%20IEEE%20Latin%20America%20Transactions-00629B)](#citation)
@@ -149,7 +150,7 @@ Questions about the analysis, reproduction problems and corrections are welcome.
 
 ## Citation
 
-If you use this code or these results, please cite the paper (manuscript prepared for IEEE Latin America Transactions) and this repository ([`CITATION.cff`](CITATION.cff)):
+If you use this code or these results, please cite the paper (manuscript prepared for IEEE Latin America Transactions) and the archived code and results (Zenodo, [`CITATION.cff`](CITATION.cff)). The DOI 10.5281/zenodo.25747594 is version v1.1.0; 10.5281/zenodo.25747593 always resolves to the latest version.
 
 ```bibtex
 @misc{sudharsan2026lineage,
@@ -160,6 +161,18 @@ If you use this code or these results, please cite the paper (manuscript prepare
   year   = {2026},
   note   = {Manuscript prepared for IEEE Latin America Transactions},
   url    = {https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance}
+}
+
+@software{sudharsan2026lineage_code,
+  title     = {Lineage and Release Timing in Correlated Errors of Open-Weight
+               Language Models: A Pair-Level Study (code and results)},
+  author    = {Sudharsan S and Usha Kiruthika S and Kanaga Suba Raja, S. and
+               Shree Harish V},
+  year      = {2026},
+  version   = {v1.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25747594},
+  url       = {https://doi.org/10.5281/zenodo.25747594}
 }
 ```
 
