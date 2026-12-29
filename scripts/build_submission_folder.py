@@ -141,7 +141,7 @@ Generated from `paper/src/ieee_access_manuscript.tex` by `scripts/build_submissi
 | Supplementary material | `supplementary_material.pdf` (S1-S8) |
 | Video | none |
 | Opposed reviewers | {NEEDS} (optional list) |
-| Data and code availability | https://github.com/Sudharsanselvaraj/Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models (the repository name refers to an earlier withdrawn study; the README says so); version: git tag `submission-candidate` or its successor. Code licence: {NEEDS} (pending co-author and institutional approval) |
+| Data and code availability | https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance (the repository name refers to an earlier withdrawn study; the README says so); version: git tag `submission-candidate` or its successor. Code licence: {NEEDS} (pending co-author and institutional approval) |
 
 ## Abstract
 

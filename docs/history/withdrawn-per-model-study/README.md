@@ -1,6 +1,6 @@
 # Withdrawn per-model study (August–October 2026)
 
-The repository began as a per-model variance-decomposition study ("identifiable variance decomposition of correlated errors"), which is why the repository carries that name. Its item-level predictions were invalid (the extraction code read only option A's log-likelihood), and its findings are withdrawn or corrected; supplement section S2 lists each one, and section S7 documents a later per-model evaluation on rented GPUs whose per-question outputs are also invalid.
+The repository began as a per-model variance-decomposition study ("identifiable variance decomposition of correlated errors"), which gave the repository its first name (`Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models`, renamed `dyadic-lineage-error-concordance` on 29 Dec 2026). Its item-level predictions were invalid (the extraction code read only option A's log-likelihood), and its findings are withdrawn or corrected; supplement section S2 lists each one, and section S7 documents a later per-model evaluation on rented GPUs whose per-question outputs are also invalid.
 
 **Nothing in this folder is evidence for the current paper.** The documents are kept unchanged as research history, and most carry a "Superseded" notice.
 
