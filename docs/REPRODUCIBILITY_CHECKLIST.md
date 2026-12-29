@@ -12,7 +12,7 @@ The checklist for the superseded 16-model study is archived in
 
 | Item | Value |
 |---|---|
-| Repository | `https://github.com/Sudharsanselvaraj/Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models` |
+| Repository | `https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance` |
 | Manuscript version | git tag `submission-candidate` (on `main`) |
 | Earlier public version | tag `manuscript-v1-16model` (on `main`) |
 | Code licence | **pending**: MIT proposed (`docs/release/LICENSE-MIT.draft`), awaiting co-author and institutional approval |

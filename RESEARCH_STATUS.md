@@ -41,8 +41,8 @@ The full table, with the script that produces each directory, is in [`results/RE
 ## Earlier study (withdrawn)
 
 The repository began as a per-model variance-decomposition study ("identifiable
-variance decomposition of correlated errors"), which is why the repository is
-named that way. Its item-level predictions were invalid (the extraction code
+variance decomposition of correlated errors"), which gave the repository its
+first name (renamed `dyadic-lineage-error-concordance` on 2026-12-29). Its item-level predictions were invalid (the extraction code
 read only option A's log-likelihood) and its findings are withdrawn or corrected;
 Supplementary Section S2 lists each one. A later per-model evaluation on rented
 GPUs recorded 16 runs whose per-question outputs are all invalid

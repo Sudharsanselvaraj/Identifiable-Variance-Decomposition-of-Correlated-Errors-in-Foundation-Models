@@ -2,7 +2,11 @@
 
 Notable changes to this repository. Dates are commit or merge dates (UTC+05:30). The manuscript itself is not part of the repository; tags named `manuscript-*` mark the code state behind each manuscript version.
 
-## Unreleased: repository structure
+## Unreleased
+
+- Repository renamed from `Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models` to `dyadic-lineage-error-concordance` (29 Dec 2026); GitHub redirects the old URL. Links in the README, `CITATION.cff`, issue templates, reproducibility checklist and submission builder updated. Historical records keep the old URL.
+
+## 2026-12-26: repository structure (pull request #21)
 
 - `audit/`: loose records gathered into one dated folder per audit (`2026-10-10_research-audit/`, `2026-10-16_master-audit/`, `2026-10-17_figure-redesign/`, `2026-10-17_runpod-verification/`, `2026-10-26_full-manuscript-repair/`, `2026-10-27_*`); `audit/tools/` and `audit/outputs/` unchanged because the supplement cites them. New `audit/README.md` index.
 - `docs/`: documents of the withdrawn per-model study moved to `docs/history/withdrawn-per-model-study/`; Claude Code tooling notes moved to `docs/tooling/`; `docs/README.md` rewritten. `docs/05_Experiments/` unchanged because the paper cites it.

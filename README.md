@@ -4,7 +4,7 @@
 
 **A pair-level study of when open-weight language models make the same mistakes**
 
-[![CI](https://github.com/Sudharsanselvaraj/Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models/actions/workflows/ci.yml/badge.svg)](https://github.com/Sudharsanselvaraj/Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models/actions/workflows/ci.yml)
+[![CI](https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance/actions/workflows/ci.yml/badge.svg)](https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](pyproject.toml)
 [![Paper](https://img.shields.io/badge/paper-prepared%20for%20IEEE%20Latin%20America%20Transactions-00629B)](#citation)
@@ -14,7 +14,7 @@
 
 </div>
 
-> **About the repository name.** It refers to an earlier per-model variance-decomposition study whose findings were withdrawn; it is not the subject of the current paper and is kept on purpose so that links and the commit history stay intact. [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) says which files belong to the current study and which are kept as history.
+> **Repository name.** Until 29 December 2026 the repository was called `Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models`, after an earlier per-model study whose findings were withdrawn. It now carries a name that describes the current study (*dyadic* = pair-level, *error concordance* = agreement on wrong answers); the old URL redirects here. [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) says which files belong to the current study and which are kept as history.
 
 ## Why
 
@@ -39,8 +39,8 @@ Primary sample: 590 models, 173,755 pairs. Percentage points of same-wrong-optio
 ## Quick start
 
 ```bash
-git clone https://github.com/Sudharsanselvaraj/Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models.git
-cd Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models
+git clone https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance.git
+cd dyadic-lineage-error-concordance
 python -m pip install -e ".[test,ollb]"
 python -m pytest -m "not slow"      # package tests (what CI runs)
 python -m pytest analysis/figures   # figure and text-consistency tests
@@ -162,7 +162,7 @@ If you use this code or these results, please cite the paper (manuscript prepare
             Shree Harish V},
   year   = {2026},
   note   = {Manuscript prepared for IEEE Latin America Transactions},
-  url    = {https://github.com/Sudharsanselvaraj/Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models}
+  url    = {https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance}
 }
 ```
 

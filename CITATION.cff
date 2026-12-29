@@ -18,7 +18,7 @@ authors:
     family-names: "V"
     affiliation: "Department of Computer Science and Engineering, SRM Institute of Science and Technology, Tiruchirappalli, India"
     orcid: "https://orcid.org/0009-0003-8533-2302"
-repository-code: "https://github.com/Sudharsanselvaraj/Identifiable-Variance-Decomposition-of-Correlated-Errors-in-Foundation-Models"
+repository-code: "https://github.com/Sudharsanselvaraj/dyadic-lineage-error-concordance"
 license: Apache-2.0
 keywords:
   - large language models
